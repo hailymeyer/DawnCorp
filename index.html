@@ -23,7 +23,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <body>
 
 <style>
-#home{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 50% 30%,#1c3d78 0,var(--bg) 70%)}
+#home.eotw{display:flex}
 .hero{max-width:760px;text-align:center}
 .logo{font-family:"Bowlby One";font-size:clamp(44px,9vw,92px);color:var(--or);text-shadow:0 6px 0 #7a2c06}
 .logo span{color:var(--but)}
@@ -39,19 +39,50 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .big:active{transform:translateY(3px);box-shadow:none}
 .how{margin-top:26px;color:var(--dim);font-size:15px}
 </style>
-<section id="home">
-  <div class="hero">
-    <div class="logo">Dawn<span>Corp</span></div>
-    <h1 class="tag">A Week in the Life</h1>
-    <p class="lede">Ten stages, Monday to Sunday. The TV shows the status card and Dawn's task list. Dawn works her tasks on her phone. Everyone else holds the DawnCorp Manual on theirs and tells her exactly what to do.</p>
-    <div class="week"><div><b>Mon</b>Pack</div><div><b>Tue</b>Hotel</div><div><b>Wed</b>Dinner with Evan</div><div><b>Thu</b>ESOP closing</div><div><b>Fri</b>Fly home + wine</div><div><b>Sat</b>Kitchen + hot tub</div><div><b>Sun</b>Kitchen + Bears</div></div>
-    <div class="row">
-      <button class="big pri" id="hostBtn">Host on the TV</button>
-      <button class="big sec" id="joinBtn">Join on your phone</button>
+<section id="home" class="eotw">
+  <div class="eo-rays" aria-hidden="true"></div>
+  <div class="eo-badge">
+    <div class="eo-strap" aria-hidden="true"></div>
+    <div class="eo-card">
+      <div class="eo-top">Dawn<span>Corp</span></div>
+      <div class="eo-photo"><img src="assets/dawn-road.svg" alt="Dawn"></div>
+      <div class="eo-name"><b>DAWN</b><small>HEAD OF EVERYTHING</small></div>
     </div>
-    <p class="how">Dawn can't look at the readers' phones. Readers can't see Dawn's. Eva will bark. Talk fast.</p>
+  </div>
+  <div class="eo-main">
+    <p class="eo-tag">EMPLOYEE OF THE WEEK?</p>
+    <h1 class="eo-title">Dawn<br>Corp</h1>
+    <p class="eo-lede">Seven days. Ten tasks. The family, the dogs and her friends grade her on Sunday.</p>
+    <div class="eo-btns">
+      <button class="eo-b1" id="hostBtn">Host on the TV</button>
+      <button class="eo-b2" id="joinBtn">Join on your phone</button>
+    </div>
   </div>
 </section>
+<style>
+#home.eotw{position:relative;min-height:100vh;overflow:hidden;background:#f26a21;color:#0b1a33;display:flex;align-items:center;justify-content:center;gap:5.5vw;padding:4vh 7vw;box-sizing:border-box}
+.eo-rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 28% 50%,rgba(255,255,255,.10) 0 10deg,transparent 10deg 20deg)}
+.eo-badge{position:relative;display:flex;flex-direction:column;align-items:center;flex:none;animation:eoswing 3s ease-in-out infinite;transform-origin:50% 0}
+@keyframes eoswing{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.eo-strap{width:40px;height:16vh;background:#0b1a33;margin-bottom:-6px}
+.eo-card{width:min(340px,26vw);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 16px 0 rgba(0,0,0,.25);transform:rotate(-4deg)}
+.eo-top{background:#0b1a33;padding:16px;text-align:center;font-family:"Bowlby One";font-size:clamp(20px,2vw,26px);color:#fff}
+.eo-top span{color:#f26a21}
+.eo-photo{background:#fff3c4;padding:20px 0 0;display:flex;justify-content:center}
+.eo-photo img{height:min(220px,28vh);image-rendering:pixelated}
+.eo-name{padding:16px 20px 22px;text-align:center}
+.eo-name b{display:block;font-family:"Bowlby One";font-weight:400;font-size:clamp(24px,2.6vw,34px)}
+.eo-name small{display:block;margin-top:4px;font-weight:900;font-size:16px;letter-spacing:2px;color:#44506a}
+.eo-main{position:relative;display:flex;flex-direction:column;gap:18px;max-width:620px}
+.eo-tag{margin:0;align-self:flex-start;background:#0b1a33;color:#ffd23f;font-weight:900;font-size:clamp(14px,1.6vw,20px);letter-spacing:4px;padding:8px 16px;border-radius:8px}
+.eo-title{margin:0;font-family:"Bowlby One";font-weight:400;font-size:clamp(72px,9.5vw,130px);line-height:.9;color:#fff;text-shadow:0 8px 0 #0b1a33}
+.eo-lede{margin:0;font-weight:800;font-size:clamp(18px,2vw,26px)}
+.eo-btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.eo-btns button{font-family:"Bowlby One";font-size:22px;padding:16px 28px;border:0;border-radius:14px;cursor:pointer;min-height:56px}
+.eo-b1{background:#0b1a33;color:#fff;box-shadow:0 6px 0 #000}
+.eo-b2{background:#fff;color:#0b1a33;box-shadow:0 6px 0 #a8410a}
+@media (max-width:760px){#home.eotw{flex-direction:column;gap:16px;padding:16px 20px;justify-content:flex-start}.eo-strap{height:30px}.eo-card{width:180px}.eo-photo img{height:105px}.eo-name{padding:10px}.eo-b2{order:-1}.eo-main{align-items:stretch}.eo-btns{flex-direction:column}.eo-btns button{width:100%}}
+</style>
 
 <style>
 #join{min-height:100vh;padding:28px 16px;display:grid;place-items:start center}
