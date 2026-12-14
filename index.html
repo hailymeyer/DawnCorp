@@ -192,9 +192,9 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
 body:not(.tv) #famWrap{display:none}
 .t-phone{background:transparent!important;box-shadow:none!important;padding:0!important;margin-top:8px;display:flex;justify-content:center}
 .t-phone .hd:empty,.t-phone dl:empty{display:none}
-.phone{width:280px;background:#111;border-radius:26px;padding:8px 9px 10px;box-shadow:0 0 0 3px #444,0 10px 0 rgba(0,0,0,.3)}
+.phone{display:flex;flex-direction:column;min-height:540px;box-sizing:border-box;width:280px;background:#111;border-radius:26px;padding:8px 9px 10px;box-shadow:0 0 0 3px #444,0 10px 0 rgba(0,0,0,.3)}
 .phone .pbar{display:flex;justify-content:space-between;color:#fff;font-size:10px;font-weight:800;padding:0 10px 2px}
-.phone .papp{background:#fff;color:#1a1a1a;border-radius:14px;padding:8px 12px!important;margin-top:6px;font-size:12px}
+.phone .papp{flex:none;background:#fff;color:#1a1a1a;border-radius:14px;padding:8px 12px!important;margin-top:6px;font-size:12px}
 .papp .ph{font-weight:900;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7a5a1a}
 .papp .pk{margin:4px 0 2px;font-size:10px;font-weight:900;color:#1a8a3a;letter-spacing:1px}
 .papp b{display:block;font-size:15px;margin-bottom:4px}
@@ -202,6 +202,9 @@ body:not(.tv) #famWrap{display:none}
 .papp .prow span:first-child{color:#666;font-weight:600}
 .papp.wx{background:linear-gradient(160deg,#4a8ad8,#2a5aa8)!important;color:#fff!important}
 .papp.wx .ph{color:rgba(255,255,255,.85)}
+.phone .pnote{display:flex;align-items:center;gap:8px;margin-top:auto;background:rgba(245,245,250,.93);color:#111;border-radius:14px;padding:8px 10px;font-size:11px}
+.phone .pnote .cc{flex:none;width:30px;height:30px;border-radius:8px;background:radial-gradient(circle at 35% 35%,#ff9ad0 0 18%,transparent 19%),radial-gradient(circle at 65% 62%,#ffd23f 0 18%,transparent 19%),radial-gradient(circle at 30% 70%,#4ab0ff 0 15%,transparent 16%),linear-gradient(135deg,#ff5fa2,#a04ad8)}
+.phone .pnote b{display:block;font-size:11px}.phone .pnote span{display:block;font-weight:700;line-height:1.25}.phone .pnote small{align-self:flex-start;color:#777;font-weight:700}
 .wxd{display:grid;grid-template-columns:40px 26px 1fr auto;align-items:center;gap:4px;padding:5px 0;border-top:1px solid rgba(255,255,255,.25);font-weight:800;font-size:14px}.wxd .wi{font-size:18px}.wxd .wt b{font-size:16px;display:inline!important;margin:0!important}.wxd .wt{white-space:nowrap;opacity:.95}
 .wxt{font-size:30px;font-weight:900;display:flex;align-items:center;gap:6px}.wxt span{font-size:26px}
 .famstat{background:#14254a!important;color:#fff!important;border-radius:14px;padding:12px 14px;margin-top:12px}
@@ -424,7 +427,7 @@ const HOTELNM={Marriott:'Marriott Downtown',Hilton:'Hilton City Center',Hyatt:'H
 function phoneHTML(s){const city=CITY[s.dest]||s.dest,IC={Sunny:'☀',Cloudy:'☁',Rain:'☂',Snow:'❄'},out=s.days[s.days.length-1].d;
   return `<div class="phone"><div class="pbar"><span>6:00</span><span>▮▮▮ 82%</span></div>
   <div class="papp res"><div class="ph">${LOYAL[s.chain]||s.chain}</div><p class="pk">RESERVATION CONFIRMED</p><b>${HOTELNM[s.chain]||s.chain} ${city}</b><div class="prow"><span>Guest</span><span>Dawn · from STL</span></div><div class="prow"><span>Airport</span><span>${s.dest}</span></div><div class="prow"><span>Check-in</span><span>Tue, 4:00 PM</span></div><div class="prow"><span>Check-out</span><span>${out}, 11:00 AM</span></div><div class="prow"><span>Nights</span><span>${s.nights}</span></div><div class="prow"><span>Conf #</span><span>${(s.chain.slice(0,2)+String(s.nights*7919+city.length*131)).toUpperCase()}</span></div></div>
-  <div class="papp wx"><div class="ph">Weather · ${city}</div>${s.days.map(d=>`<div class="wxd"><span class="wd">${d.d}</span><span class="wi">${IC[d.c]}</span><span class="wc">${d.c}</span><span class="wt">H <b>${d.hi}°</b> · L ${d.lo}°</span></div>`).join('')}</div></div>`}
+  <div class="papp wx"><div class="ph">Weather · ${city}</div>${s.days.map(d=>`<div class="wxd"><span class="wd">${d.d}</span><span class="wi">${IC[d.c]}</span><span class="wc">${d.c}</span><span class="wt">H <b>${d.hi}°</b> · L ${d.lo}°</span></div>`).join('')}</div><div class="pnote"><span class="cc"></span><div><b>Candy Crush Saga</b><span>You've reached Level 3,200! Congrats on your achievement.</span></div><small>now</small></div></div>`}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const BASEC=[
   ...MOODS.map(m=>c(`Tyler is ${m}`,s=>s.mood==m)),
