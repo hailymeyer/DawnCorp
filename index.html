@@ -294,6 +294,7 @@ body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
   <div id="dPlay" class="hide"><div id="dStations"></div><button class="serve pri" id="dDone">Done!</button></div>
   <div id="dBark" class="hide"><b>WOOF! Eva wants attention!</b><button data-bark="pet" style="background:var(--or);color:#fff">Pet Eva</button><button data-bark="food" id="dEvaFood" style="background:var(--but);color:#1b1300"></button></div>
 </section>
+<button id="musicBtn" class="hide" style="position:fixed;right:10px;bottom:10px;z-index:21;background:#0b1a33;color:#9ab;border:2px solid #2a3f6a;border-radius:10px;padding:6px 10px;font-weight:800;min-height:0">♪ Music on</button>
 <div class="introv hide" id="introv"><div class="ilogo">Dawn<span>Corp</span></div><div class="istage"><div class="idawn" id="iDawn"></div><div class="ireaders" id="iReaders"></div></div><div class="ibox"><span class="who">DAWN:</span><span><span id="iText"></span><span class="cur"></span></span></div><div class="iskip">Dawn can skip on her phone</div></div>
 <div class="cutv hide" id="cutv"><video id="cutVid" muted playsinline preload="auto"></video><small>Dawn can skip on her phone</small></div>
 <div class="evbox hide" id="evbox"><div class="evc" id="evc"></div></div>
@@ -982,12 +983,35 @@ function playCut(name,then,isReplay){
   if(!isReplay)unov();if(!name)return then();G.lastCut=name;
   const v=$('#cutVid');let over=false;
   cutDone=()=>{if(over)return;over=true;cutDone=null;v.pause();v.removeAttribute('src');v.load();$('#cutv').classList.add('hide');then()};
+  MUSIC.stop();
   TVpub({phase:'cut',msg:'Watch the TV!',btn:'Skip cut scene',ev:null,bark:null,replay:false});
   $('#cutv').classList.remove('hide');v.onended=()=>cutDone&&cutDone();v.onerror=()=>cutDone&&cutDone();
   v.src=`cut/${name}.mp4`;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});
 }
 
+// ---------- Chiptune loop for the opening screens (TV) ----------
+const MUSIC=(()=>{let ac=null,master=null,on=false,next=0,step=0,iv=null;
+  const BPM=124,SPB=60/BPM/2; // eighth notes; 32 steps = 4 bars ≈ 7.7s
+  const f=n=>440*Math.pow(2,(n-69)/12);
+  // C major bounce: bass on triangle, lead on square, kick + hat on noise
+  const BASS=[48,48,55,48,45,45,52,45,41,41,48,41,43,43,50,43, 48,48,55,48,45,45,52,45,41,41,48,41,43,47,50,55];
+  const LEAD=[72,0,76,79,0,76,72,0, 74,0,72,69,0,72,0,0, 69,0,72,76,0,74,72,0, 71,0,74,79,0,77,76,74,
+              72,0,76,79,0,84,83,0, 81,0,79,76,0,72,0,0, 77,76,74,72,0,69,0,72, 74,0,71,67,0,0,72,0];
+  const note=(type,freq,t,dur,vol)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur+.02)};
+  let noiseBuf=null;const hit=(t,dur,vol,hp)=>{const src=ac.createBufferSource(),g=ac.createGain(),fl=ac.createBiquadFilter();src.buffer=noiseBuf;fl.type='highpass';fl.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);src.connect(fl).connect(g).connect(master);src.start(t);src.stop(t+dur)};
+  const kick=t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(master);o.start(t);o.stop(t+.16)};
+  const sched=()=>{while(next<ac.currentTime+.15){const t=next,i=step%32;
+      const b=BASS[i%32];note('triangle',f(b),t,SPB*.9,.22);
+      const l=LEAD[i];if(l)note('square',f(l),t,SPB*.85,.06);
+      if(i%4==0)kick(t);if(i%4==2)hit(t,.05,.12,6000);if(i%8==6)hit(t,.12,.10,2500);
+      next+=SPB;step++}};
+  return {start(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);
+        noiseBuf=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+      if(ac.state=='suspended')ac.resume();if(on)return;on=true;next=ac.currentTime+.05;step=0;iv=setInterval(sched,40);$('#musicBtn').classList.remove('hide');$('#musicBtn').textContent='♪ Music on'}catch(e){}},
+    stop(){if(!on)return;on=false;clearInterval(iv);if(master){const g=master.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.4);setTimeout(()=>{if(!on&&master)master.gain.value=.55},500)}$('#musicBtn').textContent='♪ Music off'},
+    toggle(){on?this.stop():this.start()},get on(){return on}}})();
 // ---------- Opening introduction (TV) ----------
+$('#musicBtn').onclick=()=>MUSIC.toggle();
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(a.length>2?',':'')+' and '+a[a.length-1];
 function playIntro(then){
   const names=READERS.map(k=>CHN[k]),n=names.length;
@@ -1018,6 +1042,7 @@ function playIntro(then){
 const newRoomCode=()=>Array.from({length:4},()=>LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('');
 const tvZoom=()=>{const z=Math.max(.6,Math.min(innerWidth/1280,innerHeight/720));$('#game').style.zoom=z;$('#ovc').style.zoom=z*.8};
 async function hostTV(){
+  MUSIC.start();
   ROLE='tv';document.body.classList.add('tv');show('game');tvZoom();addEventListener('resize',tvZoom);
   CODE=newRoomCode();if(await NET.get(room('meta')))CODE=newRoomCode();
   G={code:CODE,i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=CODE;$('#scoreEl').textContent=0;
