@@ -755,7 +755,7 @@ const say=t=>$('#dawnSays').innerHTML=`<b>Dawn:</b> ${t}`;
 const ov=html=>{$('#ovc').innerHTML=html;$('#ov').classList.remove('hide')};
 const unov=()=>$('#ov').classList.add('hide');
 const paintStrikes=()=>{};
-const newTrip=()=>({dest:P(CODES),chain:P(CHAINS),nights:3,arr:P(['On time','Late','Very late'])});
+const newTrip=()=>({dest:P(CODES),chain:P(CHAINS),nights:P([1,2,3]),arr:P(['On time','Late','Very late'])});
 function newGame(n){G={code:newCode(n),i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=G.code;paintStrikes();$('#scoreEl').textContent=0}
 function pickN(){ov(`<h2>How many readers?</h2><p>Everyone except Dawn. Rule cards get split evenly among the readers.</p><div class="row">${[3,4,5,6,7].map(n=>`<button class="big pri" data-n="${n}">${n}</button>`).join('')}</div>`);
   $('#ovc').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{newGame(+b.dataset.n);lobby()})}
