@@ -192,7 +192,7 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
 body:not(.tv) #famWrap{display:none}
 .t-phone{background:transparent!important;box-shadow:none!important;padding:0!important;margin-top:8px;display:flex;justify-content:center}
 .t-phone .hd:empty,.t-phone dl:empty{display:none}
-.phone{display:flex;flex-direction:column;min-height:540px;box-sizing:border-box;width:280px;background:#111;border-radius:26px;padding:8px 9px 10px;box-shadow:0 0 0 3px #444,0 10px 0 rgba(0,0,0,.3)}
+.phone{display:flex;flex-direction:column;min-height:500px;box-sizing:border-box;width:280px;background:#111;border-radius:26px;padding:8px 9px 10px;box-shadow:0 0 0 3px #444,0 10px 0 rgba(0,0,0,.3)}
 .phone .pbar{display:flex;justify-content:space-between;color:#fff;font-size:10px;font-weight:800;padding:0 10px 2px}
 .phone .papp{flex:none;background:#fff;color:#1a1a1a;border-radius:14px;padding:8px 12px!important;margin-top:6px;font-size:12px}
 .papp .ph{font-weight:900;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7a5a1a}
@@ -320,7 +320,22 @@ body:not(.tv) #famWrap{display:none}
 .tlfin{margin-top:auto;padding-top:8px;color:var(--but);font-weight:900}
 body.tv #petEva,body.tv #submitBtn,body.tv #evbox{display:none!important}
 body.tv .st h3{font-size:24px}
-body.tv .kgrid{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important}
+body.tv .kgrid{grid-template-columns:minmax(0,60%) minmax(0,1fr)!important;gap:22px}
+body.tv #stations{display:none}
+body.tv #passWrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center}
+body.tv #passWrap>.sb{flex:1 1 280px;max-width:520px;width:auto!important;margin-top:0!important;box-sizing:border-box}
+body.tv .phone{min-height:0}
+body.tv #passWrap>.t-phone{flex:0 0 auto}
+body.tv #famWrap{margin-top:0}
+body.tv #famWrap h3{font-size:30px;margin-bottom:12px}
+body.tv .famgrid{grid-template-columns:1fr;gap:12px}
+body.tv .famcard{padding:12px 16px;gap:16px}
+body.tv .famcard .hhi{width:72px;height:72px}body.tv .famcard .hhi svg{height:66px;max-height:66px;max-width:66px}
+body.tv .famcard b{font-size:24px}body.tv .famcard span{font-size:21px}
+body.tv .road{display:flex;align-items:center;gap:18px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px}
+body.tv .road svg{height:150px;width:auto;shape-rendering:crispEdges;flex:none}
+body.tv .road p{margin:0;font-size:22px;font-weight:800;line-height:1.35}
+body.tv #dawnSays{font-size:20px}
 body.tv #game{max-width:none}
 body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 #dawn{padding:10px 12px 120px;max-width:700px;margin:0 auto}
@@ -854,8 +869,13 @@ const THEME={
    extra:{cls:'t-couch',keys:['rno','tno'],hd:`<small>THE COUCH</small><b>GAME DAY JERSEYS</b>`,body:couch(s.rno,s.tno),ft:''}}),
 };
 const FAMT={pack:'Back at home',wine:"Who's around",cookies:'Around the house',karaoke:'While in the hot tub',breakfast:'Around the house',bears:'On the couch',bears2:'On the couch'};
-function renderFam(st,s){const hs=(HHBY[st.id]||[]).filter(h=>h!='bears');$('#famWrap').innerHTML=hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid">${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:''}
-function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;renderFam(st,s);
+function renderFam(st,s){const hs=(HHBY[st.id]||[]).filter(h=>h!='bears');if(!hs.length){$('#famWrap').innerHTML=`<h3>On the road</h3><div class="road">${sprSVG(DC.looks.dawn_road)}<p>${st.blurb}</p></div>`;return}$('#famWrap').innerHTML=hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid">${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:''}
+function fitBoard(){if(ROLE!='tv')return;const w=$('#passWrap');if(!w||w.classList.contains('hide'))return;
+  const b=$('#dawnSays');let z=1.6;
+  for(;z>.55;z-=.05){w.style.zoom=z;const r=w.getBoundingClientRect(),bb=b.getBoundingClientRect();if(bb.bottom<=innerHeight-8&&r.bottom<=innerHeight-8-bb.height)break}
+}
+addEventListener('resize',()=>setTimeout(fitBoard,50));
+function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;renderFam(st,s);setTimeout(fitBoard,30);setTimeout(fitBoard,400);
   $('.board').classList.toggle('themed',!!THEME[st.id]||st.id=='gate');
   if(THEME[st.id]){const T=THEME[st.id](sc,s);
     const vk=st.vars.filter(([k])=>!T.keys||T.keys.includes(k));
