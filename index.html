@@ -262,15 +262,15 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
 <style>
 .chars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .chars button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;background:#0b1a33;border:2px solid var(--line);border-radius:14px;min-height:0}
-.chars button svg{width:54px;height:81px;shape-rendering:crispEdges}
+.chars button svg{width:100%;max-width:54px;height:auto;aspect-ratio:2/3;shape-rendering:crispEdges;display:block;margin:0 auto}
 .chars button span{font-size:13px}
 .chars button.dawn{border-color:var(--or)}
 .chars button:disabled{opacity:.3}
 .chars button small{font-size:11px;color:var(--dim);font-weight:700}
 .tvchars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:18px 0}
-.tvchars div{background:#0b1a33;border:3px solid var(--line);border-radius:14px;padding:8px 2px;font-weight:900;opacity:.35}
+.tvchars div{min-width:0;overflow:hidden;background:#0b1a33;border:3px solid var(--line);border-radius:14px;padding:8px 2px;font-weight:900;opacity:.35}
 .tvchars div.in{opacity:1;border-color:var(--ok)}
-.tvchars svg{width:60px;height:90px;shape-rendering:crispEdges;display:block;margin:0 auto 4px}
+.tvchars svg{width:100%;max-width:60px;height:auto;aspect-ratio:2/3;shape-rendering:crispEdges;display:block;margin:0 auto 4px}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{padding:6px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:18px}
 .tl li:last-child{border:0}
