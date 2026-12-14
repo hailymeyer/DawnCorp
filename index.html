@@ -587,7 +587,7 @@ const HH={
   aubry:{l:'Aubry',v:s=>s.aubry,c:[c('Aubry is on her phone',s=>s.aubry=='On her phone'),c('Aubry is sneaking Kasha a cookie',s=>s.aubry=='Sneaking Kasha a cookie')]},
   luna:{l:'Luna',v:s=>s.luna,c:[c('Luna is carrying a slipper',s=>s.luna=='Carrying a slipper'),c('Luna is hiding',s=>s.luna=='Hiding')]}
 };
-const HHBY={pack:['ryan','kasha'],wine:['ryan','luna','heidi','haily'],cookies:['tyler','kasha','eva'],karaoke:['ryan','evan','heidiS','hailyS','ella','aubry'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
+const HHBY={pack:['ryan','kasha'],wine:['ryan','luna','heidi','haily'],cookies:['tyler','kasha','eva'],karaoke:['ryan','heidiS','hailyS'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
 const sprSVG=sp=>{let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 ${sp.rows[0].length} ${sp.rows.length}">${h}</svg>`};
 const hhLook=(h,st,s)=>h=='ryan'?DC.looks[st.id=='karaoke'?'ryan_tub':'ryan_shirt']:h=='tyler'?(st.id=='bears2'&&s.tno?DC.jersey('tyler',s.tno):DC.looks.tyler_tee):h=='evan'?DC.looks.evan_golf:h=='heidi'?DC.looks.heidi_wine:h=='haily'?DC.looks.haily_wine:h=='heidiS'?DC.looks.heidi_tub:h=='hailyS'?DC.looks.haily_tub:h=='ella'?DC.looks.ella:h=='aubry'?DC.looks.aubry:DC.dogs[h]||null;
 const hhRow=(h,st,s)=>{const sp=hhLook(h,st,s);return `<dt class="hhdt"><span class="hhi">${sp?sprSVG(sp):''}</span>${HH[h].l}</dt><dd class="hhdd">${HH[h].v(s)}</dd>`};
@@ -826,7 +826,7 @@ const THEME={
  bears:(sc,s)=>({cls:'t-score',keys:['opp','bs','os','wx'],hd:`<div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',
    extra:{cls:'t-couch',keys:['rno','tno'],hd:`<small>THE COUCH</small><b>GAME DAY JERSEYS</b>`,body:couch(s.rno,s.tno),ft:''}}),
 };
-const FAMT={pack:'Back at home',wine:"Who's around",cookies:'Around the house',karaoke:'Around the hot tub',breakfast:'Around the house',bears:'On the couch',bears2:'On the couch'};
+const FAMT={pack:'Back at home',wine:"Who's around",cookies:'Around the house',karaoke:'While in the hot tub',breakfast:'Around the house',bears:'On the couch',bears2:'On the couch'};
 function renderFam(st,s){const hs=(HHBY[st.id]||[]).filter(h=>h!='bears');$('#famWrap').innerHTML=hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid">${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:''}
 function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;renderFam(st,s);
   $('.board').classList.toggle('themed',!!THEME[st.id]||st.id=='gate');
