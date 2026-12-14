@@ -342,6 +342,7 @@ body.tv #famWrap h3{font-size:30px;margin-bottom:12px}
 body.tv .famgrid{grid-template-columns:1fr;gap:12px}
 body.tv .famcard{padding:12px 16px;gap:16px}
 body.tv .famcard .hhi{width:72px;height:72px}body.tv .famcard .hhi svg{height:66px;max-height:66px;max-width:66px}
+body.tv .jcard .hhi{width:110px;height:120px}body.tv .jcard .hhi svg{height:114px;max-height:114px;max-width:100px}
 body.tv .famcard b{font-size:24px}body.tv .famcard span{font-size:21px}
 body.tv .road{display:flex;align-items:center;gap:18px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px}
 body.tv .road svg{height:150px;width:auto;shape-rendering:crispEdges;flex:none}
@@ -593,8 +594,8 @@ const ST=[
     {k:'hat',l:'Hat',t:'seg',o:['Beanie','Bears stocking cap','No hat']},
     {k:'supp',l:'Supplements',t:'seg',o:['Gummies','Cones','Small cardboard tubes']}]}]},
 {id:'bears',home:true,food:'Toss her a bite of brat',name:'Bears Game: 1st Half',blurb:'Sunday. Bears. Every superstition matters. Brandy is on her way.',
- vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>I(0,8)*3],['os','Opponent halftime score',()=>I(0,8)*3],['wx','Weather at Soldier Field',()=>P(['Snow','Wind','Clear'])]],
- conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
+ vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>I(0,8)*3],['os','Opponent halftime score',()=>I(0,8)*3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
+ conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Ryan is wearing a White jersey",s=>s.rcol=='White'),c("Tyler is wearing an Orange jersey",s=>s.tcol=='Orange'),c("Ryan and Tyler are wearing the same color",s=>s.rcol==s.tcol),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
  sts:[
   {n:'Gear',fin:'Suit up',c:[
     {k:'rname',l:"Whose jersey is Ryan wearing?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.rno]},
@@ -608,8 +609,8 @@ const ST=[
     {k:'seat',l:'Seat',t:'seg',o:['Couch left','Couch right','Standing',"Hallway (can't watch)"]},
     {k:'yell',l:'Times to yell at the TV',t:'num',fx:[{t:'beers on ice − 1',rel:'beers',f:(s,A)=>Math.max(0,A.beers-1)},{t:'beers on ice + 2',rel:'beers',f:(s,A)=>A.beers+2},{t:'beers on ice × 2',rel:'beers',f:(s,A)=>A.beers*2}]}]}]},
 {id:'bears2',home:true,food:'Toss her a bite of brat',name:'Bears Game: 2nd Half',blurb:'Down at the half. Brandy is gone. New jerseys. Do NOT jinx this.',
- vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>0],['os','Opponent halftime score',()=>3],['wx','Weather at Soldier Field',()=>P(['Snow','Wind','Clear'])]],
- conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
+ vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>0],['os','Opponent halftime score',()=>3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
+ conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Ryan is wearing a White jersey",s=>s.rcol=='White'),c("Tyler is wearing an Orange jersey",s=>s.tcol=='Orange'),c("Ryan and Tyler are wearing the same color",s=>s.rcol==s.tcol),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
  sts:[
   {n:'Superstition',fin:'Lock in the luck',c:[
     {k:'rname2',l:"Whose jersey is Ryan wearing NOW?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.rno]},
@@ -642,6 +643,8 @@ const HH={
 const HHBY={pack:['ryan','kasha'],wine:['ryan','luna','heidi','haily'],cookies:['tyler','kasha','eva'],karaoke:['ryan','heidiS','hailyS'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
 const sprSVG=sp=>{let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 ${sp.rows[0].length} ${sp.rows.length}">${h}</svg>`};
 const hhLook=(h,st,s)=>h=='ryan'?DC.looks[st.id=='karaoke'?'ryan_tub':'ryan_shirt']:h=='tyler'?(st.id=='bears2'&&s.tno?DC.jersey('tyler',s.tno):DC.looks.tyler_tee):h=='evan'?DC.looks.evan_golf:h=='heidi'?DC.looks.heidi_wine:h=='haily'?DC.looks.haily_wine:h=='heidiS'?DC.looks.heidi_tub:h=='hailyS'?DC.looks.haily_tub:h=='ella'?DC.looks.ella:h=='aubry'?DC.looks.aubry:DC.dogs[h]||null;
+const JCOL=['Navy','White','Orange'],JPAL={Navy:{T:'#0b1a33',O:'#f26a21'},White:{T:'#f2f2f2',O:'#0b1a33'},Orange:{T:'#f26a21',O:'#0b1a33'}};
+const jerseySp=(who,num,col)=>{const j=DC.jersey(who,num);return {...j,pal:{...j.pal,...JPAL[col||'Navy']}}};
 const hhRow=(h,st,s)=>{const sp=hhLook(h,st,s);return `<dt class="hhdt"><span class="hhi">${sp?sprSVG(sp):''}</span>${HH[h].l}</dt><dd class="hhdd">${HH[h].v(s)}</dd>`};
 const PRICE={Ribeye:58,Filet:54,'New York Strip':52,'Prime Rib':49,Sirloin:42,'Wedge salad':14};
 const APPS=[['Onion rings',12],['Shrimp cocktail',18],['Crab cakes',19]];
@@ -875,7 +878,7 @@ function couch(r,t){const pr=(sp,x,y)=>{let h='';sp.rows.forEach((row,yy)=>{let 
 const DOT={0:['01110','10001','10011','10101','11001','10001','01110'],1:['00100','01100','00100','00100','00100','00100','01110'],2:['01110','10001','00001','00010','00100','01000','11111'],3:['11110','00001','00001','01110','00001','00001','11110'],4:['00010','00110','01010','10010','11111','00010','00010'],5:['11111','10000','11110','00001','00001','10001','01110'],6:['00110','01000','10000','11110','10001','10001','01110'],7:['11111','00001','00010','00100','01000','01000','01000'],8:['01110','10001','10001','01110','10001','10001','01110'],9:['01110','10001','10001','01111','00001','00010','01100']};
 function bulbs(n,col){const ds=String(n).padStart(2,' ').split('');let h='';ds.forEach((d,di)=>{const g=DOT[d]||Array(7).fill('00000');g.forEach((row,y)=>row.split('').forEach((b,x)=>{h+=`<circle cx="${di*36+x*6+3}" cy="${y*6+3}" r="2.4" fill="${b=='1'?col:'#2a2a2a'}"${b=='1'?` style="filter:drop-shadow(0 0 2px ${col})"`:''}/>`}))});return `<svg viewBox="0 0 66 42" style="width:84px;height:54px">${h}</svg>`}
 const THEME={
- bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('SOLDIER FIELD · HALFTIME','SOLDIER FIELD · HALFTIME SCORE');t.extra.hd=`<small>THE COUCH</small><b>NEW LUCKY JERSEYS</b>`;return t},
+ bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('SOLDIER FIELD · HALFTIME','SOLDIER FIELD · HALFTIME SCORE');return t},
  pack:(sc,s)=>({cls:'t-phone',keys:[],hd:'',body:phoneHTML(s)}),
  hotel:(sc,s)=>({cls:'t-key',hd:`<small>ROOM KEY · ${s.status.toUpperCase()} MEMBER</small><b>${s.chain}</b>`,ft:'<div class="stripe"></div>'}),
  evan:(sc,s)=>({cls:'t-check',keys:[],hd:`<b>THE DROVER</b><small>STEAKHOUSE · OMAHA</small>`,ft:receiptHTML(s),
@@ -886,11 +889,11 @@ const THEME={
  cookies:(sc,s)=>({cls:'t-recipe',hd:`<small>FROM THE KITCHEN OF DAWN</small><b>Monster Cookies</b>`,ft:'BAKE WITH LOVE. HIDE FROM KASHA.'}),
  karaoke:(sc,s)=>({cls:'t-neon',hd:`<small>♪ NOW SINGING ♪</small><b>DAWN</b>`,ft:'HOT TUB KARAOKE · NO REFUNDS'}),
  breakfast:(sc,s)=>({cls:'t-ticket',hd:`<small>ORDER #024 · SUNDAY</small><b>TYLER'S BREAKFAST</b>`,ft:'½ LB BACON · BISCUITS · EGGS'}),
- bears:(sc,s)=>({cls:'t-score',keys:['opp','bs','os','wx'],hd:`<div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',
-   extra:{cls:'t-couch',keys:['rno','tno'],hd:`<small>THE COUCH</small><b>GAME DAY JERSEYS</b>`,body:couch(s.rno,s.tno),ft:''}}),
+ bears:(sc,s)=>({cls:'t-score',keys:['wx'],hd:`<div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',}),
 };
 const FAMT={pack:'Back at home',wine:"Who's around",cookies:'Around the house',karaoke:'While in the hot tub',breakfast:'Around the house',bears:'On the couch',bears2:'On the couch'};
-function renderFam(st,s){const hs=(HHBY[st.id]||[]).filter(h=>h!='bears');if(!hs.length){$('#famWrap').innerHTML=`<h3>On the road</h3><div class="road">${sprSVG(DC.looks.dawn_road)}<p>${st.blurb}</p></div>`;return}$('#famWrap').innerHTML=hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid">${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:''}
+function renderFam(st,s){const isB=st.id=='bears'||st.id=='bears2';const hs=(HHBY[st.id]||[]).filter(h=>h!='bears'&&!(isB&&h=='tyler'));
+  const jc=isB?[['Ryan',jerseySp('ryan',s.rno,s.rcol),s.rcol+' jersey'],['Tyler',jerseySp('tyler',s.tno,s.tcol),s.tcol+' jersey'+(st.id=='bears2'?' · '+s.mood:'')]].map(([n,sp,t])=>`<div class="famcard jcard"><span class="hhi">${sprSVG(sp)}</span><div><b>${n}</b><span>${t}</span></div></div>`).join(''):'';if(!hs.length){$('#famWrap').innerHTML=`<h3>On the road</h3><div class="road">${sprSVG(DC.looks.dawn_road)}<p>${st.blurb}</p></div>`;return}$('#famWrap').innerHTML=hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid">${jc}${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:''}
 function fitBoard(){if(ROLE!='tv')return;const w=$('#passWrap');if(!w||w.classList.contains('hide'))return;
   let z=1.8;
   for(;z>.55;z-=.05){w.style.zoom=z;const r=w.getBoundingClientRect();if(r.bottom<=innerHeight-12&&r.right<=w.parentElement.getBoundingClientRect().right+2)break}
@@ -917,6 +920,7 @@ function startStage(){
   for(const [k,,g] of st.vars)s[k]=g();
   if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.area=G.trip.area;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
   if(st.id=='gate'){s.from=P(['OMA','DEN','CLT','ATL','DFW','PHX','BOS','MSP','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
+  if(st.id=='bears'||st.id=='bears2'){s.rcol=P(JCOL);s.tcol=P(JCOL)}
   if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,4)*3;s.os=s.bs+P([3,4,7,8,10,11,14]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
   if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
   if(st.id=='evan')s.bet=s.golf<=85?'Won':s.golf<=95?'Push':'Lost';
