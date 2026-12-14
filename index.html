@@ -509,13 +509,12 @@ const ST=[
  sts:[
   {n:'Tub',fin:'Fire up the jets',c:[
     {k:'jets',l:'Jets on',t:'num',fx:[{t:'water temp − 100 (at least 1)',f:s=>Math.max(1,s.temp-100)},{t:'4 if it is snowing, otherwise 2',f:s=>s.snow=='Yes'?4:2},{t:'water temp − 98',f:s=>s.temp-98}]},
-    {k:'towel',l:'Towel',t:'seg',o:['Bears towel','Beach towel','No towel']}]},
-  {n:'Song',fin:'Cue it up',c:[
-    {k:'song',l:'Song',t:'seg',o:['The holiday one','The 90s ballad','The whistle-note one','The breakup one']},
-    {k:'key',l:'Key change',t:'seg',o:['Up 1','Up 2','No key change']}]},
-  {n:'The note',c:[
+    {k:'towel',l:'Towel',t:'seg',o:['Bears towel','Beach towel','No towel']},
+    {k:'lights',l:'Hot tub lights',t:'seg',o:['Blue','Purple','Red','Green']}]},
+  {n:'Music',fin:'Cue it up',c:[
+    {k:'song',l:"What we're listening to",t:'seg',o:['Old Dominion','Dan + Shay','Mariah Carey']},
     {k:'mic',l:'Mic',t:'seg',o:['Waterproof mic','Hairbrush',"Ryan's beer can"]},
-    {k:'note',l:'Whistle note',t:'meter',z:['Flat','Close','Mariah','Glass-shatter','Neighbors called'],go:'Start the note',stop:'Hold it… stop!'}]}]},
+    {k:'supp',l:'Supplements',t:'seg',o:['Gummies','Cones','Small cardboard tubes']}]}]},
 {id:'bears',home:true,food:'Toss her a bite of brat',name:'Bears Game: 1st Half',blurb:'Sunday. Bears. Every superstition matters. Brandy is on her way.',
  vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>I(0,8)*3],['os','Opponent halftime score',()=>I(0,8)*3],['wx','Weather at Soldier Field',()=>P(['Snow','Wind','Clear'])]],
  conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
