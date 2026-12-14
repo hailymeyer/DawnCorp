@@ -430,7 +430,7 @@ const ST=[
     {k:'outfits',l:'Outfits',t:'num',fx:[{t:'nights + 1',f:s=>s.nights+1},{t:'nights × 2',f:s=>s.nights*2},{t:'nights + 2 if the forecast is Snow, otherwise nights + 1',f:s=>s.nights+(s.fc=='Snow'?2:1)}]},
     {k:'shoes',l:'Shoes',t:'seg',o:['Heels','Flats','Sneakers','Boots']}]},
   {n:'Toiletries',fin:'Zip the toiletry bag',c:[
-    {k:'bag',l:'Bag',t:'seg',o:['Carry-on','Checked']},
+    {k:'bag',l:'Bag',t:'seg',o:['Carry-on','Checked','Shoulder bag']},
     {k:'liquids',l:'Travel-size bottles',t:'num',fx:[{t:'outfits − 1',rel:'outfits',f:(s,A)=>Math.max(1,A.outfits-1)},{t:'the same as the outfits',rel:'outfits',f:(s,A)=>A.outfits},{t:'outfits + 1',rel:'outfits',f:(s,A)=>A.outfits+1}]}]},
   {n:'Extras',fin:'Close the suitcase',c:[
     {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener','Monster cookies']},
@@ -1255,7 +1255,7 @@ $('#dStations').addEventListener('click',e=>{
 });
 function dStop(){const m=DM;if(!m)return;stopDM();const x=ctrls(DST).find(y=>y.k==m.k),z=zoneOf(x,m.p),si=dStation(m.k);$('#mres-'+m.k).textContent=`Stopped at: ${z}`;SFX.play('ching');$('#dfin'+si).textContent='Done ✓';dsend({t:'pick',k:m.k,v:z});dsend({t:'fin',si})}
 if(LOCAL)setTimeout(()=>netWarn('Local test mode (no Firebase yet)'),300);
-window.__dc={jump:i=>{G.cutFor=i;G.i=i-1;G.halftimeShown=true;intro()},G:()=>G,solve,ctrls,ST,SI,owners,schedule,VIEW:()=>VIEW,PV:()=>PV,READERS:()=>READERS};
+window.__dc={poolOf,rulesFor,intRules,jump:i=>{G.cutFor=i;G.i=i-1;G.halftimeShown=true;intro()},G:()=>G,solve,ctrls,ST,SI,owners,schedule,VIEW:()=>VIEW,PV:()=>PV,READERS:()=>READERS};
 
 }
 </script>
