@@ -335,7 +335,7 @@ body.tv .famcard b{font-size:24px}body.tv .famcard span{font-size:21px}
 body.tv .road{display:flex;align-items:center;gap:18px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px}
 body.tv .road svg{height:150px;width:auto;shape-rendering:crispEdges;flex:none}
 body.tv .road p{margin:0;font-size:22px;font-weight:800;line-height:1.35}
-body.tv #dawnSays{font-size:20px}
+body.tv #dawnSays{font-size:20px;margin-top:14px}
 body.tv #game{max-width:none}
 body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 #dawn{padding:10px 12px 120px;max-width:700px;margin:0 auto}
@@ -871,8 +871,8 @@ const THEME={
 const FAMT={pack:'Back at home',wine:"Who's around",cookies:'Around the house',karaoke:'While in the hot tub',breakfast:'Around the house',bears:'On the couch',bears2:'On the couch'};
 function renderFam(st,s){const hs=(HHBY[st.id]||[]).filter(h=>h!='bears');if(!hs.length){$('#famWrap').innerHTML=`<h3>On the road</h3><div class="road">${sprSVG(DC.looks.dawn_road)}<p>${st.blurb}</p></div>`;return}$('#famWrap').innerHTML=hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid">${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:''}
 function fitBoard(){if(ROLE!='tv')return;const w=$('#passWrap');if(!w||w.classList.contains('hide'))return;
-  const b=$('#dawnSays');let z=1.6;
-  for(;z>.55;z-=.05){w.style.zoom=z;const r=w.getBoundingClientRect(),bb=b.getBoundingClientRect();if(bb.bottom<=innerHeight-8&&r.bottom<=innerHeight-8-bb.height)break}
+  let z=1.8;
+  for(;z>.55;z-=.05){w.style.zoom=z;const r=w.getBoundingClientRect();if(r.bottom<=innerHeight-12&&r.right<=w.parentElement.getBoundingClientRect().right+2)break}
 }
 addEventListener('resize',()=>setTimeout(fitBoard,50));
 function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;renderFam(st,s);setTimeout(fitBoard,30);setTimeout(fitBoard,400);
@@ -1172,7 +1172,7 @@ const newRoomCode=()=>Array.from({length:4},()=>LETTERS[Math.floor(Math.random()
 const tvZoom=()=>{const z=Math.max(.6,Math.min(innerWidth/1280,innerHeight/720));$('#game').style.zoom=z;$('#ovc').style.zoom=z*.8};
 async function hostTV(){
   MUSIC.start('title');
-  ROLE='tv';document.body.classList.add('tv');show('game');tvZoom();addEventListener('resize',tvZoom);
+  ROLE='tv';document.body.classList.add('tv');show('game');tvZoom();addEventListener('resize',tvZoom);$('#famWrap').after($('#dawnSays'));
   CODE=newRoomCode();if(await NET.get(room('meta')))CODE=newRoomCode();
   G={code:CODE,i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=CODE;$('#scoreEl').textContent=0;
   await NET.set(`rooms/${CODE}`,{meta:{created:Date.now()},view:{phase:'lobby'}});VIEW={phase:'lobby'};
