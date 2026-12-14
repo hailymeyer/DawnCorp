@@ -433,7 +433,7 @@ const ST=[
     {k:'bag',l:'Bag',t:'seg',o:['Carry-on','Checked','Shoulder bag']},
     {k:'liquids',l:'Travel-size bottles',t:'num',fx:[{t:'outfits − 1',rel:'outfits',f:(s,A)=>Math.max(1,A.outfits-1)},{t:'the same as the outfits',rel:'outfits',f:(s,A)=>A.outfits},{t:'outfits + 1',rel:'outfits',f:(s,A)=>A.outfits+1}]}]},
   {n:'Extras',fin:'Close the suitcase',c:[
-    {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener','Monster cookies']},
+    {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener']},
     {k:'laptop',l:'Laptops',t:'seg',o:['Work laptop','Both laptops','Just the iPad']}]}]},
 {id:'esop',name:'ESOP Closing Day',blurb:'A retiring owner is selling to his employees. Close the deal.',
  vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain on contract',()=>P(['Yes','No'])]],
