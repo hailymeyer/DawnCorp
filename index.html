@@ -183,6 +183,13 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
 .t-tag .hole{position:absolute;top:12px;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#0b1a33;box-shadow:0 0 0 5px #c9ccd2,0 0 0 7px #8a8f98}
 .t-tag .tagwin{position:relative;background:#fff7ea;border-radius:8px;padding:12px 14px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),0 0 0 3px #e9eef5}
 .t-tag .route{font-family:"Bowlby One";font-size:26px;margin-top:6px;letter-spacing:1px}.t-tag .route span{color:#c8102e;font-size:20px}
+ #famWrap{margin-top:14px}#famWrap:empty{display:none}
+#famWrap h3{margin:0 0 8px;font-family:"Bowlby One";font-weight:400;font-size:20px;color:#ffd23f}
+.famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.famcard{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
+.famcard .hhi{background:rgba(255,255,255,.08)}
+.famcard b{display:block;font-size:16px}.famcard span{display:block;font-weight:700;font-size:15px;color:#cfe0ff}
+body:not(.tv) #famWrap{display:none}
 .famstat{background:#14254a!important;color:#fff!important;border-radius:14px;padding:12px 14px;margin-top:12px}
 .famstat .hd b{font-family:"Bowlby One";font-weight:400;font-size:18px;color:#ffd23f}
 .famstat .hhi{background:rgba(255,255,255,.08)}
@@ -272,6 +279,7 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
     </aside>
     <div>
       <div id="stations"></div>
+      <div id="famWrap"></div>
       <button class="serve pri" id="submitBtn">Done!</button>
     </div>
   </div>
@@ -816,13 +824,15 @@ const THEME={
  bears:(sc,s)=>({cls:'t-score',keys:['opp','bs','os','wx'],hd:`<div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',
    extra:{cls:'t-couch',keys:['rno','tno'],hd:`<small>THE COUCH</small><b>GAME DAY JERSEYS</b>`,body:couch(s.rno,s.tno),ft:''}}),
 };
-function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;
+const FAMT={pack:'Back at home',wine:"Who's around",cookies:'Around the house',karaoke:'Around the hot tub',breakfast:'Around the house',bears:'On the couch',bears2:'On the couch'};
+function renderFam(st,s){const hs=(HHBY[st.id]||[]).filter(h=>h!='bears');$('#famWrap').innerHTML=hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid">${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:''}
+function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;renderFam(st,s);
   $('.board').classList.toggle('themed',!!THEME[st.id]||st.id=='gate');
   if(THEME[st.id]){const T=THEME[st.id](sc,s);
     const vk=st.vars.filter(([k])=>!T.keys||T.keys.includes(k));
-    const hh=(HHBY[st.id]||[]).map(h=>hhRow(h,st,s)).join('');
+    const hh=(HHBY[st.id]||[]).filter(h=>h=='bears').map(h=>`<dt>${HH[h].l}</dt><dd>${HH[h].v(s)}</dd>`).join('');
     const rows=[...vk.map(([k,l])=>[l,s[k]])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+(hh&&!T.famSep?'<div class="sep"></div>'+hh:'');
-    const fam=hh&&T.famSep?`<div class="sb famstat"><div class="hd"><b>Back at home</b></div><dl>${hh}</dl></div>`:'';
+    const fam='';
     const inner=`<div class="hd">${T.hd}</div><dl>${rows}</dl>${T.ft?`<div class="ft">${T.ft}</div>`:''}`;
     $('.board h2').classList.add('hide');$('#vars').classList.add('hide');$('#passWrap').classList.remove('hide');
     const X=T.extra,ex=X?`<div class="sb ${X.cls}"><div class="hd">${X.hd}</div>${X.body||''}<dl>${st.vars.filter(([k])=>X.keys.includes(k)).map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')}</dl>${X.ft?`<div class="ft">${X.ft}</div>`:''}</div>`:'';
@@ -830,7 +840,7 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;
   $('.board h2').classList.toggle('hide',st.id=='gate');
   if(st.id=='gate'){$('#vars').innerHTML='';$('#vars').insertAdjacentHTML('beforebegin','');$('#passWrap').innerHTML=boardingPass(sc,s);$('#passWrap').classList.remove('hide');$('#vars').classList.add('hide');return}
   $('#passWrap').classList.add('hide');$('#vars').classList.remove('hide');
-  $('#vars').innerHTML=st.vars.map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')+((HHBY[st.id]||[]).length?'<hr>'+HHBY[st.id].map(h=>hhRow(h,st,s)).join(''):'');}
+  $('#vars').innerHTML=st.vars.map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('');}
 function startStage(){
   const sc=G.sched[G.i],st=ST[SI[sc.id]];
   const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn']),heidi:P(['Pouring the red','Already on the couch','Running late']),haily:P(['Bringing bourbon','Talking golf with Ryan','Raiding the snacks']),heidiS:P(['Picking the next song','Checking the water temp','Checking her emails from Brad']),hailyS:P(['Refilling drinks','Ordering crab rangoon','Inside eating a monster cookie']),ella:P(['Eating monster cookies','Playing with the dogs','Asking for one more cookie']),aubry:P(['Eating monster cookies','On her phone','Sneaking Kasha a cookie'])};
@@ -1078,7 +1088,7 @@ const MUSIC=(()=>{let muted=false,ac=null,master=null,on=false,next=0,step=0,iv=
   return {start(song){if(song&&SONGS[song]&&SONGS[song]!==cur){cur=SONGS[song];SPBc=60/cur.bpm/2;step=0}try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);
         noiseBuf=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
       if(ac.state=='suspended')ac.resume();if(on)return;if(muted)return;on=true;next=ac.currentTime+.05;step=0;iv=setInterval(sched,40);$('#musicBtn').classList.remove('hide');$('#musicBtn').textContent='♪ Music on'}catch(e){}},
-    stop(){if(!on)return;on=false;clearInterval(iv);if(master){const g=master.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.4);setTimeout(()=>{if(!on&&master)master.gain.value=.55},500)}$('#musicBtn').textContent='♪ Music off'},
+    stop(){if(!on)return;on=false;clearInterval(iv);if(master){const g=master.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.4);setTimeout(()=>{if(!on&&master)master.gain.value=.55},500)}$('#musicBtn').textContent='♪ Music off';if(!muted)$('#musicBtn').classList.add('hide')},
     toggle(){if(on){muted=true;this.stop()}else{muted=false;this.start()}},get on(){return on}}})();
 // ---------- Opening introduction (TV) ----------
 $('#musicBtn').onclick=()=>MUSIC.toggle();
