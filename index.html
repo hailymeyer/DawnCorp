@@ -462,8 +462,8 @@ const ST=[
     {k:'left',l:'Leftovers',t:'seg',o:['Box it for Evan','Box it for Dawn','Leave it']}]},
   {n:'Heading out',fin:'Head to the car',c:[
     {k:'stars',l:'Review stars',t:'seg',o:['3 stars','4 stars','5 stars']},
-    {k:'textr',l:'Text Ryan',t:'seg',o:['Photo of the steak','"On my way"','Nothing']},
-    {k:'dogs',l:'Bring home for the dogs',t:'seg',o:['Steak bone for Kasha','Bacon from the wedge for Eva','Nothing for the dogs']}]}]},
+    {k:'textr',l:'Text Ryan',t:'seg',o:['Photo of my steak','Photo of Evan and I','Nothing']},
+    {k:'dogs',l:'Bring home for the dogs',t:'seg',o:['Bone for Kasha','Tomato from the salad for Eva','Nothing']}]}]},
 {id:'gate',name:'Gate Change Panic',blurb:'Dawn is flying home. The departures board has other plans.',
  vars:[['air','Airline',()=>P(['Southwest','Delta','American','United'])],['oc','Concourse',()=>P(['A','B','C','D'])],['on','Gate',()=>I(1,30)],['fs','Flight status',()=>P(['On time','Delayed','Boarding now'])],['grp','Boarding group',()=>I(1,5)],['tsa','TSA line',()=>P(['Short','Long','PreCheck closed'])]],
  conds:[c("Dawn is flying Southwest",s=>s.air=='Southwest'),c("Dawn is flying Delta",s=>s.air=='Delta'),c('the flight status is Gate change',s=>s.fs=='Gate change'),c('the flight is Delayed',s=>s.fs=='Delayed'),c("Dawn's boarding group is 1 or 2",s=>s.grp<=2),c('PreCheck is closed',s=>s.tsa=='PreCheck closed'),c('the concourse is C',s=>s.oc=='C')],
