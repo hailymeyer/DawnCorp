@@ -236,6 +236,9 @@ body:not(.tv) #famWrap{display:none}
 .t-loan{background:#f4f7fb!important;color:#14213d;font-family:Georgia,serif}
 .t-loan .loanhd{text-align:center;border-bottom:3px double #14213d;padding:4px 0 6px}.t-loan .loanhd small{display:block;letter-spacing:2px;font-size:11px}.t-loan .loanhd b{font-size:18px}
 .t-loan .loanhd.am{margin-top:8px}
+body.tv .t-loan.wide .doc{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+body.tv .t-contract .sig{display:inline-block;margin-right:14px}
+.amnote{font-size:10px;line-height:1.35;margin:4px 12px 10px;color:#44506a}
 .amort{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}.amort th,.amort td{border:1px solid #c5cfdd;padding:2px 4px;text-align:right}.amort th{background:#dfe7f2}.amort td:first-child,.amort th:first-child{text-align:center}
 .t-contract .ring{position:absolute;right:18px;bottom:44px;width:70px;height:70px;border-radius:50%;border:6px solid rgba(120,72,30,.35);transform:rotate(-12deg)}
 .t-label{background:#f3e6cf;color:#4a1020;border:6px double #7a1f2b;font-family:Georgia,serif}.t-label .hd{text-align:center}.t-label .hd b{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:24px}
@@ -334,6 +337,7 @@ body.tv .st h3{font-size:24px}
 body.tv .kgrid{grid-template-columns:minmax(0,60%) minmax(0,1fr)!important;gap:22px}
 body.tv #stations{display:none}
 body.tv #passWrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center}
+body.tv #passWrap>.sb.wide{flex:1 1 100%;max-width:none}
 body.tv #passWrap>.sb{flex:1 1 280px;max-width:520px;width:auto!important;margin-top:0!important;box-sizing:border-box}
 body.tv .phone{min-height:0}
 body.tv #passWrap>.t-phone{flex:0 0 auto}
@@ -489,8 +493,8 @@ const ST=[
     {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener']},
     {k:'laptop',l:'Laptops',t:'seg',o:['Work laptop','Both laptops','Just the iPad']}]}]},
 {id:'esop',name:'ESOP Closing Day',blurb:'A retiring owner is selling to his employees. Close the deal.',
- vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain',()=>P(['Yes','No'])],['pct','ESOP buys (%)',()=>P([30,51,100])],['bank','Lender',()=>P(['First Bank of Omaha','Midwest Commerce Bank','Prairie State Bank','Heartland Trust Bank'])],['rate','Interest rate',()=>P([5.5,6.25,7,7.75])],['term','Loan term (years)',()=>P([7,10,15])]],
- conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the valuation is over $50M',s=>s.val>50),c("there's a coffee stain on the purchase agreement",s=>s.stain=='Yes'),c('the ESOP is buying 100% of the company',s=>s.pct==100),c('the interest rate is 7% or higher',s=>s.rate>=7),c('the loan term is 15 years',s=>s.term==15),c('the lender is First Bank of Omaha',s=>s.bank=='First Bank of Omaha'),c('the annual loan payment is over $3M',s=>esopNums(s).pay>3e6)],
+ vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain',()=>P(['Yes','No'])],['pct','ESOP buys (%)',()=>P([30,51,100])],['bank','Lender',()=>P(['First Bank of Omaha','Midwest Commerce Bank','Prairie State Bank','Heartland Trust Bank'])],['rate','Interest rate',()=>P([5.5,6.25,7,7.75])],['term','Loan term (years)',()=>P([7,10,15])],['src','Outside loan',()=>P(['Bank','Seller note'])],['irate','Inside loan rate',()=>P([4,4.5,5,5.5])],['iterm','Inside loan term (years)',()=>P([15,20,25])]],
+ conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the valuation is over $50M',s=>s.val>50),c("there's a coffee stain on the purchase agreement",s=>s.stain=='Yes'),c('the ESOP is buying 100% of the company',s=>s.pct==100),c('the outside loan is a Seller Note',s=>s.src=='Seller note'),c('the outside loan rate is 7% or higher',s=>s.rate>=7),c('the inside loan term is 20 years or more',s=>s.iterm>=20),c('the annual ESOP loan payment is over $1M',s=>esopNums(s).pay>1e6),c('more than 5,000 shares are released each year',s=>esopNums(s).rel>5000)],
  sts:[
   {n:'Review',fin:'Sign the docs',c:[
     {k:'stamp',l:'Stamp',t:'seg',o:['Approve','Deny','Send to Legal']},
@@ -654,15 +658,21 @@ function bill(s){const items=[[`S1 ${s.es} · ${s.et}`,PRICE[s.es]],[s.ds=='Wedg
 function receiptHTML(s){const b=bill(s);const L=(a,v,cls='')=>`<div class="rl ${cls}"><span>${a}</span><span>${v}</span></div>`;
   return `<div class="rcpt">${L(`TABLE ${s.tbl}`,`SERVER: ${s.server.toUpperCase()}`,'sm')}${L('GUESTS: 2',`8:${String(s.mm).padStart(2,'0')} PM`,'sm')}${L('SEAT 1: EVAN','SEAT 2: DAWN','sm')}<div class="rdash"></div>${b.items.map(([n,v])=>L(n,money(v))).join('')}<div class="rdash"></div>${L('SUBTOTAL',money(b.sub))}${L('TAX',money(b.tax))}${L(`TIP (${s.tipp}%)`,money(b.tip))}${L('TOTAL',money(b.total),'tot')}<div class="rdash"></div>${L('VISA ****1224','DAWN','sm')}<p class="thx">THANK YOU! COME BACK SOON</p></div>`}
 const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
-function esopNums(s){const shares=100000,price=s.val*1e6/shares,bought=Math.round(shares*s.pct/100),total=bought*price,r=s.rate/100,n=s.term,pay=total*r/(1-Math.pow(1+r,-n));
-  let bal=total;const rows=[];for(let y=1;y<=n;y++){const int=bal*r,pr=pay-int;bal=Math.max(0,bal-pr);rows.push({y,int,pr,bal})}return {shares,price,bought,total,pay,rows}}
+function esopNums(s){const shares=100000,price=s.val*1e6/shares,bought=Math.round(shares*s.pct/100),total=bought*price;
+  const amort=(P,rt,n)=>{const r=rt/100,pay=P*r/(1-Math.pow(1+r,-n));let bal=P;const rows=[];for(let y=1;y<=n;y++){const int=bal*r,pr=y==n?bal:pay-int;bal=y==n?0:bal-pr;rows.push({y,int,pr,bal})}return {pay,rows}};
+  const out=amort(total,s.rate,s.term),ins=amort(total,s.irate,s.iterm);
+  // principal-and-interest method: level payments release the same share of the suspense account each year
+  const rel=Math.floor(bought/s.iterm);let left=bought;ins.rows.forEach((r,i)=>{const n=i==ins.rows.length-1?left:rel;r.rel=n;left-=n;r.susp=left});
+  return {shares,price,bought,total,outPay:out.pay,pay:ins.pay,rows:ins.rows,rel}}
 function spaHTML(s){const N=esopNums(s),co=`${s.owner.split(' ')[0]}'s ${s.biz} Co.`;
   const L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
   return `<div class="doc">${L('Seller',s.owner)}${L('Company',co)}${L('Employees',s.emp)}${L('Buyer','ESOP Trust · Dawn, TI-Trust, Trustee')}${L('Company valuation',usd(s.val*1e6))}${L('Shares purchased',`${N.bought.toLocaleString('en-US')} of ${N.shares.toLocaleString('en-US')} (${s.pct}%)`)}${L('Price per share',usd(N.price))}${L('Total purchase price',usd(N.total))}<p class="sig">x ________________ ${s.owner}, Seller</p><p class="sig">x ________________ Dawn, Trustee</p></div>`}
-function loanHTML(s){const N=esopNums(s);const L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
+function outsideHTML(s){const N=esopNums(s),co=`${s.owner.split(' ')[0]}'s ${s.biz} Co.`,L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
+  return `<div class="loanhd"><small>OUTSIDE LOAN · ${s.src=='Bank'?'BANK LOAN AGREEMENT':'SELLER PROMISSORY NOTE'}</small><b>${s.src=='Bank'?s.bank:s.owner+', Lender'}</b></div><div class="doc">${L('Borrower',co)}${L('Principal',usd(N.total))}${L('Interest rate',s.rate+'%')}${L('Term',s.term+' years')}${L('Annual payment',usd(N.outPay))}</div>`}
+function loanHTML(s){const N=esopNums(s),co=`${s.owner.split(' ')[0]}'s ${s.biz} Co.`,L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`,n=v=>Math.round(v).toLocaleString('en-US');
   const show=N.rows.length<=8?N.rows:[...N.rows.slice(0,4),null,...N.rows.slice(-2)];
-  return `<div class="loanhd"><small>ESOP LOAN AGREEMENT</small><b>${s.bank}</b></div><div class="doc">${L('Borrower','ESOP Trust')}${L('Principal',usd(N.total))}${L('Interest rate',s.rate+'%')}${L('Term',s.term+' years')}${L('Annual payment',usd(N.pay))}</div>
-  <div class="loanhd am"><small>AMORTIZATION SCHEDULE</small></div><table class="amort"><tr><th>Yr</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr>${show.map(r=>r?`<tr><td>${r.y}</td><td>${usd(N.pay)}</td><td>${usd(r.int)}</td><td>${usd(r.pr)}</td><td>${usd(r.bal)}</td></tr>`:'<tr><td colspan="5">⋮</td></tr>').join('')}</table>`}
+  return `<div class="loanhd"><small>INSIDE LOAN · ESOP LOAN AGREEMENT</small><b>${co} → ESOP Trust</b></div><div class="doc">${L('Lender',co)}${L('Borrower','ESOP Trust')}${L('Principal',usd(N.total))}${L('Interest rate',s.irate+'%')}${L('Term',s.iterm+' years')}${L('Annual payment',usd(N.pay))}${L('Shares in suspense at closing',n(N.bought))}</div>
+  <div class="loanhd am"><small>AMORTIZATION SCHEDULE · INSIDE LOAN</small></div><table class="amort"><tr><th>Yr</th><th>Payment*</th><th>Interest</th><th>Principal</th><th>Balance</th><th>Shares released</th><th>In suspense</th></tr>${show.map(r=>r?`<tr><td>${r.y}</td><td>${usd(N.pay)}</td><td>${usd(r.int)}</td><td>${usd(r.pr)}</td><td>${usd(r.bal)}</td><td>${n(r.rel)}</td><td>${n(r.susp)}</td></tr>`:'<tr><td colspan="7">⋮</td></tr>').join('')}</table><p class="amnote">*Each year the company contributes this amount to the ESOP Trust, and the Trust pays it straight back to the company. Shares are released from suspense to employee accounts in proportion to the payments made.</p>`}
 const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)].filter(x=>!(st.id=='karaoke'&&/buying bourbon/.test(x.t)));
 const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
 const SI=Object.fromEntries(ST.map((s,i)=>[s.id,i]));
@@ -884,7 +894,7 @@ const THEME={
  evan:(sc,s)=>({cls:'t-check',keys:[],hd:`<b>THE DROVER</b><small>STEAKHOUSE · OMAHA</small>`,ft:receiptHTML(s),
    extra:{cls:'t-golf',keys:['golf','bet'],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s),ft:`TOTAL ${s.golf} · BET: ${s.bet.toUpperCase()}`}}),
  esop:(sc,s)=>({cls:'t-contract',keys:[],hd:`<small>EXHIBIT A</small><b>Stock Purchase Agreement</b>`,body:spaHTML(s),ft:`${s.stain=='Yes'?'<div class="ring"></div>':''}`,
-   extra:{cls:'t-loan',keys:[],hd:'',body:loanHTML(s)}}),
+   extra:{cls:'t-loan',keys:[],hd:'',body:outsideHTML(s)},extra2:{cls:'t-loan wide',keys:[],hd:'',body:loanHTML(s)}}),
  wine:(sc,s)=>({cls:'t-label',hd:`<small>CHÂTEAU DAWN</small><b>Friday Night Reserve</b>`,ft:'BOTTLED AFTER A LONG WEEK · 750 ML'}),
  cookies:(sc,s)=>({cls:'t-recipe',hd:`<small>FROM THE KITCHEN OF DAWN</small><b>Monster Cookies</b>`,ft:'BAKE WITH LOVE. HIDE FROM KASHA.'}),
  karaoke:(sc,s)=>({cls:'t-neon',hd:`<small>♪ NOW SINGING ♪</small><b>DAWN</b>`,ft:'HOT TUB KARAOKE · NO REFUNDS'}),
@@ -908,8 +918,9 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;renderFam(st,s);setTi
     const fam='';
     const inner=`<div class="hd">${T.hd}</div>${T.body||''}<dl>${rows}</dl>${T.ft?`<div class="ft">${T.ft}</div>`:''}`;
     $('.board h2').classList.add('hide');$('#vars').classList.add('hide');$('#passWrap').classList.remove('hide');
+    const sbx=X=>X?`<div class="sb ${X.cls}"><div class="hd">${X.hd}</div>${X.body||''}<dl></dl></div>`:'';
     const X=T.extra,ex=X?`<div class="sb ${X.cls}"><div class="hd">${X.hd}</div>${X.body||''}<dl>${st.vars.filter(([k])=>X.keys.includes(k)).map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')}</dl>${X.ft?`<div class="ft">${X.ft}</div>`:''}</div>`:'';
-    $('#passWrap').innerHTML=`<div class="sb ${T.cls}">${T.wrap?`<div class="strap"></div><div class="tagbody"><span class="hole"></span><div class="tagwin">${inner}</div></div>`:inner}</div>${ex}${fam}`;return}
+    $('#passWrap').innerHTML=`<div class="sb ${T.cls}">${T.wrap?`<div class="strap"></div><div class="tagbody"><span class="hole"></span><div class="tagwin">${inner}</div></div>`:inner}</div>${ex}${sbx(T.extra2)}${fam}`;return}
   $('.board h2').classList.toggle('hide',st.id=='gate');
   if(st.id=='gate'){$('#vars').innerHTML='';$('#vars').insertAdjacentHTML('beforebegin','');$('#passWrap').innerHTML=boardingPass(sc,s);$('#passWrap').classList.remove('hide');$('#vars').classList.add('hide');return}
   $('#passWrap').classList.add('hide');$('#vars').classList.remove('hide');
