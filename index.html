@@ -609,7 +609,7 @@ const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>
 const shuf=(arr,r)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function table(seed,pool,opts){
   const r=rng(hash(seed)),seen=new Set(),conds=[];
-  for(const x of shuf(pool,r)){if(!seen.has(x.t)){seen.add(x.t);conds.push(x)}if(conds.length==3)break}
+  for(const x of shuf(pool,r)){if(!seen.has(x.t)){seen.add(x.t);conds.push(x)}if(conds.length==2)break}
   // the Otherwise answer never repeats in an If line, so every rule matters
   const outs=shuf(opts,r),def=outs[0],rest=outs.length>1?outs.slice(1):outs;
   return {list:conds.map((x,i)=>({c:x,o:rest[i%rest.length]})),def};
