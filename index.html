@@ -193,7 +193,15 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
 .t-cert{background:#fffaf0;color:#3b2a08;margin-top:12px;border:8px double #b08d3c;font-family:Georgia,serif}.t-cert .hd{text-align:center}.t-cert .hd b{font-family:Georgia,serif;font-size:20px;color:#7a5a12}.t-cert .seal{width:54px;height:54px;border-radius:50%;background:radial-gradient(#d9a62e,#a8741a);margin:4px auto 0;box-shadow:0 0 0 4px #f3d27a inset}
 .t-couch{background:#1b2a4a;color:#fff;margin-top:12px}.t-couch svg{display:block;width:100%}
 .t-key{background:linear-gradient(135deg,#1b1a20,#454556);color:#fff}.t-key .stripe{height:26px;background:#000;margin:6px 0 0}.t-key .hd b{font-size:26px}
-.t-check{background:#fffdf7;color:#222;font-family:"Courier New",monospace}.t-check .hd{text-align:center;border-bottom:2px dashed #999}.t-check .hd b{font-family:"Courier New",monospace;font-weight:900}
+.t-check{background:#fffdf7;color:#222;font-family:"Courier New",monospace}.t-check .hd{text-align:center;border-bottom:2px dashed #999}.t-check .rcpt{font-family:"Courier New",monospace;font-size:13px;padding:2px 2px 0}
+.t-check .rl{display:flex;justify-content:space-between;gap:10px;line-height:1.45}
+.t-check .rl.sm{font-size:11px;color:#555}
+.t-check .rl.tot{font-weight:900;font-size:15px}
+.t-check .rdash{border-top:2px dashed #aaa;margin:6px 0}
+.t-check .thx{text-align:center;font-size:11px;margin:6px 0 0;letter-spacing:1px}
+.t-check .hd small{display:block}
+.t-check .ft{border:0!important;padding-top:0!important}
+.t-check .hd b{font-family:"Courier New",monospace;font-weight:900}
 .t-contract{background:#fff;color:#1b1a20;font-family:Georgia,serif}.t-contract .hd{text-align:center;border-bottom:3px double #1b1a20}.t-contract .hd b{font-family:Georgia,serif;font-weight:700;font-size:20px}.t-contract .ring{position:absolute;right:18px;bottom:44px;width:70px;height:70px;border-radius:50%;border:6px solid rgba(120,72,30,.35);transform:rotate(-12deg)}
 .t-label{background:#f3e6cf;color:#4a1020;border:6px double #7a1f2b;font-family:Georgia,serif}.t-label .hd{text-align:center}.t-label .hd b{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:24px}
 .t-recipe{background:repeating-linear-gradient(#fff 0 27px,#9cc3e6 27px 28px);color:#1b1a20;border-left:0}.t-recipe::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:#e86a6a}.t-recipe .hd,.t-recipe dl,.t-recipe .ft{padding-left:42px}.t-recipe .hd b{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:400;font-size:28px;color:#b8430e}
@@ -445,18 +453,17 @@ const ST=[
     {k:'towels',l:'Extra towels',t:'num',fx:[{t:'the floor ÷ 3, rounded up',rel:'floor',f:(s,A)=>up(A.floor/3)},{t:'the floor − 5 (at least 1)',rel:'floor',f:(s,A)=>Math.max(1,A.floor-5)},{t:'the floor ÷ 2, rounded up',rel:'floor',f:(s,A)=>up(A.floor/2)}]},
     {k:'wake',l:'Wake-up call',t:'seg',o:['5:00 AM','6:00 AM','7:00 AM','No call']},
     {k:'drink',l:'Nightcap',t:'seg',o:['Red wine','Bourbon','Skip it']}]}]},
-{id:'evan',name:'Dinner with Evan',blurb:'Dawn drives to Omaha to take Evan to dinner at The Drover. Party of two. Dawn is paying. Obviously.',
- vars:[['golf','Evan\'s golf score today',()=>I(72,110)],['bet','Evan\'s golf bet',()=>'Push'],['wait','Restaurant wait (min)',()=>I(0,12)*5],['game','Creighton plays tonight',()=>P(['Yes','No'])]],
- conds:[c("Evan's bet was a Push",s=>s.bet=='Push'),c('Evan lost his golf bet',s=>s.bet=='Lost'),c("Evan's golf score is over 95",s=>s.golf>95),c('Creighton plays tonight',s=>s.game=='Yes'),c('the wait is 30 minutes or more',s=>s.wait>=30)],
+{id:'evan',name:'Dinner with Evan',blurb:'Dawn drove to Omaha to take Evan to dinner at The Drover. The check is on the TV. Now wrap it up.',
+ vars:[['golf','Evan\'s golf score today',()=>I(72,110)],['bet','Evan\'s golf bet',()=>'Push'],['tbl','Table',()=>I(3,28)],['server','Server',()=>P(['Brenda','Marco','Shelby','Kyle'])],['es',"Evan's steak",()=>P(['Ribeye','Filet','New York Strip','Prime Rib'])],['et',"Evan's steak temp",()=>P(['Rare','Medium rare','Medium','Well done'])],['ds',"Dawn's order",()=>P(['Filet','Sirloin','Wedge salad'])],['apps','Appetizers',()=>I(1,3)],['wine',"Dawn's glasses of red",()=>I(1,3)],['tipp','Tip %',()=>P([15,18,20,25])],['mm','Minute',()=>I(5,58)]],
+ conds:[c('Evan ordered the Ribeye',s=>s.es=='Ribeye'),c("Evan's steak was Well done",s=>s.et=='Well done'),c('they ordered 3 appetizers',s=>s.apps==3),c('Dawn tipped 20% or more',s=>s.tipp>=20),c('the total is over $200',s=>bill(s).total>200),c('Dawn had 3 glasses of red',s=>s.wine==3),c('Dawn ordered the Wedge salad',s=>s.ds=='Wedge salad'),c('the server was Brenda',s=>s.server=='Brenda'),c('Evan lost his golf bet',s=>s.bet=='Lost'),c("Evan's golf score is over 95",s=>s.golf>95),c('Evan made 10 or more pars',s=>golfPars(s)>=10),c('Evan made 5 or fewer pars',s=>golfPars(s)<=5),c("Evan's back nine was worse than his front nine",s=>{const [f,b]=golfFront(s);return b>f})],
  sts:[
-  {n:'Table',fin:'Get a table',c:[
-    {k:'seat',l:'Where they sit',t:'seg',o:['Booth','At the bar','By the window','Back corner']}]},
-  {n:'Order',fin:'Place the order',c:[
-    {k:'entree',l:"Evan's steak",t:'seg',o:['Ribeye','Filet','New York Strip','Prime Rib']},
-    {k:'cook',l:'Cooked',t:'seg',o:['Rare','Medium rare','Medium','Well done']},
-    {k:'apps',l:'Appetizers',t:'num',fx:[{t:'2 if Evan won his bet, otherwise 1',f:s=>s.bet=='Won'?2:1},{t:'3 if Creighton plays tonight, otherwise 2',f:s=>s.game=='Yes'?3:2},{t:'the wait ÷ 15, rounded up (at least 1)',f:s=>Math.max(1,up(s.wait/15))}]}]},
-  {n:'Check',fin:'Pay the check',c:[
-    {k:'tip',l:'Tip',t:'seg',o:['18%','20%','25%']}]}]},
+  {n:'At the table',fin:'Flag down the server',c:[
+    {k:'tell',l:'What to tell the server',t:'seg',o:['Everything was perfect','The steak was a little overdone','Can we get boxes?','Just the check, please']},
+    {k:'left',l:'Leftovers',t:'seg',o:['Box it for Evan','Box it for Dawn','Leave it']}]},
+  {n:'Heading out',fin:'Head to the car',c:[
+    {k:'stars',l:'Review stars',t:'seg',o:['3 stars','4 stars','5 stars']},
+    {k:'textr',l:'Text Ryan',t:'seg',o:['Photo of the steak','"On my way"','Nothing']},
+    {k:'dogs',l:'Bring home for the dogs',t:'seg',o:['Steak bone for Kasha','Bacon from the wedge for Eva','Nothing for the dogs']}]}]},
 {id:'gate',name:'Gate Change Panic',blurb:'Dawn is flying home. The departures board has other plans.',
  vars:[['air','Airline',()=>P(['Southwest','Delta','American','United'])],['oc','Concourse',()=>P(['A','B','C','D'])],['on','Gate',()=>I(1,30)],['fs','Flight status',()=>P(['On time','Delayed','Boarding now'])],['grp','Boarding group',()=>I(1,5)],['tsa','TSA line',()=>P(['Short','Long','PreCheck closed'])]],
  conds:[c("Dawn is flying Southwest",s=>s.air=='Southwest'),c("Dawn is flying Delta",s=>s.air=='Delta'),c('the flight status is Gate change',s=>s.fs=='Gate change'),c('the flight is Delayed',s=>s.fs=='Delayed'),c("Dawn's boarding group is 1 or 2",s=>s.grp<=2),c('PreCheck is closed',s=>s.tsa=='PreCheck closed'),c('the concourse is C',s=>s.oc=='C')],
@@ -576,6 +583,13 @@ const HHBY={pack:['ryan','kasha'],wine:['ryan','luna','heidi','haily'],cookies:[
 const sprSVG=sp=>{let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 ${sp.rows[0].length} ${sp.rows.length}">${h}</svg>`};
 const hhLook=(h,st,s)=>h=='ryan'?DC.looks[st.id=='karaoke'?'ryan_tub':'ryan_shirt']:h=='tyler'?(st.id=='bears2'&&s.tno?DC.jersey('tyler',s.tno):DC.looks.tyler_tee):h=='evan'?DC.looks.evan_golf:h=='heidi'?DC.looks.heidi_wine:h=='haily'?DC.looks.haily_wine:h=='heidiS'?DC.looks.heidi_tub:h=='hailyS'?DC.looks.haily_tub:h=='ella'?DC.looks.ella:h=='aubry'?DC.looks.aubry:DC.dogs[h]||null;
 const hhRow=(h,st,s)=>{const sp=hhLook(h,st,s);return `<dt class="hhdt"><span class="hhi">${sp?sprSVG(sp):''}</span>${HH[h].l}</dt><dd class="hhdd">${HH[h].v(s)}</dd>`};
+const PRICE={Ribeye:58,Filet:54,'New York Strip':52,'Prime Rib':49,Sirloin:42,'Wedge salad':14};
+const APPS=[['Onion rings',12],['Shrimp cocktail',18],['Crab cakes',19]];
+const money=n=>'$'+n.toFixed(2);
+function bill(s){const items=[[`S1 ${s.es} · ${s.et}`,PRICE[s.es]],[s.ds=='Wedge salad'?'S2 Wedge salad':`S2 ${s.ds} · Medium`,PRICE[s.ds]],...APPS.slice(0,s.apps),[`Glass Cab x${s.wine}`,16*s.wine],['Coke',4]];
+  const sub=items.reduce((a,b)=>a+b[1],0),tax=Math.round(sub*7.5)/100,tip=Math.round(sub*s.tipp)/100;return {items,sub,tax,tip,total:sub+tax+tip}}
+function receiptHTML(s){const b=bill(s);const L=(a,v,cls='')=>`<div class="rl ${cls}"><span>${a}</span><span>${v}</span></div>`;
+  return `<div class="rcpt">${L(`TABLE ${s.tbl}`,`SERVER: ${s.server.toUpperCase()}`,'sm')}${L('GUESTS: 2',`8:${String(s.mm).padStart(2,'0')} PM`,'sm')}${L('SEAT 1: EVAN','SEAT 2: DAWN','sm')}<div class="rdash"></div>${b.items.map(([n,v])=>L(n,money(v))).join('')}<div class="rdash"></div>${L('SUBTOTAL',money(b.sub))}${L('TAX',money(b.tax))}${L(`TIP (${s.tipp}%)`,money(b.tip))}${L('TOTAL',money(b.total),'tot')}<div class="rdash"></div>${L('VISA ****1224','DAWN','sm')}<p class="thx">THANK YOU! COME BACK SOON</p></div>`}
 const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)].filter(x=>!(st.id=='karaoke'&&/buying bourbon/.test(x.t)));
 const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
 const SI=Object.fromEntries(ST.map((s,i)=>[s.id,i]));
@@ -767,8 +781,11 @@ function boardingPass(sc,s){const seed=G.code+'pass';
   <div><small>GROUP</small><span>${s.grp}</span></div><div><small>STATUS</small><span class="${s.fs=='Gate change'?'gc':''}">${s.fs.toUpperCase()}</span></div>
   <div style="grid-column:1/-1"><small>TSA LINE</small><span>${s.tsa}</span></div></div>
   <div class="tear"></div><div class="codes">${qr(seed)}<div style="flex:1;min-width:0">${barcode(seed)}<div style="font-size:11px;font-weight:900;letter-spacing:.2em;text-align:center">${(hash(seed)%1e10+'').padStart(10,'0')}</div></div></div></div>`}
-function golfCard(s){const par=[4,4,3,5,4,4,3,4,5,4,3,4,5,4,4,3,5,4],r=rng(hash(G.code+'golf'+s.golf)),st=[...par];let extra=s.golf-72;
-  while(extra>0){const i=Math.floor(r()*18);if(st[i]-par[i]<3){st[i]++;extra--}}
+function golfHoles(s){const par=[4,4,3,5,4,4,3,4,5,4,3,4,5,4,4,3,5,4],r=rng(hash(G.code+'golf'+s.golf)),st=[...par];let extra=s.golf-72;
+  while(extra>0){const i=Math.floor(r()*18);if(st[i]-par[i]<3){st[i]++;extra--}}return {par,st}}
+const golfPars=s=>{const {par,st}=golfHoles(s);return st.filter((v,i)=>v==par[i]).length};
+const golfFront=s=>{const {st}=golfHoles(s);return [st.slice(0,9).reduce((a,b)=>a+b,0),st.slice(9).reduce((a,b)=>a+b,0)]};
+function golfCard(s){const {par,st}=golfHoles(s);
   const row=(a,b)=>`<tr><th>Hole</th>${a.map((_,i)=>`<th>${i+b+1}</th>`).join('')}</tr><tr><th>Par</th>${a.map((_,i)=>`<td>${par[i+b]}</td>`).join('')}</tr><tr><th>Evan</th>${a.map((v,i)=>`<td class="${v>par[i+b]?'o':''}">${v}</td>`).join('')}</tr>`;
   return `<table>${row(st.slice(0,9),0)}</table><table>${row(st.slice(9),9)}</table>`}
 function fan(x,num,name,beard){return `<g transform="translate(${x},0)">
@@ -788,7 +805,7 @@ const THEME={
  bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('SOLDIER FIELD · HALFTIME','SOLDIER FIELD · HALFTIME SCORE');t.extra.hd=`<small>THE COUCH</small><b>NEW LUCKY JERSEYS</b>`;return t},
  pack:(sc,s)=>({cls:'t-tag',wrap:1,famSep:1,hd:`<small>IF FOUND, RETURN TO</small><b>DAWN · ST. LOUIS</b><div class="route">STL <span>✈</span> ${s.dest}</div>`,ft:`${s.nights} NIGHT${s.nights>1?'S':''} · ${s.chain.toUpperCase()}`}),
  hotel:(sc,s)=>({cls:'t-key',hd:`<small>ROOM KEY · ${s.status.toUpperCase()} MEMBER</small><b>${s.chain}</b>`,ft:'<div class="stripe"></div>'}),
- evan:(sc,s)=>({cls:'t-check',keys:['wait','game'],hd:`<small>GUEST CHECK · TABLE FOR 2</small><b>THE DROVER · OMAHA</b>`,ft:'TOTAL: DAWN IS PAYING. OBVIOUSLY.',
+ evan:(sc,s)=>({cls:'t-check',keys:[],hd:`<b>THE DROVER</b><small>STEAKHOUSE · OMAHA</small>`,ft:receiptHTML(s),
    extra:{cls:'t-golf',keys:['golf','bet'],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s),ft:`TOTAL ${s.golf} · BET: ${s.bet.toUpperCase()}`}}),
  esop:(sc,s)=>({cls:'t-contract',keys:['owner','biz','stain'],hd:`<small>EMPLOYEE STOCK OWNERSHIP PLAN</small><b>Closing Documents</b>`,ft:`x ________________ Dawn, TI-Trust${s.stain=='Yes'?'<div class="ring"></div>':''}`,
    extra:{cls:'t-cert',keys:['emp','val'],hd:`<small>STOCK CERTIFICATE</small><b>${s.owner}'s ${s.biz} Co.</b>`,body:'<div class="seal"></div>',ft:'SHARES HELD IN TRUST FOR THE EMPLOYEES'}}),
