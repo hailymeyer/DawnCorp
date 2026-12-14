@@ -632,6 +632,7 @@ const tblH=(h,T)=>`<div class="tbl"><h4>${h}</h4><p class="order">First true rul
 let M={code:'',me:1,tab:'pack'};
 function manualStage(st){
   const R=rulesFor(M.code,st),me=M.me,all=ctrls(st),O=owners(M.code,st);let h='';
+  if(O._order==me)h+=tblH(`Order: finish this station FIRST (${st.sts.map(x=>x.n).join(', ')})`,R._order);
   for(const x of all.filter(x=>O[x.k]==me)){
     if(x.t=='num'){
       const f=R[x.k],src=f.rel&&all.find(y=>y.k==f.rel),need=all.filter(y=>y.t=='num'&&R[y.k].rel==x.k&&O[y.k]!=me);
@@ -639,7 +640,6 @@ function manualStage(st){
     }else if(x.fixed)h+=`<div class="tbl"><h4>${x.l}</h4><p>${x.fixedT}</p></div>`;
     else h+=tblH(x.t=='meter'?`${x.l}: stop when it hits…`:x.l,R[x.k]);
   }
-  if(O._order==me)h+=tblH(`Order: finish this station FIRST (${st.sts.map(x=>x.n).join(', ')})`,R._order);
   return `<div class="sect"><h3>${st.name}</h3><p class="memo">${st.blurb}</p>${h||'<p class="none">Nothing for you this stage. Help the others.</p>'}</div>`;
 }
 const DOGI=['eva','kasha','luna'];
