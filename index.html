@@ -264,6 +264,10 @@ body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .cutv{position:fixed;inset:0;background:#000;z-index:9;display:grid;place-items:center}
 .cutv video{width:100vw;height:100vh;object-fit:contain;background:#000}
 .cutv small{position:fixed;bottom:12px;right:16px;color:#777;font-weight:700}
+.hhdt{display:flex;align-items:center;gap:8px}.hhdd{align-self:center}
+.hhi{display:inline-flex;align-items:flex-end;justify-content:center;width:44px;height:44px;flex:none;background:rgba(0,0,0,.06);border-radius:8px}
+.hhi svg{max-width:40px;max-height:40px;width:auto;height:40px;shape-rendering:crispEdges}
+.evspr{display:flex;justify-content:center;margin:0 auto 6px;animation:shake .5s infinite}.evspr svg{height:96px;width:auto;shape-rendering:crispEdges}
 .netwarn{position:fixed;left:8px;bottom:8px;z-index:20;background:#5a1d1d;color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700}
 </style>
 <section id="dawn" class="hide">
@@ -503,6 +507,9 @@ const HH={
   luna:{l:'Luna',v:s=>s.luna,c:[c('Luna is carrying a slipper',s=>s.luna=='Carrying a slipper'),c('Luna is hiding',s=>s.luna=='Hiding')]}
 };
 const HHBY={pack:['ryan','kasha'],wine:['ryan','luna'],cookies:['tyler','kasha','eva'],karaoke:['ryan','evan'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
+const sprSVG=sp=>{let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 ${sp.rows[0].length} ${sp.rows.length}">${h}</svg>`};
+const hhLook=(h,st,s)=>h=='ryan'?DC.looks[st.id=='karaoke'?'ryan_tub':'ryan_shirt']:h=='tyler'?(st.id=='bears2'&&s.tno?DC.jersey('tyler',s.tno):DC.looks.tyler_tee):h=='evan'?DC.looks.evan_golf:DC.dogs[h]||null;
+const hhRow=(h,st,s)=>{const sp=hhLook(h,st,s);return `<dt class="hhdt"><span class="hhi">${sp?sprSVG(sp):''}</span>${HH[h].l}</dt><dd class="hhdd">${HH[h].v(s)}</dd>`};
 const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)];
 const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
 const SI=Object.fromEntries(ST.map((s,i)=>[s.id,i]));
@@ -730,7 +737,7 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;
   $('.board').classList.toggle('themed',!!THEME[st.id]||st.id=='gate');
   if(THEME[st.id]){const T=THEME[st.id](sc,s);
     const vk=st.vars.filter(([k])=>!T.keys||T.keys.includes(k));
-    const rows=[...vk.map(([k,l])=>[l,s[k]])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+((HHBY[st.id]||[]).length?'<div class="sep"></div>'+HHBY[st.id].map(h=>`<dt>${HH[h].l}</dt><dd>${HH[h].v(s)}</dd>`).join(''):'');
+    const rows=[...vk.map(([k,l])=>[l,s[k]])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+((HHBY[st.id]||[]).length?'<div class="sep"></div>'+HHBY[st.id].map(h=>hhRow(h,st,s)).join(''):'');
     const inner=`<div class="hd">${T.hd}</div><dl>${rows}</dl>${T.ft?`<div class="ft">${T.ft}</div>`:''}`;
     $('.board h2').classList.add('hide');$('#vars').classList.add('hide');$('#passWrap').classList.remove('hide');
     const X=T.extra,ex=X?`<div class="sb ${X.cls}"><div class="hd">${X.hd}</div>${X.body||''}<dl>${st.vars.filter(([k])=>X.keys.includes(k)).map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')}</dl>${X.ft?`<div class="ft">${X.ft}</div>`:''}</div>`:'';
@@ -738,7 +745,7 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;
   $('.board h2').classList.toggle('hide',st.id=='gate');
   if(st.id=='gate'){$('#vars').innerHTML='';$('#vars').insertAdjacentHTML('beforebegin','');$('#passWrap').innerHTML=boardingPass(sc,s);$('#passWrap').classList.remove('hide');$('#vars').classList.add('hide');return}
   $('#passWrap').classList.add('hide');$('#vars').classList.remove('hide');
-  $('#vars').innerHTML=st.vars.map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')+((HHBY[st.id]||[]).length?'<hr>'+HHBY[st.id].map(h=>`<dt>${HH[h].l}</dt><dd>${HH[h].v(s)}</dd>`).join(''):'');}
+  $('#vars').innerHTML=st.vars.map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')+((HHBY[st.id]||[]).length?'<hr>'+HHBY[st.id].map(h=>hhRow(h,st,s)).join(''):'');}
 function startStage(){
   const sc=G.sched[G.i],st=ST[SI[sc.id]];
   const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn'])};
@@ -819,7 +826,7 @@ function fire(type){
     const opts=INT[type].opts;
     box.innerHTML=`<h2>${/[?!."]$/.test(INT[type].t)?INT[type].t:INT[type].t+'!'}</h2><p>${sub}</p><div class="row">${opts.map(o=>`<button data-a="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;
     box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>close(b.dataset.a,want,0));
-    G.evClose=a=>close(a,want,0);TVpub({ev:{id:Date.now(),title:/[?!."]$/.test(INT[type].t)?INT[type].t:INT[type].t+'!',sub,opts}});
+    G.evClose=a=>close(a,want,0);TVpub({ev:{who:type,id:Date.now(),title:/[?!."]$/.test(INT[type].t)?INT[type].t:INT[type].t+'!',sub,opts}});
   }
   $('#evbox').classList.remove('hide');
 }
@@ -1052,9 +1059,11 @@ function dawnPaint(){
     $('#dStage').textContent=DST.name;
     $('#dStations').innerHTML=DST.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="dfin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');scrollTo(0,0)}
   $('#dTimer').textContent=v.t??'';$('#dTimer').classList.toggle('low',(v.t??99)<=20);
-  if(v.ev){if(PV.evShown!==v.ev.id){PV.evShown=v.ev.id;$('#evc').innerHTML=`<h2>${v.ev.title}</h2><p>${v.ev.sub||''}</p><div class="row">${v.ev.opts.map(o=>`<button data-pa="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;$('#evbox').classList.remove('hide')}}else{$('#evbox').classList.add('hide')}
+  if(v.ev){if(PV.evShown!==v.ev.id){PV.evShown=v.ev.id;$('#evc').innerHTML=`${evSprite(v.ev.who)}<h2>${v.ev.title}</h2><p>${v.ev.sub||''}</p><div class="row">${v.ev.opts.map(o=>`<button data-pa="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;$('#evbox').classList.remove('hide')}}else{$('#evbox').classList.add('hide')}
   $('#dBark').classList.toggle('hide',!v.bark||!!v.ev);$('#dEvaFood').textContent=(v.bark&&v.bark.food)||'';$('#dEvaFood').classList.toggle('hide',!(v.bark&&v.bark.food));
 }
+const EVWHO={tyler:'tyler_tee',client:'owner',evanBroke:'evan_golf',evanWon:'evan_golf',brandyCall:'brandy',brandyText:'brandy',brandyDoor:'brandy',luna:'dog:luna',eva:'dog:eva',kasha:'dog:kasha'};
+const evSprite=w=>{const k=EVWHO[w];if(!k)return '';const sp=k.startsWith('dog:')?DC.dogs[k.slice(4)]:DC.looks[k];return `<div class="evspr">${sprSVG(sp)}</div>`};
 const dsend=a=>send({...a,key:DKEY});
 $('#evc').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||ROLE!='dawn'||b.disabled)return;$('#evbox').querySelectorAll('button').forEach(x=>x.disabled=true);send({t:'ans',a:b.dataset.pa})});
 $('#dBark').addEventListener('click',e=>{const b=e.target.closest('[data-bark]');if(!b)return;$('#dBark').classList.add('hide');dsend({t:'bark',kind:b.dataset.bark})});
@@ -1075,7 +1084,7 @@ $('#dStations').addEventListener('click',e=>{
 });
 function dStop(){const m=DM;if(!m)return;stopDM();const x=ctrls(DST).find(y=>y.k==m.k),z=zoneOf(x,m.p),si=dStation(m.k);$('#mres-'+m.k).textContent=`Stopped at: ${z}`;$('#dfin'+si).textContent='Done ✓';dsend({t:'pick',k:m.k,v:z});dsend({t:'fin',si})}
 if(LOCAL)setTimeout(()=>netWarn('Local test mode (no Firebase yet)'),300);
-window.__dc={G:()=>G,solve,ctrls,ST,SI,owners,schedule,VIEW:()=>VIEW,PV:()=>PV,READERS:()=>READERS};
+window.__dc={jump:i=>{G.cutFor=i;G.i=i-1;G.halftimeShown=true;intro()},G:()=>G,solve,ctrls,ST,SI,owners,schedule,VIEW:()=>VIEW,PV:()=>PV,READERS:()=>READERS};
 
 }
 </script>
