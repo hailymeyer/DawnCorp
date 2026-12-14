@@ -191,8 +191,8 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
 .famcard b{display:block;font-size:16px}.famcard span{display:block;font-weight:700;font-size:15px;color:#cfe0ff}
 body:not(.tv) #famWrap{display:none}
 .t-phone{background:transparent!important;box-shadow:none!important;padding:0!important;margin-top:8px;display:flex;justify-content:center}
-.t-phone .hd:empty{display:none}
-.phone{width:250px;background:#111;border-radius:26px;padding:8px 9px 10px;box-shadow:0 0 0 3px #444,0 10px 0 rgba(0,0,0,.3)}
+.t-phone .hd:empty,.t-phone dl:empty{display:none}
+.phone{width:280px;background:#111;border-radius:26px;padding:8px 9px 10px;box-shadow:0 0 0 3px #444,0 10px 0 rgba(0,0,0,.3)}
 .phone .pbar{display:flex;justify-content:space-between;color:#fff;font-size:10px;font-weight:800;padding:0 10px 2px}
 .phone .papp{background:#fff;color:#1a1a1a;border-radius:14px;padding:8px 12px!important;margin-top:6px;font-size:12px}
 .papp .ph{font-weight:900;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#7a5a1a}
@@ -200,9 +200,9 @@ body:not(.tv) #famWrap{display:none}
 .papp b{display:block;font-size:15px;margin-bottom:4px}
 .papp .prow{display:flex;justify-content:space-between;border-top:1px solid #eee;padding:3px 0;font-weight:700}
 .papp .prow span:first-child{color:#666;font-weight:600}
-.papp.wx{background:linear-gradient(160deg,#4a8ad8,#2a5aa8);color:#fff}.papp.wx.snow{background:linear-gradient(160deg,#9ab0c8,#5a7090)}.papp.wx.rain{background:linear-gradient(160deg,#5a6a80,#38465a)}
+.papp.wx{background:linear-gradient(160deg,#4a8ad8,#2a5aa8)!important;color:#fff!important}
 .papp.wx .ph{color:rgba(255,255,255,.85)}
-.wxrow{display:flex;justify-content:space-between;align-items:center}.wxrow p{margin:0;font-weight:700}
+.wxd{display:grid;grid-template-columns:40px 26px 1fr auto;align-items:center;gap:4px;padding:5px 0;border-top:1px solid rgba(255,255,255,.25);font-weight:800;font-size:14px}.wxd .wi{font-size:18px}.wxd .wt b{font-size:16px;display:inline!important;margin:0!important}.wxd .wt{white-space:nowrap;opacity:.95}
 .wxt{font-size:30px;font-weight:900;display:flex;align-items:center;gap:6px}.wxt span{font-size:26px}
 .famstat{background:#14254a!important;color:#fff!important;border-radius:14px;padding:12px 14px;margin-top:12px}
 .famstat .hd b{font-family:"Bowlby One";font-weight:400;font-size:18px;color:#ffd23f}
@@ -421,10 +421,10 @@ const CHAINS=['Marriott','Hilton','Hyatt','IHG'];
 const CITY={ORD:'Chicago',DEN:'Denver',CLT:'Charlotte',DFW:'Dallas',MSP:'Minneapolis',ATL:'Atlanta',PHX:'Phoenix',BOS:'Boston'};
 const LOYAL={Marriott:'Marriott Bonvoy',Hilton:'Hilton Honors',Hyatt:'World of Hyatt',IHG:'IHG One Rewards'};
 const HOTELNM={Marriott:'Marriott Downtown',Hilton:'Hilton City Center',Hyatt:'Hyatt Regency',IHG:'InterContinental'};
-function phoneHTML(s){const city=CITY[s.dest]||s.dest,ic={Sunny:'☀',Rain:'☂',Snow:'❄'}[s.fc];
+function phoneHTML(s){const city=CITY[s.dest]||s.dest,IC={Sunny:'☀',Cloudy:'☁',Rain:'☂',Snow:'❄'},out=s.days[s.days.length-1].d;
   return `<div class="phone"><div class="pbar"><span>6:00</span><span>▮▮▮ 82%</span></div>
-  <div class="papp res"><div class="ph">${LOYAL[s.chain]||s.chain}</div><p class="pk">RESERVATION CONFIRMED</p><b>${HOTELNM[s.chain]||s.chain} ${city}</b><div class="prow"><span>Check-in</span><span>Tue, 4:00 PM</span></div><div class="prow"><span>Nights</span><span>${s.nights}</span></div><div class="prow"><span>Conf #</span><span>${(s.chain.slice(0,2)+String(s.nights*7919+city.length*131)).toUpperCase()}</span></div></div>
-  <div class="papp wx ${s.fc.toLowerCase()}"><div class="ph">Weather</div><div class="wxrow"><div><b>${city}</b><p>${s.fc}</p></div><div class="wxt"><span>${ic}</span>${s.tmp}°</div></div></div></div>`}
+  <div class="papp res"><div class="ph">${LOYAL[s.chain]||s.chain}</div><p class="pk">RESERVATION CONFIRMED</p><b>${HOTELNM[s.chain]||s.chain} ${city}</b><div class="prow"><span>Guest</span><span>Dawn · from STL</span></div><div class="prow"><span>Airport</span><span>${s.dest}</span></div><div class="prow"><span>Check-in</span><span>Tue, 4:00 PM</span></div><div class="prow"><span>Check-out</span><span>${out}, 11:00 AM</span></div><div class="prow"><span>Nights</span><span>${s.nights}</span></div><div class="prow"><span>Conf #</span><span>${(s.chain.slice(0,2)+String(s.nights*7919+city.length*131)).toUpperCase()}</span></div></div>
+  <div class="papp wx"><div class="ph">Weather · ${city}</div>${s.days.map(d=>`<div class="wxd"><span class="wd">${d.d}</span><span class="wi">${IC[d.c]}</span><span class="wc">${d.c}</span><span class="wt">H <b>${d.hi}°</b> · L ${d.lo}°</span></div>`).join('')}</div></div>`}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const BASEC=[
   ...MOODS.map(m=>c(`Tyler is ${m}`,s=>s.mood==m)),
@@ -445,10 +445,11 @@ const BASEC=[
 const ST=[
 {id:'pack',home:true,name:'Pack the Suitcase',blurb:'Dawn flies out for work. Pack for the trip.',
  vars:[['dest','Destination',()=>P(CODES)],['nights','Nights away',()=>I(1,4)],['chain','Hotel chain',()=>P(CHAINS)],['fc','Forecast there',()=>P(['Sunny','Rain','Snow'])]],
- conds:[c('the destination is ORD',s=>s.dest=='ORD'),c('the forecast is Snow',s=>s.fc=='Snow'),c('the forecast is Rain',s=>s.fc=='Rain'),c('the destination is DEN',s=>s.dest=='DEN'),c('the hotel is a Marriott',s=>s.chain=='Marriott'),c("it's below freezing there",s=>s.tmp<32),c('the hotel is in Chicago',s=>s.dest=='ORD'),c('the hotel is in Boston',s=>s.dest=='BOS')],
+ conds:[c('the hotel is in Chicago',s=>s.dest=='ORD'),c('the hotel is in Denver',s=>s.dest=='DEN'),c('the hotel is in Boston',s=>s.dest=='BOS'),c('the hotel is a Marriott',s=>s.chain=='Marriott'),c('it snows any day of the trip',s=>s.days.some(d=>d.c=='Snow')),c('it rains on Tuesday',s=>s.days[0].c=='Rain'),c("it's below freezing any day",s=>s.days.some(d=>d.lo<32)),c("Tuesday's high is 70° or warmer",s=>s.days[0].hi>=70)],
+
  sts:[
   {n:'Clothes',fin:'Fold clothes',c:[
-    {k:'outfits',l:'Outfits',t:'num',fx:[{t:'nights + 1',f:s=>s.nights+1},{t:'nights × 2',f:s=>s.nights*2},{t:'nights + 2 if the forecast is Snow, otherwise nights + 1',f:s=>s.nights+(s.fc=='Snow'?2:1)}]},
+    {k:'outfits',l:'Outfits',t:'num',fx:[{t:'nights + 1',f:s=>s.nights+1},{t:'nights × 2',f:s=>s.nights*2},{t:'nights + 2 if it snows any day of the trip, otherwise nights + 1',f:s=>s.nights+(s.days.some(d=>d.c=='Snow')?2:1)}]},
     {k:'shoes',l:'Shoes',t:'seg',o:['Heels','Flats','Sneakers','Boots']}]},
   {n:'Toiletries',fin:'Zip the toiletry bag',c:[
     {k:'bag',l:'Bag',t:'seg',o:['Carry-on','Checked','Shoulder bag']},
@@ -776,7 +777,7 @@ const say=t=>$('#dawnSays').innerHTML=`<b>Dawn:</b> ${t}`;
 const ov=html=>{$('#ovc').innerHTML=html;$('#ov').classList.remove('hide')};
 const unov=()=>$('#ov').classList.add('hide');
 const paintStrikes=()=>{};
-const newTrip=()=>({dest:P(CODES),chain:P(CHAINS),nights:P([1,2,3]),arr:P(['On time','Late','Very late'])});
+const newTrip=()=>({dest:P(CODES),chain:P(CHAINS),nights:P([1,2]),arr:P(['On time','Late','Very late'])});
 function newGame(n){G={code:newCode(n),i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=G.code;paintStrikes();$('#scoreEl').textContent=0}
 function pickN(){ov(`<h2>How many readers?</h2><p>Everyone except Dawn. Rule cards get split evenly among the readers.</p><div class="row">${[3,4,5,6,7].map(n=>`<button class="big pri" data-n="${n}">${n}</button>`).join('')}</div>`);
   $('#ovc').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{newGame(+b.dataset.n);lobby()})}
@@ -835,7 +836,7 @@ const DOT={0:['01110','10001','10011','10101','11001','10001','01110'],1:['00100
 function bulbs(n,col){const ds=String(n).padStart(2,' ').split('');let h='';ds.forEach((d,di)=>{const g=DOT[d]||Array(7).fill('00000');g.forEach((row,y)=>row.split('').forEach((b,x)=>{h+=`<circle cx="${di*36+x*6+3}" cy="${y*6+3}" r="2.4" fill="${b=='1'?col:'#2a2a2a'}"${b=='1'?` style="filter:drop-shadow(0 0 2px ${col})"`:''}/>`}))});return `<svg viewBox="0 0 66 42" style="width:84px;height:54px">${h}</svg>`}
 const THEME={
  bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('SOLDIER FIELD · HALFTIME','SOLDIER FIELD · HALFTIME SCORE');t.extra.hd=`<small>THE COUCH</small><b>NEW LUCKY JERSEYS</b>`;return t},
- pack:(sc,s)=>({cls:'t-tag',wrap:1,famSep:1,keys:[],extra:{cls:'t-phone',keys:[],hd:'',body:phoneHTML(s)},hd:`<small>IF FOUND, RETURN TO</small><b>DAWN · ST. LOUIS</b><div class="route">STL <span>✈</span> ${s.dest}</div>`,ft:`${s.nights} NIGHT${s.nights>1?'S':''} · ${s.chain.toUpperCase()}`}),
+ pack:(sc,s)=>({cls:'t-phone',keys:[],hd:'',body:phoneHTML(s)}),
  hotel:(sc,s)=>({cls:'t-key',hd:`<small>ROOM KEY · ${s.status.toUpperCase()} MEMBER</small><b>${s.chain}</b>`,ft:'<div class="stripe"></div>'}),
  evan:(sc,s)=>({cls:'t-check',keys:[],hd:`<b>THE DROVER</b><small>STEAKHOUSE · OMAHA</small>`,ft:receiptHTML(s),
    extra:{cls:'t-golf',keys:['golf','bet'],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s),ft:`TOTAL ${s.golf} · BET: ${s.bet.toUpperCase()}`}}),
@@ -857,7 +858,7 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;renderFam(st,s);
     const hh=(HHBY[st.id]||[]).filter(h=>h=='bears').map(h=>`<dt>${HH[h].l}</dt><dd>${HH[h].v(s)}</dd>`).join('');
     const rows=[...vk.map(([k,l])=>[l,s[k]])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+(hh&&!T.famSep?'<div class="sep"></div>'+hh:'');
     const fam='';
-    const inner=`<div class="hd">${T.hd}</div><dl>${rows}</dl>${T.ft?`<div class="ft">${T.ft}</div>`:''}`;
+    const inner=`<div class="hd">${T.hd}</div>${T.body||''}<dl>${rows}</dl>${T.ft?`<div class="ft">${T.ft}</div>`:''}`;
     $('.board h2').classList.add('hide');$('#vars').classList.add('hide');$('#passWrap').classList.remove('hide');
     const X=T.extra,ex=X?`<div class="sb ${X.cls}"><div class="hd">${X.hd}</div>${X.body||''}<dl>${st.vars.filter(([k])=>X.keys.includes(k)).map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')}</dl>${X.ft?`<div class="ft">${X.ft}</div>`:''}</div>`:'';
     $('#passWrap').innerHTML=`<div class="sb ${T.cls}">${T.wrap?`<div class="strap"></div><div class="tagbody"><span class="hole"></span><div class="tagwin">${inner}</div></div>`:inner}</div>${ex}${fam}`;return}
@@ -869,7 +870,7 @@ function startStage(){
   const sc=G.sched[G.i],st=ST[SI[sc.id]];
   const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn']),heidi:P(['Pouring the red','Already on the couch','Running late']),haily:P(['Bringing bourbon','Talking golf with Ryan','Raiding the snacks']),heidiS:P(['Picking the next song','Checking the water temp','Checking her emails from Brad']),hailyS:P(['Refilling drinks','Ordering crab rangoon','Inside eating a monster cookie']),ella:P(['Eating monster cookies','Playing with the dogs','Asking for one more cookie']),aubry:P(['Eating monster cookies','On her phone','Sneaking Kasha a cookie'])};
   for(const [k,,g] of st.vars)s[k]=g();
-  if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.tmp={Sunny:I(58,82),Rain:I(42,58),Snow:I(18,31)}[s.fc]}}
+  if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
   if(st.id=='gate'){s.from=P(['OMA','DEN','CLT','ATL','DFW','PHX','BOS','MSP','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
   if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,4)*3;s.os=s.bs+P([3,4,7,8,10,11,14]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
   if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
