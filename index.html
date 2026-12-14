@@ -268,7 +268,7 @@ body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 </style>
 <section id="dawn" class="hide">
   <div class="dbar"><div class="stage" id="dStage">DawnCorp</div><b id="dTimer"></b></div>
-  <div id="dWait"><div class="logo" style="font-size:44px">Dawn<span>Corp</span></div><h2 id="dWaitH">You're Dawn!</h2><p id="dWaitP" style="color:var(--dim)">Waiting for everyone to join.</p><button class="big pri hide" id="dNext">Start the week</button></div>
+  <div id="dWait"><div class="logo" style="font-size:44px">Dawn<span>Corp</span></div><h2 id="dWaitH">You're Dawn!</h2><p id="dWaitP" style="color:var(--dim)">Waiting for everyone to join.</p><button class="big pri hide" id="dNext">Start the week</button><div style="margin-top:18px"><button class="big hide" id="dReplay">↻ Replay cut scene</button></div></div>
   <div id="dPlay" class="hide"><div id="dStations"></div><button class="serve pri" id="dDone">Done!</button></div>
   <div id="dBark" class="hide"><b>WOOF! Eva wants attention!</b><button data-bark="pet" style="background:var(--or);color:#fff">Pet Eva</button><button data-bark="food" id="dEvaFood" style="background:var(--but);color:#1b1300"></button></div>
 </section>
@@ -673,10 +673,10 @@ function intro(){
   G.i++;const sc=G.sched[G.i],st=ST[SI[sc.id]];
   if(sc.id=='bears2'&&!G.halftimeShown){G.halftimeShown=true;G.i--;const h=G.h1;
     ov(`<p style="color:var(--but);font-weight:900;margin:0">Halftime</p><div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(h.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF</div><div>${bulbs(h.os,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>The Bears are losing.</h2><p><b>Dawn:</b> Brandy. You're bad luck. OUT.</p><p>Brandy has been kicked out. Ryan and Tyler are changing into different jerseys for luck. Check the couch before you answer the jersey questions.</p><p style="font-weight:900">The 2nd half decides the game. Dawn's two jersey answers decide if the Bears win.</p><div class="row"><button class="big pri" id="goHalf">Second half</button></div>`);
-    $('#goHalf').onclick=intro;TVpub({phase:'intro',msg:'Halftime. Check the couch: new jerseys!',btn:'Second half'});return}
+    $('#goHalf').onclick=intro;TVpub({phase:'intro',replay:!!G.lastCut,msg:'Halftime. Check the couch: new jerseys!',btn:'Second half'});return}
   ov(`<p style="color:var(--but);font-weight:900;margin:0">Stage ${Math.min(G.i+1,10)} of 10</p><h2>${sc.day} ${sc.half}</h2><div class="codeShow" style="font-size:clamp(34px,6vw,54px);letter-spacing:0">${st.name}</div><p>${st.blurb}</p><p style="font-weight:900">Difficulty ${'★'.repeat(DIFF(G.i).stars)}${'☆'.repeat(5-DIFF(G.i).stars)} · ${DIFF(G.i).time} seconds · ${intTypes(st).length||'no'} interruption${intTypes(st).length==1?'':'s'}</p><p style="color:var(--dim)">Readers: tap <b>${st.name}</b> in your manual.</p><div class="row"><button class="big pri" id="goStage">Go!</button></div>`);
   $('#goStage').onclick=()=>{unov();startStage()};
-  TVpub({phase:'intro',stageName:st.name,msg:`Stage ${Math.min(G.i+1,10)} of 10: ${st.name}. Tap Go when the readers have their manuals open.`,btn:'Go!'});
+  TVpub({phase:'intro',replay:!!G.lastCut,stageName:st.name,msg:`Stage ${Math.min(G.i+1,10)} of 10: ${st.name}. Tap Go when the readers have their manuals open.`,btn:'Go!'});
 }
 function minsFor(half){return half=='AM'?I(72,138)*5:I(156,264)*5}
 const clock=m=>{const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return `${(h+11)%12+1}:${mm} ${h<12?'AM':'PM'}`};
@@ -760,7 +760,7 @@ function startStage(){
   $('#stNo').textContent=`${Math.min(G.i+1,10)}/10`;
   renderBoard();
   $('#stations').innerHTML=ROLE=='tv'?st.sts.map((x,si)=>`<div class="st"><h3>${x.n} <small id="fin${si}"></small></h3><ul class="tl">${x.c.map(c=>`<li>${c.l}</li>`).join('')}</ul>${x.fin?`<div class="tlfin">Then: ${x.fin}</div>`:''}</div>`).join(''):st.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="fin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');
-  G.gen=0;TVpub({phase:'play',stageKey:G.i+'-0',gen:0,ev:null,bark:null,t:Math.ceil(G.time),food:st.food||''});
+  G.gen=0;TVpub({phase:'play',replay:false,stageKey:G.i+'-0',gen:0,ev:null,bark:null,t:Math.ceil(G.time),food:st.food||''});
   say(P(["Okay team. Tell me what to do and I'll do it.","Read me the rules. Slowly. No, fast.","I'm competitive. Don't make me lose this one.","If we get this wrong I'm blaming Ryan."]));
   clearInterval(tick);tick=setInterval(step,100);
 }
@@ -867,7 +867,7 @@ function submit(late){
   const last=G.i>=G.sched.length-1;
   ov(`${banner}<h2>${head}</h2><p><b>Dawn:</b> ${quip}</p>${strike?'<p style="color:var(--bad);font-weight:900">This stage is a strike.</p>':''}<ul class="res">${rows.map(r=>`<li><span>${r.l}</span><span class="${r.ok?'y':'n'}">${r.ok?'✓ '+r.w:'✗ '+r.g+' → '+r.w}</span></li>`).join('')}${G.evlog.map(e=>`<li><span>${e.name}</span><span class="${e.ok?'y':'n'}">${e.ok?'✓ '+e.want:'✗ '+e.got+' → '+e.want}${e.type=='tyler'?` · ${e.secs}s${e.secs<=TEXTSECS?'':' (too slow)'}`:''}</span></li>`).join('')}${G.barks.ok+G.barks.miss?`<li><span>Eva's barks</span><span class="${G.barks.miss?'n':'y'}">${G.barks.ok} petted · ${G.barks.miss} ignored</span></li>`:''}</ul>${bonus?`<p>Perfect bonus +${bonus}</p>`:''}<div class="row"><button class="big pri" id="nextBtn">${last?'See the report cards':'Next stage'}</button></div>`);
   $('#nextBtn').onclick=()=>last?playCut(G.bears?(G.bears.q==2?'12-final-win':G.bears.q==1?'12-final-nailbiter':'12-final-loss'):null,report):intro();
-  TVpub({phase:'result',ev:null,bark:null,msg:`${head} ${right} of ${rows.length} right. The results are on the TV.`,btn:last?'See the report cards':'Next stage'});
+  TVpub({phase:'result',replay:false,ev:null,bark:null,msg:`${head} ${right} of ${rows.length} right. The results are on the TV.`,btn:last?'See the report cards':'Next stage'});
 }
 const DOGK=['eva','kasha','luna'],TEXTSECS=10;
 function cardData(C){
@@ -898,7 +898,7 @@ function report(){
   const reset=()=>{$('#ovc').style.width=''};
   $('#again').onclick=()=>{reset();Object.assign(G,{i:-1,cutFor:null,halftimeShown:false,h1:null,bears:null,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()});$('#scoreEl').textContent=0;intro()};
   $('#fresh').onclick=()=>{reset();location.reload()};
-  TVpub({phase:'report',msg:'The report cards are on the TV.',btn:null});
+  TVpub({phase:'report',replay:!!G.lastCut,msg:'The report cards are on the TV.',btn:null});
 }
 if(location.hash=='#join')show('join');
 // ================= LIVE PLAY: TV + Dawn's phone + readers' phones =================
@@ -946,11 +946,17 @@ const send=a=>NET.push(room('input'),{...a,at:Date.now()});
 // ---------- Cut scenes (TV only) ----------
 const CUT=id=>({pack:'01-pack',hotel:'02-hotel-'+({'On time':'ontime','Late':'late','Very late':'verylate'}[G.trip.arr]||'ontime'),evan:'03-drover',esop:'04-esop',gate:'05-gate',wine:'06-wine',cookies:'07-cookies',karaoke:'08-karaoke',breakfast:'09-breakfast',bears:'10-bears-pregame',bears2:'11-bears-halftime'})[id];
 let cutDone=null;
-function playCut(name,then){
-  unov();if(!name)return then();
+function replayCut(){
+  if(!G||!G.lastCut||cutDone||G.live)return;
+  const keep={phase:VIEW.phase,msg:VIEW.msg,btn:VIEW.btn,replay:true},ovOpen=!$('#ov').classList.contains('hide');
+  $('#ov').classList.add('hide');
+  playCut(G.lastCut,()=>{if(ovOpen)$('#ov').classList.remove('hide');TVpub(keep)},true);
+}
+function playCut(name,then,isReplay){
+  if(!isReplay)unov();if(!name)return then();G.lastCut=name;
   const v=$('#cutVid');let over=false;
   cutDone=()=>{if(over)return;over=true;cutDone=null;v.pause();v.removeAttribute('src');v.load();$('#cutv').classList.add('hide');then()};
-  TVpub({phase:'cut',msg:'Watch the TV!',btn:'Skip cut scene',ev:null,bark:null});
+  TVpub({phase:'cut',msg:'Watch the TV!',btn:'Skip cut scene',ev:null,bark:null,replay:false});
   $('#cutv').classList.remove('hide');v.onended=()=>cutDone&&cutDone();v.onerror=()=>cutDone&&cutDone();
   v.src=`cut/${name}.mp4`;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});
 }
@@ -982,6 +988,7 @@ function startWeek(){
 function tvInput(a){
   if(!G)return;
   if(a.t=='next'){if(cutDone)return cutDone();for(const id of ['#goWeek','#goStage','#goHalf','#nextBtn','#again']){const b=$(id);if(b&&!$('#ov').classList.contains('hide')&&!b.disabled){b.click();return}}return}
+  if(a.t=='replay'){replayCut();return}
   if(a.t=='ans'){if(G.evClose)G.evClose(a.a);return}
   if(!G.live||a.key!=G.i+'-'+(G.gen||0))return;
   if(a.t=='bark'){doBark({dataset:{bark:a.kind}});return}
@@ -1040,7 +1047,7 @@ function dawnPaint(){
     $('#dStage').textContent=v.stageName||'DawnCorp';
     $('#dWaitH').textContent={lobby:"You're Dawn!",cut:'Watch the TV!',intro:'Get ready',result:'Stage over',report:"That's the week!"}[v.phase]||"You're Dawn!";
     $('#dWaitP').textContent=v.msg||'Waiting for everyone to join.';
-    $('#dNext').textContent=v.btn||'';$('#dNext').classList.toggle('hide',!v.btn);DKEY=null;stopDM();return}
+    $('#dNext').textContent=v.btn||'';$('#dNext').classList.toggle('hide',!v.btn);$('#dReplay').classList.toggle('hide',!v.replay);DKEY=null;stopDM();return}
   if(v.stageKey!==DKEY){DKEY=v.stageKey;const i=+DKEY.split('-')[0];DST=ST[SI[schedule()[i].id]];stopDM();
     $('#dStage').textContent=DST.name;
     $('#dStations').innerHTML=DST.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="dfin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');scrollTo(0,0)}
@@ -1052,6 +1059,7 @@ const dsend=a=>send({...a,key:DKEY});
 $('#evc').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||ROLE!='dawn'||b.disabled)return;$('#evbox').querySelectorAll('button').forEach(x=>x.disabled=true);send({t:'ans',a:b.dataset.pa})});
 $('#dBark').addEventListener('click',e=>{const b=e.target.closest('[data-bark]');if(!b)return;$('#dBark').classList.add('hide');dsend({t:'bark',kind:b.dataset.bark})});
 $('#dNext').onclick=()=>{const b=$('#dNext');if(b.disabled)return;b.disabled=true;setTimeout(()=>b.disabled=false,1500);send({t:'next'})};
+$('#dReplay').onclick=()=>{const b=$('#dReplay');if(b.disabled)return;b.disabled=true;setTimeout(()=>b.disabled=false,1500);send({t:'replay'})};
 $('#dDone').onclick=()=>{if(PV.ev)return;dsend({t:'done'})};
 const dStation=k=>DST.sts.findIndex(x=>x.c.some(y=>y.k==k));
 function stopDM(){clearInterval(dmTick);dmTick=null;DM=null}
