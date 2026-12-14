@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DawnCorp: A Week in the Life</title>
+<meta name="claude:search" content="A cooperative party game in the style of a bomb-defusal manual game, played over a ten-stage week. One player works each task on the TV while three readers hold linked rulebooks on their phones and call out instructions: packing, airport gates, paperwork, hotel check-in, dinner, wine night, breakfast, cookies, hot tub karaoke and game day. Navy and orange styling with a room code to join.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1a33;--panel:#132a52;--line:#24427a;--ink:#fff7ea;--dim:#b9c6e4;--or:#f26a21;--but:#ffd23f;--ok:#5ee08a;--bad:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 14px;background:var(--line);font-weight:900}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--but);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at 50% 30%,#1c3d78 0,var(--bg) 70%)}
+.hero{max-width:760px;text-align:center}
+.logo{font-family:"Bowlby One";font-size:clamp(44px,9vw,92px);color:var(--or);text-shadow:0 6px 0 #7a2c06}
+.logo span{color:var(--but)}
+.tag{font-size:clamp(20px,3.4vw,30px);margin:8px 0 6px}
+.lede{color:var(--dim);max-width:580px;margin:0 auto 22px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 auto 26px;max-width:620px}
+.week div{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 4px;font-weight:900;font-size:13px}
+.week div b{display:block;font-family:"Bowlby One";font-weight:400;color:var(--but);font-size:15px}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.big{font-size:20px;padding:14px 26px;border-radius:16px}
+.pri{background:var(--or);color:#fff;box-shadow:0 5px 0 #8a3207}
+.sec{background:var(--but);color:#1b1300;box-shadow:0 5px 0 #a68300}
+.big:active{transform:translateY(3px);box-shadow:none}
+.how{margin-top:26px;color:var(--dim);font-size:15px}
+</style>
+<section id="home">
+  <div class="hero">
+    <div class="logo">Dawn<span>Corp</span></div>
+    <h1 class="tag">A Week in the Life</h1>
+    <p class="lede">Ten stages, Monday to Sunday. The TV shows the status card and Dawn's task list. Dawn works her tasks on her phone. Everyone else holds the DawnCorp Manual on theirs and tells her exactly what to do.</p>
+    <div class="week"><div><b>Mon</b>Pack</div><div><b>Tue</b>Hotel</div><div><b>Wed</b>Dinner with Evan</div><div><b>Thu</b>ESOP closing</div><div><b>Fri</b>Fly home + wine</div><div><b>Sat</b>Kitchen + hot tub</div><div><b>Sun</b>Kitchen + Bears</div></div>
+    <div class="row">
+      <button class="big pri" id="hostBtn">Host on the TV</button>
+      <button class="big sec" id="joinBtn">Join on your phone</button>
+    </div>
+    <p class="how">Dawn can't look at the readers' phones. Readers can't see Dawn's. Eva will bark. Talk fast.</p>
+  </div>
+</section>
+
+<style>
+#join{min-height:100vh;padding:28px 16px;display:grid;place-items:start center}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px;width:min(460px,100%)}
+.card h2{font-size:30px;color:var(--but);margin-bottom:6px}
+label{display:block;font-weight:900;margin:16px 0 6px}
+input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--line);background:#0b1a33;min-height:48px}
+#codeIn{font-family:"Bowlby One";font-size:30px;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.err{color:var(--bad);font-weight:700;min-height:1.5em;margin:10px 0 0}
+.back{background:none;color:var(--dim);padding:8px 0;margin-bottom:8px}
+</style>
+<section id="join" class="hide">
+  <div class="card">
+    <button class="back" data-go="home">← Back</button>
+    <h2>Join the game</h2>
+    <div id="joinStep1">
+    <p style="color:var(--dim);margin:0">Enter the room code on the TV.</p>
+    <label for="codeIn">Room code</label>
+    <input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD">
+    <p class="err" id="joinErr"></p>
+    <button class="big pri" style="width:100%" id="openManual">Next</button>
+    </div>
+    <div id="joinStep2" class="hide">
+    <p style="color:var(--dim);margin:0">Room <b id="jCode" style="color:var(--but)"></b>. Who are you? Whoever picks <b>Dawn</b> gets the controls; everyone else gets the manual.</p>
+    <div class="chars" id="charGrid"></div>
+    <p class="err" id="charErr"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+#manual{padding:16px 16px 40px;max-width:680px;margin:0 auto}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.mhead .disp{font-size:24px;color:var(--or)}
+.chip{background:var(--but);color:#1b1300;font-weight:900;border-radius:999px;padding:4px 12px;display:inline-block}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x mandatory}
+.tabs button{flex:none;scroll-snap-align:start;font-size:15px;padding:8px 12px}
+.tabs button.on{background:var(--or);color:#fff}
+.sect{background:#fff7ea;color:#1b1a20;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 6px 0 #c9b99a}
+.sect h3{font-size:24px;color:#0b1a33}
+.memo{font-style:italic;color:#5a4d3a;margin:6px 0 4px}
+.tbl{border-top:2px dashed #c9b99a;padding-top:10px;margin-top:12px}
+.tbl h4{margin:0 0 6px;font-size:17px;color:#b8430e}
+.tbl ol{margin:0;padding-inline-start:22px}
+.tbl li{margin:6px 0}
+.tbl p{margin:4px 0}
+.tbl b{background:#ffe48a;padding:0 4px;border-radius:4px}
+.order{font-size:14px;color:#5a4d3a;font-weight:700;margin:0 0 4px}
+.relay{background:#0b1a33;color:#fff7ea;border-radius:8px;padding:2px 8px;font-weight:900;font-size:14px}
+.none{color:#5a4d3a;font-weight:700}
+</style>
+<section id="manual" class="hide">
+  <div class="mhead">
+    <div class="disp">DawnCorp Manual</div>
+    <div><span class="chip" id="mCode"></span> <span class="chip" id="mWho"></span></div>
+  </div>
+  <p id="mHint" style="color:var(--dim);margin:0 0 6px">Your manual jumps to the stage the TV is showing. Read the <b>status card</b> on the TV, read each table top to bottom, and use the <b>first rule that's true</b>. Then tell Dawn.</p>
+  <div class="tabs" id="mTabs"></div>
+  <div id="mBody"></div>
+  <button class="back" id="leaveBtn">← Leave game</button>
+</section>
+
+<style>
+#game{padding:12px 14px 30px;max-width:1500px;margin:0 auto}
+.kbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:8px 16px}
+.kbar .logo{font-size:28px;text-shadow:0 3px 0 #7a2c06}
+.kbar .sp{flex:1}
+.stage{font-family:"Bowlby One";font-size:22px;line-height:1.1}
+.stage small{display:block;font-family:Nunito;font-weight:900;font-size:14px;color:var(--but)}
+.stat{text-align:center;line-height:1.1}
+.stat small{display:block;color:var(--dim);font-size:13px;font-weight:700}
+.stat b{font-family:"Bowlby One";font-size:24px;font-weight:400}
+#timer.low{color:var(--bad)}
+#codeBig{color:var(--but);letter-spacing:.12em}
+#strikeEl{color:var(--bad);letter-spacing:.06em}
+.kgrid{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:900px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+.board{background:#fff7ea;color:#1b1a20;border-radius:18px;padding:14px 16px;box-shadow:0 6px 0 #c9b99a;align-self:start}
+.board h2{font-size:22px;color:#0b1a33;margin-bottom:8px}
+.board dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.board dt{color:#5a4d3a;font-weight:700}
+.board dd{margin:0;font-weight:900;text-align:right}
+.board hr{grid-column:1/-1;border:0;border-top:2px dashed #c9b99a;margin:4px 0;width:100%}
+.board.themed{background:none;box-shadow:none;padding:0}
+.sb{border-radius:16px;overflow:hidden;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.sb .hd{padding:12px 14px;line-height:1.15}
+.sb .hd b{display:block;font-family:"Bowlby One";font-weight:400;font-size:22px}
+.sb .hd small{display:block;font-weight:900;font-size:12px;letter-spacing:.12em;opacity:.8}
+.sb dl{margin:0;padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:15px}
+.board .sb dt{color:inherit;opacity:.75;font-weight:700}.board .sb dd{color:inherit}
+.t-check dl,.t-ticket dl{font-size:13px}.t-recipe dl{font-size:14px}.sb dd{margin:0;font-weight:900;text-align:right}
+.sb .sep{grid-column:1/-1;border-top:2px dashed currentColor;opacity:.35;margin:2px 0}
+.sb .ft{padding:8px 14px 12px;font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.8}
+.t-tag{background:#c98a4b;padding:10px;color:#3b2208}.t-tag>div{background:#fff7ea;border-radius:10px;position:relative}.t-tag .hole{position:absolute;top:10px;right:14px;width:18px;height:18px;border-radius:50%;background:#c98a4b;box-shadow:inset 0 0 0 3px #8a5a26}
+.t-golf{background:#fff;color:#16361f;margin-top:12px}.t-golf .hd{background:#1f6b3a;color:#fff}
+.t-golf table{width:calc(100% - 20px);margin:8px 10px 0;border-collapse:collapse;font-size:11px;text-align:center;table-layout:fixed}
+.t-golf td,.t-golf th{border:1px solid #b9d3bf;padding:2px 0}.t-golf th{background:#e8f3ea;font-weight:900}.t-golf td.o{background:#fde2e2;font-weight:900}
+.t-cert{background:#fffaf0;color:#3b2a08;margin-top:12px;border:8px double #b08d3c;font-family:Georgia,serif}.t-cert .hd{text-align:center}.t-cert .hd b{font-family:Georgia,serif;font-size:20px;color:#7a5a12}.t-cert .seal{width:54px;height:54px;border-radius:50%;background:radial-gradient(#d9a62e,#a8741a);margin:4px auto 0;box-shadow:0 0 0 4px #f3d27a inset}
+.t-couch{background:#1b2a4a;color:#fff;margin-top:12px}.t-couch svg{display:block;width:100%}
+.t-key{background:linear-gradient(135deg,#1b1a20,#454556);color:#fff}.t-key .stripe{height:26px;background:#000;margin:6px 0 0}.t-key .hd b{font-size:26px}
+.t-check{background:#fffdf7;color:#222;font-family:"Courier New",monospace}.t-check .hd{text-align:center;border-bottom:2px dashed #999}.t-check .hd b{font-family:"Courier New",monospace;font-weight:900}
+.t-contract{background:#fff;color:#1b1a20;font-family:Georgia,serif}.t-contract .hd{text-align:center;border-bottom:3px double #1b1a20}.t-contract .hd b{font-family:Georgia,serif;font-weight:700;font-size:20px}.t-contract .ring{position:absolute;right:18px;bottom:44px;width:70px;height:70px;border-radius:50%;border:6px solid rgba(120,72,30,.35);transform:rotate(-12deg)}
+.t-label{background:#f3e6cf;color:#4a1020;border:6px double #7a1f2b;font-family:Georgia,serif}.t-label .hd{text-align:center}.t-label .hd b{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:24px}
+.t-recipe{background:repeating-linear-gradient(#fff 0 27px,#9cc3e6 27px 28px);color:#1b1a20;border-left:0}.t-recipe::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:#e86a6a}.t-recipe .hd,.t-recipe dl,.t-recipe .ft{padding-left:42px}.t-recipe .hd b{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:400;font-size:28px;color:#b8430e}
+.t-neon{background:#12001f;color:#ffd6ff}.t-neon .hd b{color:#ff4fd8;text-shadow:0 0 8px #ff4fd8,0 0 18px #ff4fd8}.t-neon .hd small{color:#7af7ff;text-shadow:0 0 6px #7af7ff}
+.t-ticket{background:#eaf6e3;color:#1b2a1b;font-family:"Courier New",monospace}.t-ticket .hd{background:#2f6b3a;color:#fff}.t-ticket .hd b{font-family:"Courier New",monospace;font-weight:900}
+.t-score{background:#111;color:#ffb000}.bulbboard .sc{justify-content:space-between;padding:4px 6px}.bulbboard{background:#0d0d0d;border:6px solid #c9a227;border-radius:10px;padding:6px 4px;box-shadow:inset 0 0 0 3px #222}.bb-top{font-weight:900;letter-spacing:.14em;font-size:11px;color:#fff;margin-bottom:4px}.t-score .sc span{font-family:Impact,'Bowlby One';letter-spacing:.06em;margin-top:4px}.bb-mid{font-size:10px;font-weight:900;color:#ffd23f;letter-spacing:.1em;text-align:center}.t-score .hd{background:#1b1b1b;padding:10px;text-align:center;border-bottom:4px solid #f26a21}.t-score .sc{display:flex;justify-content:space-around;align-items:center;font-family:"Bowlby One";font-size:34px;padding:6px 0}.t-score .sc span{font-size:13px;font-family:Nunito;font-weight:900;display:block;color:#fff;letter-spacing:.1em}
+.pass{background:#fff;color:#0b1a33;border-radius:16px;overflow:hidden;font-size:14px;box-shadow:0 6px 0 #c9b99a}
+.pass .ph{background:#0b1a33;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:900;letter-spacing:.06em}
+.pass .ph b{font-family:"Bowlby One";font-weight:400;font-size:18px;letter-spacing:0}
+.pass .pb{padding:10px 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.pass .pb small{display:block;color:#5a6b8c;font-size:11px;font-weight:900;letter-spacing:.08em}
+.pass .pb span{font-weight:900;font-size:16px}
+.pass .route{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;font-family:"Bowlby One";font-size:30px;line-height:1}
+.pass .route i{font-style:normal;font-size:16px;color:#5a6b8c}
+.pass .big span{font-family:"Bowlby One";font-weight:400;font-size:26px;line-height:1}
+.pass .tear{border-top:2px dashed #b9c6e4;margin:0 10px;position:relative}
+.pass .codes{display:flex;gap:10px;align-items:center;padding:10px 14px}
+.pass .gc{color:#c0261d}
+.bubble{margin-top:12px;background:var(--or);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}
+.bubble b{font-family:"Bowlby One";font-weight:400}
+#stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.st{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column}
+.st h3{font-size:20px;color:var(--but);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.st h3 small{font-family:Nunito;font-size:14px;color:var(--ok);font-weight:900}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.seg button{flex:1 1 auto;padding:6px 10px}
+.seg button.on{background:var(--or);color:#fff}
+.sub{color:var(--dim);font-size:14px;font-weight:700}
+.stp{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+.stp b{font-family:"Bowlby One";font-weight:400;font-size:28px;min-width:2.2ch;text-align:center}
+.stp button{min-width:48px;font-size:18px;padding:6px 8px}
+.meter{height:16px;border-radius:8px;margin:10px 0 2px;position:relative}
+.needle{position:absolute;top:-5px;width:6px;height:26px;background:#fff;border-radius:3px;left:0;box-shadow:0 0 0 2px #0b1a33}
+.zones{display:flex;font-size:12px;color:var(--dim);font-weight:700;margin-bottom:8px}
+.zones span{text-align:center}
+.fin{margin-top:auto;background:var(--but);color:#1b1300}
+.serve{width:100%;margin-top:14px;font-size:24px;padding:16px;font-family:"Bowlby One";font-weight:400}
+.ov{position:fixed;inset:0;background:rgba(5,12,26,.9);display:grid;place-items:center;padding:16px;z-index:5}
+.ovc{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px;width:min(620px,100%);max-height:92vh;overflow:auto;text-align:center}
+.ovc h2{font-size:34px;color:var(--or);margin-bottom:8px}
+.res{list-style:none;padding:0;margin:14px 0;text-align:start}
+.res li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.res .y{color:var(--ok);font-weight:900;text-align:end}.res .n{color:var(--bad);font-weight:900;text-align:end}
+.codeShow{font-family:"Bowlby One";font-size:clamp(64px,14vw,120px);color:var(--but);letter-spacing:.12em;line-height:1}
+.evbox{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(242,106,33,.35);z-index:4}
+.evc{background:var(--but);color:#1b1300;border-radius:22px;padding:22px;width:min(540px,100%);text-align:center;box-shadow:0 10px 0 #a68300;animation:shake .5s}
+.evc h2{font-size:30px;margin-bottom:6px}
+.evc button{background:#0b1a33;color:#fff;font-size:18px;padding:12px 18px}
+@keyframes shake{0%,100%{transform:none}25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+</style>
+<section id="game" class="hide">
+  <div class="kbar">
+    <div class="logo">Dawn<span>Corp</span></div>
+    <div class="stage" id="stageName"></div>
+    <div class="sp"></div>
+    <div class="stat"><small>Room</small><b id="codeBig"></b></div>
+    <div class="stat"><small>Stage</small><b id="stNo">1/10</b></div>
+    <div class="stat"><small>Time</small><b id="timer">120</b></div>
+    <div class="stat"><small>Score</small><b id="scoreEl">0</b></div>
+    <div id="petEva" class="hide" style="display:flex;gap:8px;align-items:center;background:#fff;color:#0b1a33;border-radius:14px;padding:6px 10px;animation:shake .4s infinite"><b style="font-family:'Bowlby One';font-weight:400">WOOF! Eva</b><button data-bark="pet" style="background:var(--or);color:#fff">Pet Eva</button><button data-bark="food" id="evaFood" style="background:var(--but);color:#1b1300"></button></div>
+  </div>
+  <div class="kgrid">
+    <aside class="board">
+      <h2>Status</h2>
+      <div id="passWrap" class="hide"></div>
+      <dl id="vars"></dl>
+      <div class="bubble" id="dawnSays"><b>Dawn:</b> Let's go, team.</div>
+    </aside>
+    <div>
+      <div id="stations"></div>
+      <button class="serve pri" id="submitBtn">Done!</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.chars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.chars button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;background:#0b1a33;border:2px solid var(--line);border-radius:14px;min-height:0}
+.chars button svg{width:54px;height:81px;shape-rendering:crispEdges}
+.chars button span{font-size:13px}
+.chars button.dawn{border-color:var(--or)}
+.chars button:disabled{opacity:.3}
+.chars button small{font-size:11px;color:var(--dim);font-weight:700}
+.tvchars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:18px 0}
+.tvchars div{background:#0b1a33;border:3px solid var(--line);border-radius:14px;padding:8px 2px;font-weight:900;opacity:.35}
+.tvchars div.in{opacity:1;border-color:var(--ok)}
+.tvchars svg{width:60px;height:90px;shape-rendering:crispEdges;display:block;margin:0 auto 4px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{padding:6px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:18px}
+.tl li:last-child{border:0}
+.tlfin{margin-top:auto;padding-top:8px;color:var(--but);font-weight:900}
+body.tv #petEva,body.tv #submitBtn,body.tv #evbox{display:none!important}
+body.tv .st h3{font-size:24px}
+body.tv .kgrid{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important}
+body.tv #game{max-width:none}
+body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+#dawn{padding:10px 12px 120px;max-width:700px;margin:0 auto}
+.dbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:10px}
+.dbar .stage{font-size:18px;flex:1}
+.dbar b{font-family:"Bowlby One";font-weight:400;font-size:26px}
+#dTimer.low{color:var(--bad)}
+#dStations{display:grid;gap:12px}
+#dDone{position:fixed;left:12px;right:12px;bottom:12px;width:auto;z-index:3}
+#dBark{position:fixed;left:12px;right:12px;top:70px;z-index:4;background:#fff;color:#0b1a33;border-radius:16px;padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;animation:shake .4s infinite;box-shadow:0 8px 0 rgba(0,0,0,.4)}
+#dBark b{font-family:"Bowlby One";font-weight:400;font-size:22px;flex:1 1 100%}
+#dBark button{flex:1;font-size:18px}
+#dWait{text-align:center;padding:40px 10px}
+#dWait h2{font-size:30px;color:var(--or);margin:10px 0}
+.cutv{position:fixed;inset:0;background:#000;z-index:9;display:grid;place-items:center}
+.cutv video{width:100vw;height:100vh;object-fit:contain;background:#000}
+.cutv small{position:fixed;bottom:12px;right:16px;color:#777;font-weight:700}
+.netwarn{position:fixed;left:8px;bottom:8px;z-index:20;background:#5a1d1d;color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700}
+</style>
+<section id="dawn" class="hide">
+  <div class="dbar"><div class="stage" id="dStage">DawnCorp</div><b id="dTimer"></b></div>
+  <div id="dWait"><div class="logo" style="font-size:44px">Dawn<span>Corp</span></div><h2 id="dWaitH">You're Dawn!</h2><p id="dWaitP" style="color:var(--dim)">Waiting for everyone to join.</p><button class="big pri hide" id="dNext">Start the week</button></div>
+  <div id="dPlay" class="hide"><div id="dStations"></div><button class="serve pri" id="dDone">Done!</button></div>
+  <div id="dBark" class="hide"><b>WOOF! Eva wants attention!</b><button data-bark="pet" style="background:var(--or);color:#fff">Pet Eva</button><button data-bark="food" id="dEvaFood" style="background:var(--but);color:#1b1300"></button></div>
+</section>
+<div class="cutv hide" id="cutv"><video id="cutVid" muted playsinline preload="auto"></video><small>Dawn can skip on her phone</small></div>
+<div class="evbox hide" id="evbox"><div class="evc" id="evc"></div></div>
+<div class="ov hide" id="ov"><div class="ovc" id="ovc"></div></div>
+
+<script>
+// DawnCorp shared pixel-art cast. Approved by the user; do not redesign characters.
+// DawnCorp pixel cast. Exposes window.DC.
+(function(){
+const DATA={"looks":{"dawn_road":{"who":"dawn","rows":["....hHHhHHhHHh....","..hHHHHHHHHHHHHh..",".HHHhHHHHHHHHhHHH.","HhHHHSSSSSSSSHHHhH","HHHSSSSSSSSSSSSHHH","HhHGtGtGSSGtGtGHhH","HHHtLELtGGtLELtHHH","hHHGtGtGSSGtGtGHHh","HHHSSSSSnnSSSSSHHH","HhHHSSSSSSSSSSHHhH","HHHhSSSMMMMSSShHHH",".HhHHSSSSSSSSHHhH.","..HHh..SSSS..hHH..","....TTTCCCCTTT....","..TTTTTCCCCTTTTT..",".TTTTTTTCCTTTTTTT.",".TTTTTTTCCTTTTTTT.",".TTTTTTTCCTTTTTTT.",".TTTTTTTCCTTTTTTT.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#f1c7a3","H":"#f5d76e","h":"#d4a838","n":"#e3b48e","G":"#4a2a12","t":"#b0702a","L":"#222","E":"#222","M":"#c05050","T":"#1c2b55","C":"#f4f4f4","F":"#000"}},"dawn_home":{"who":"dawn","rows":["....hHHhHHhHHh....","..hHHHHHHHHHHHHh..",".HHHhHHHHHHHHhHHH.","HhHHHSSSSSSSSHHHhH","HHHSSSSSSSSSSSSHHH","HhHGtGtGSSGtGtGHhH","HHHtLELtGGtLELtHHH","hHHGtGtGSSGtGtGHHh","HHHSSSSSnnSSSSSHHH","HhHHSSSSSSSSSSHHhH","HHHhSSSMMMMSSShHHH",".HhHHSSSSSSSSHHhH.","..HHh..SSSS..hHH..","....TTTTTTTTTT....","..TTTTTTTTTTTTTT..",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#f1c7a3","H":"#f5d76e","h":"#d4a838","n":"#e3b48e","G":"#4a2a12","t":"#b0702a","L":"#8a8f98","E":"#222","M":"#c05050","T":"#b9bcc4","F":"#f7a8c4"}},"tyler_tee":{"who":"tyler","rows":["......YYYYYY......","....YYYyYYYyYY....","...YYyYYYYYYYyY...","...YYYYYYYYYYYY...","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSSMMMMSSS....",".....SSSSSSSS.....","......SSSSSS......","....TTTTTTTTTT....","..TTTTTTTTTTTTTT..",".TTTTTTTTTTTTTTTT.",".SSTTTTTTTTTTTTSS.",".SSTTTTTTTTTTTTSS.",".SSTTTTTTTTTTTTSS.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#f1c7a3","Y":"#e8c77a","y":"#c9a24c","b":"#c9a24c","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050","T":"#3d6fb4","L":"#2e4a7a","F":"#222"}},"tyler_bears":{"who":"tyler","rows":["......YYYYYY......","....YYYyYYYyYY....","...YYyYYYYYYYyY...","...YYYYYYYYYYYY...","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSSMMMMSSS....",".....SSSSSSSS.....","......SSSSSS......","....TTTTTTTTTT....","..TTTTTTTTTTTTTT..",".OOTTOOOTOTOTTTOO.",".SSTTOTOTOTOTTTSS.",".SSTTOOOTOOOTTTSS.",".SSTTOTOTTTOTTTSS.",".SS.TOOOTTTOTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#f1c7a3","Y":"#e8c77a","y":"#c9a24c","b":"#c9a24c","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050","T":"#0b1a33","O":"#f26a21","L":"#2e4a7a","F":"#222"}},"ryan_shirt":{"who":"ryan","rows":[".....RRRRRRRR.....","....RRRRRRRRRR....","...RRRRRRRRRRRR...","...RSSSSSSSSSSR...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...rSSSSSSSSSSr...","...rrrSSMMSSrrr...","...rrrrrrrrrrrr...","....rrrrrrrrrr....",".....rrrrrrrr.....","....TTTCCCCTTT....","..TTTTTTTDTTTTTT..",".TTTTTTTTDTTTTTTT.",".TTTTTTTTDTTTTTTT.",".TTTTTTTTDTTTTTTT.",".TTTTTTTTDTTTTTTT.",".SS.TTTTTDTTTT.SS.","....TTTTTDTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#f1c7a3","R":"#9a5a2e","r":"#7a4522","b":"#7a4522","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050","T":"#b8d4f0","C":"#ffffff","D":"#8aa9c9","L":"#3a3f4a","F":"#111"}},"ryan_bears":{"who":"ryan","rows":[".....RRRRRRRR.....","....RRRRRRRRRR....","...RRRRRRRRRRRR...","...RSSSSSSSSSSR...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...rSSSSSSSSSSr...","...rrrSSMMSSrrr...","...rrrrrrrrrrrr...","....rrrrrrrrrr....",".....rrrrrrrr.....","....TTTTTTTTTT....","..TTTTTTTTTTTTTT..",".OOTTTOTTOOOTTTOO.",".SSTTOOTTOTTTTTSS.",".SSTTTOTTOOOTTTSS.",".SSTTTOTTTTOTTTSS.",".SS.TOOOTOOOTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#f1c7a3","R":"#9a5a2e","r":"#7a4522","b":"#7a4522","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050","T":"#0b1a33","O":"#f26a21","L":"#3a3f4a","F":"#111"}},"evan_golf":{"who":"evan","rows":["......BBBBBB......","....BBBBBBBbBB....","...BBbBBBBBBBBB...","...BBBSSSSSSBBB...","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSSMMMMSSS....",".....SSSSSSSS.....","......SSSSSS......","....TTTCCCCTTT....","..TTTTTTCCTTTTTT..",".TTTTTTTTDTTTTTTT.",".SSTTTTTTTTTTTTSS.",".SSTTTTTTTTTTTTSS.",".SSTTTTTTTTTTTTSS.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#f1c7a3","B":"#7a5230","b":"#5e3d22","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050","T":"#7fc8e8","C":"#f4f4f4","D":"#5aa8cc","L":"#c8b48a","F":"#f4f4f4"}},"dawn_tub":{"who":"dawn","rows":["....hHHhHHhHHh....","..hHHHHHHHHHHHHh..",".HHHhHHHHHHHHhHHH.","HhHHHSSSSSSSSHHHhH","HHHSSSSSSSSSSSSHHH","HhHGtGtGSSGtGtGHhH","HHHtLELtGGtLELtHHH","hHHGtGtGSSGtGtGHHh","HHHSSSSSnnSSSSSHHH","HhHHSSSSSSSSSSHHhH","HHHhSSSMMMMSSShHHH",".HhHHSSSSSSSSHHhH.","..HHh..SSSS..hHH..","....SSTSSSSTSS....","..SSSTTTTTTTTSSS..",".SSSTTTTTTTTTTSSS.",".SS.TTTTTTTTTT.SS.",".SS.TTTTTTTTTT.SS.",".SS.TTTTTTTTTT.SS.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....TTTTTTTTTT....","....SSSSSSSSSS....","....SSSS..SSSS....","....SSSS..SSSS....","....SSSS..SSSS....","....SSSS..SSSS....","...SSSSS..SSSSS..."],"pal":{"S":"#f1c7a3","H":"#f5d76e","h":"#d4a838","n":"#e3b48e","G":"#4a2a12","t":"#b0702a","L":"#d8ecff","E":"#222","M":"#c05050","T":"#1f8a8a"}},"ryan_tub":{"who":"ryan","rows":[".....RRRRRRRR.....","....RRRRRRRRRR....","...RRRRRRRRRRRR...","...RSSSSSSSSSSR...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...rSSSSSSSSSSr...","...rrrSSMMSSrrr...","...rrrrrrrrrrrr...","....rrrrrrrrrr....",".....rrrrrrrr.....",".....SSSSSSSS.....","..SSSSSSSSSSSSSS..",".SSSSSSSSSSSSSSSS.",".SSSSSSrSSrSSSSSS.",".SSSSSSSSSSSSSSSS.",".SS.SSSSSSSSSS.SS.",".SS.SSSSSSSSSS.SS.","....TTTTTTTTTT....","....TOTTTTTTOT....","....TTTT..TTTT....","....SSSS..SSSS....","....SSSS..SSSS....","....SSSS..SSSS....","....SSSS..SSSS....","...SSSSS..SSSSS..."],"pal":{"S":"#f1c7a3","R":"#9a5a2e","r":"#7a4522","b":"#7a4522","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050","T":"#f26a21","O":"#0b1a33"}},"heidi_wine":{"who":"heidi","rows":["......DDDDDDDD....","....DDDDDDDDDDD...","...DDDDDDDDDDDDD..","...DDDDDDDDSSSDD..","...DDDDSSSSSSSSD..","...DDSSbbSSSbbSS..","..gDSSEESSSSEESSg.","...DSSSSSnnSSSSS..","...SSSSSSSSSSSSS..","....SSSPPPPSSSS...",".....SSSSSSSS.....","......SSSSSS......","....TTTTTTTTTT....","..TTTTTTTTTTTTTT..",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#e9b994","D":"#3a2418","s":"#d9a47e","n":"#d9a47e","b":"#3a2418","E":"#3a2418","P":"#d0507a","g":"#e8c04a","T":"#7a3e66","L":"#1a1a1a","F":"#f4f4f4"}},"haily_wine":{"who":"haily","rows":["......KKKKKK......","....KKKKKKKKKK....","...KKKSSSSSSKKK...","...KSSSSSSSSSSK...","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSWWWWWWSS....",".....SSSSSSSS.....","......SSSSSS......","....TTTTTTTTTT....","..TTTTTTTTTTTTTT..",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#e5b48e","K":"#3b2a20","s":"#d6a07a","n":"#d6a07a","b":"#3b2a20","E":"#3b2a20","W":"#ffffff","T":"#9aa0a8","L":"#26365e","F":"#f4f4f4"}},"heidi_tub":{"who":"heidi","rows":["......DDDDDDDD....","....DDDDDDDDDDD...","...DDDDDDDDDDDDD..","...DDDDDDDDSSSDD..","...DDDDSSSSSSSSD..","...DDSSbbSSSbbSS..","..gDSSEESSSSEESSg.","...DSSSSSnnSSSSS..","...SSSSSSSSSSSSS..","....SSSPPPPSSSS...",".....SSSSSSSS.....","......SSSSSS......","....SSTSSSSTSS....","..SSSTTTTTTTTSSS..",".SSSTTTTTTTTTTSSS.",".SS.TTTTTTTTTT.SS.",".SS.TTTTTTTTTT.SS.",".SS.TTTTTTTTTT.SS.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....TTTTTTTTTT....","....SSSSSSSSSS....","....SSSS..SSSS....","....SSSS..SSSS....","....SSSS..SSSS....","....SSSS..SSSS....","...SSSSS..SSSSS..."],"pal":{"S":"#e9b994","D":"#3a2418","s":"#d9a47e","n":"#d9a47e","b":"#3a2418","E":"#3a2418","P":"#d0507a","g":"#e8c04a","T":"#111"}},"haily_tub":{"who":"haily","rows":["......KKKKKK......","....KKKKKKKKKK....","...KKKSSSSSSKKK...","...KSSSSSSSSSSK...","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSWWWWWWSS....",".....SSSSSSSS.....","......SSSSSS......",".....SSSSSSSS.....","..SSSSSSSSSSSSSS..",".SSSSSSSSSSSSSSSS.",".SSSSSSSSSSSSSSSS.",".SSSSSSSSSSSSSSSS.",".SS.SSSSSSSSSS.SS.",".SS.SSSSSSSSSS.SS.","....TTTTTTTTTT....","....TtTTtTTtTT....","....TTTT..TTTT....","....SSSS..SSSS....","....SSSS..SSSS....","....SSSS..SSSS....","....SSSS..SSSS....","...SSSSS..SSSSS..."],"pal":{"S":"#e5b48e","K":"#3b2a20","s":"#d6a07a","n":"#d6a07a","b":"#3b2a20","E":"#3b2a20","W":"#ffffff","T":"#6f9fd8","t":"#26365e"}},"aubry":{"who":"ella","rows":["....GGGGGGGGGG....","...HhHHHHHHHHhH...","..HHHHHHHHHHHHHH..","..HHhSSSSSSSShHH..","..HHSSSSSSSSSSHH..","..HHSbbSSSSbbSHH..","..HgSEESSSSEESgH..","..HHSSSSnnSSSSHH..","..HhSSSSSSSSSShH..","..HHSSWWWWWWSSHH..","..HHHSSSSSSSSHhH..","..HhHHSSSSSSHHHH..","..HHTTTTTTTTTTHH..","..HHTTTTTTTTTTHH..",".THHTTTTTTTTTTHHT.",".THHTTTTTTTTTTHHT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#f0c6a2","T":"#e48fb4","L":"#1a1a1a","F":"#f4f4f4","G":"#1a1a1a","H":"#9a6a3e","h":"#d9b26e","s":"#e0b08a","n":"#e0b08a","b":"#6a4a2a","E":"#3a2a1a","W":"#ffffff","g":"#e8c04a"}},"ella":{"who":"aubry","rows":["....GGGGGGGGGG....","...HHHHHHHHHHHH...","..HHHHHHHHHHHHHH..","..HHHSSSSSSSSHHH..","..HHSSSSSSSSSSHH..","..HHSbbSSSSbbSHH..","..HgSEESSSSEESgH..","..HHSSSSnnSSSSHH..","..HHSSSSSSSSSSHH..","..HHSSWWWWWWSSHH..","..HHHSSSSSSSSHHH..","..HHHHSSSSSSHHHH..","..HHTTTTTTTTTTHH..","..HHTTTTTTTTTTHH..",".THHTTTTTTTTTTHHT.",".THHTTTTTTTTTTHHT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#c98e64","T":"#2a3f7a","L":"#1a1a1a","F":"#f4f4f4","G":"#1a1a1a","H":"#24160f","s":"#b87d56","n":"#b87d56","b":"#24160f","E":"#24160f","W":"#ffffff","g":"#e8c04a"}},"owner":{"who":"owner","rows":["......SSSSSS......","....SSSSSSSSSS....","...SSSSSSSSSSSS...","...HSSSSSSSSSSH...","..HHSSSSSSSSSSHH..","..sHSbbbSSbbbSHs..","..sSGEEGGGGEEGSs..","...SSGGSnnSGGSS...","...SSSSMMMMSSSS...","...SSSMMMMMMSSS...","....SSSSSSSSSS....",".....ssssssss.....","....TTTCCCCTTT....","..TTTTTTDDTTTTTT..",".TTTTTTTTDTTTTTTT.",".TTTTTTTTDTTTTTTT.",".TTTTTTTTDTTTTTTT.",".TTTTTTTTDTTTTTTT.",".SS.TTTTTDTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#e8b896","T":"#3a3a40","L":"#3a3a40","F":"#2a1a12","C":"#ffffff","D":"#8a1c2a","H":"#d8d8d8","s":"#d29d7a","n":"#c98c6a","b":"#f2f2f2","E":"#2a2a2a","G":"#8a6a2a","M":"#f2f2f2"}},"brandy":{"who":"brandy","rows":["......HHHHHH......","....HHHHHHHHHH....","...HHHHHHHHHHHH...","...HHHSSSSSSHHH...","..HHHSSSSSSSSHHH..","..HHSbbSSSSbbSHH..","..HHSEESSSSEESHH..","..HHSSSSnnSSSSHH..","..HHSSSSSSSSSSHH..","..HHSSSPPPPSSSHH..","..HH.SSSSSSSS.HH..","..HH..SSSSSS..HH..","..HHTTTTTTTTTTHH..","..HHTTTTTTTTTTHH..",".OHHTTTTTTTTTTHHO.",".THHTTTTTTTTTTHHT.",".TTTTTTTTTTTTTTTT.",".TTTTTTTTTTTTTTTT.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"pal":{"S":"#efc4a0","T":"#1b2a4a","O":"#e8742a","L":"#4a6a9a","F":"#f4f4f4","H":"#b89a5e","s":"#e0b08a","n":"#e0b08a","b":"#7a6038","E":"#3a2a1a","P":"#c85a6a"}}},"heads":{"tyler":["......YYYYYY......","....YYYyYYYyYY....","...YYyYYYYYYYyY...","...YYYYYYYYYYYY...","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSSMMMMSSS....",".....SSSSSSSS.....","......SSSSSS......"],"evan":["......BBBBBB......","....BBBBBBBbBB....","...BBbBBBBBBBBB...","...BBBSSSSSSBBB...","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSSMMMMSSS....",".....SSSSSSSS.....","......SSSSSS......"],"ryan":[".....RRRRRRRR.....","....RRRRRRRRRR....","...RRRRRRRRRRRR...","...RSSSSSSSSSSR...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...rSSSSSSSSSSr...","...rrrSSMMSSrrr...","...rrrrrrrrrrrr...","....rrrrrrrrrr....",".....rrrrrrrr....."],"dawn":["....hHHhHHhHHh....","..hHHHHHHHHHHHHh..",".HHHhHHHHHHHHhHHH.","HhHHHSSSSSSSSHHHhH","HHHSSSSSSSSSSSSHHH","HhHGtGtGSSGtGtGHhH","HHHtLELtGGtLELtHHH","hHHGtGtGSSGtGtGHHh","HHHSSSSSnnSSSSSHHH","HhHHSSSSSSSSSSHHhH","HHHhSSSMMMMSSShHHH",".HhHHSSSSSSSSHHhH.","..HHh..SSSS..hHH.."],"hailyhat":["..CCCCCCCCCCCCCC..",".XXCCXXXCXXXCXXCC.",".XCXCXCCCXCCCXCXC.",".XXCCXXCCXXCCXXCC.",".XCXCXCCCXCCCXCXC.",".XXCCXXXCXXXCXCXC.",".CCCCCCCCCCCCCCCC.","MMMMMMMMMMMMMMMMM.","..KKSSSSSSSSSSKK..","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSWWWWWWSS....",".....SSSSSSSS.....","......SSSSSS......"],"heidi":["......DDDDDDDD....","....DDDDDDDDDDD...","...DDDDDDDDDDDDD..","...DDDDDDDDSSSDD..","...DDDDSSSSSSSSD..","...DDSSbbSSSbbSS..","..gDSSEESSSSEESSg.","...DSSSSSnnSSSSS..","...SSSSSSSSSSSSS..","....SSSPPPPSSSS...",".....SSSSSSSS.....","......SSSSSS......"],"haily":["......KKKKKK......","....KKKKKKKKKK....","...KKKSSSSSSKKK...","...KSSSSSSSSSSK...","...SSSSSSSSSSSS...","..sSSbbSSSSbbSSs..","..sSSEESSSSEESSs..","...SSSSSnnSSSSS...","...SSSSSSSSSSSS...","....SSWWWWWWSS....",".....SSSSSSSS.....","......SSSSSS......"],"ella":["....GGGGGGGGGG....","...HhHHHHHHHHhH...","..HHHHHHHHHHHHHH..","..HHhSSSSSSSShHH..","..HHSSSSSSSSSSHH..","..HHSbbSSSSbbSHH..","..HgSEESSSSEESgH..","..HHSSSSnnSSSSHH..","..HhSSSSSSSSSShH..","..HHSSWWWWWWSSHH..","..HHHSSSSSSSSHhH..","..HhHHSSSSSSHHHH.."],"aubry":["....GGGGGGGGGG....","...HHHHHHHHHHHH...","..HHHHHHHHHHHHHH..","..HHHSSSSSSSSHHH..","..HHSSSSSSSSSSHH..","..HHSbbSSSSbbSHH..","..HgSEESSSSEESgH..","..HHSSSSnnSSSSHH..","..HHSSSSSSSSSSHH..","..HHSSWWWWWWSSHH..","..HHHSSSSSSSSHHH..","..HHHHSSSSSSHHHH.."],"owner":["......SSSSSS......","....SSSSSSSSSS....","...SSSSSSSSSSSS...","...HSSSSSSSSSSH...","..HHSSSSSSSSSSHH..","..sHSbbbSSbbbSHs..","..sSGEEGGGGEEGSs..","...SSGGSnnSGGSS...","...SSSSMMMMSSSS...","...SSSMMMMMMSSS...","....SSSSSSSSSS....",".....ssssssss....."],"brandy":["......HHHHHH......","....HHHHHHHHHH....","...HHHHHHHHHHHH...","...HHHSSSSSSHHH...","..HHHSSSSSSSSHHH..","..HHSbbSSSSbbSHH..","..HHSEESSSSEESHH..","..HHSSSSnnSSSSHH..","..HHSSSSSSSSSSHH..","..HHSSSPPPPSSSHH..","..HH.SSSSSSSS.HH..","..HH..SSSSSS..HH.."]},"hp":{"tyler":{"Y":"#e8c77a","y":"#c9a24c","b":"#c9a24c","S":"#f1c7a3","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050"},"evan":{"B":"#7a5230","b":"#5e3d22","S":"#f1c7a3","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050"},"ryan":{"R":"#9a5a2e","r":"#7a4522","b":"#7a4522","S":"#f1c7a3","s":"#e3b48e","n":"#e3b48e","E":"#222","M":"#b05050"},"dawn":{"H":"#f5d76e","h":"#d4a838","S":"#f1c7a3","n":"#e3b48e","G":"#4a2a12","t":"#b0702a","L":"#d8ecff","E":"#222","M":"#c05050"},"heidi":{"D":"#3a2418","S":"#e9b994","s":"#d9a47e","n":"#d9a47e","b":"#3a2418","E":"#3a2418","P":"#d0507a","g":"#e8c04a"},"hailyhat":{"C":"#f4f1e8","X":"#c8102e","M":"#c8102e","K":"#3b2a20","S":"#e5b48e","s":"#d6a07a","n":"#d6a07a","b":"#3b2a20","E":"#3b2a20","W":"#ffffff"},"haily":{"K":"#3b2a20","S":"#e5b48e","s":"#d6a07a","n":"#d6a07a","b":"#3b2a20","E":"#3b2a20","W":"#ffffff"},"ella":{"G":"#1a1a1a","H":"#9a6a3e","h":"#d9b26e","S":"#f0c6a2","s":"#e0b08a","n":"#e0b08a","b":"#6a4a2a","E":"#3a2a1a","W":"#ffffff","g":"#e8c04a"},"aubry":{"G":"#1a1a1a","H":"#24160f","S":"#c98e64","s":"#b87d56","n":"#b87d56","b":"#24160f","E":"#24160f","W":"#ffffff","g":"#e8c04a"},"owner":{"H":"#d8d8d8","S":"#e8b896","s":"#d29d7a","n":"#c98c6a","b":"#f2f2f2","E":"#2a2a2a","G":"#8a6a2a","M":"#f2f2f2"},"brandy":{"H":"#b89a5e","S":"#efc4a0","s":"#e0b08a","n":"#e0b08a","b":"#7a6038","E":"#3a2a1a","P":"#c85a6a"}},"SK":"#f1c7a3","BASE":["....TTTTTTTTTT....","..TTTTTTTTTTTTTT..",".TTTTTTTTTTTTTTTT.",".SSTTTTTTTTTTTTSS.",".SSTTTTTTTTTTTTSS.",".SSTTTTTTTTTTTTSS.",".SS.TTTTTTTTTT.SS.","....TTTTTTTTTT....","....LLLLLLLLLL....","....LLLLLLLLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","....LLLL..LLLL....","...FFFFF..FFFFF..."],"F3":{"0":["111","101","101","101","111"],"1":["010","110","010","010","111"],"2":["111","001","111","100","111"],"4":["101","101","111","001","001"],"5":["111","100","111","001","111"],"8":["111","101","111","101","111"],"9":["111","101","111","001","111"]},"dogs":{"eva":{"rows":["............wWWw...","...........wWWWWw..","..........wWWWWWWw.","..........WWWeEWWW.","..........WWWWWWWWN","...........wWWWWWT.",".wWw.......WWWWW...","wWWWw...wWWWWWWW...",".WWWWWWWWWWWWWWw...","..wWWWWWWwWWWWWW...","..WWwWWWWWWWwWWW...","..WWWWWWWWWWWWWw...","..WWw.WW....WW.Ww..","..WW..WW....WW..W..","..KK..KK....KK....."],"pal":{"W":"#f6f6f6","w":"#d9d9de","e":"#fff","E":"#111","N":"#222","T":"#f08aa8","K":"#bbb"}},"kasha":{"rows":["..........................xXXXx...",".........................xXXXXXx..","........................xXXXXXXXx.","........................XXeeXXXXX.","........................XXeEXXXXXN",".......................xxXXXXXXXx.","..xXXXXx...............xxXXXXXx...",".xXXXXXXXx......xXXXXXXXXXXXXX....","xXXXXXXXXXXXXXXXXXXXXXXXXXXXXX....","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXx....","XXXXXXXxXXXXXXXXXXXXXxXXXXXX......","XXXXXXXXXXXXXXXXXXXXXXXXXXXX......","XXXXxXXXXXXXXXXXXXXXXXXXXXXx......","XXXXXXXXXXXXXXXXXXXXXXXXXXX.......",".XXXXXXXXXXXXXXXXXXXXXXXXXX.......","..XXXX.XXXX.......XXX..XXX........","..XXXX.XXXX.......XXX..XXX........","..XXX...XXX.......XXX..XXX........","..kkk...kkk.......kkk..kkk........"],"pal":{"X":"#151515","x":"#3a3a3a","e":"#f2f2f2","E":"#111","N":"#444","k":"#000"}},"luna":{"rows":["..................dDDDd.....",".................dDDDDDd....","................dDDDDDDDd...","................DDDDeEDDDD..","................DDDDDDDDDDN.",".................DDDDDDDPPPP","..dDd............dDDDDDPPPPp",".dDDDd.....dDDDDDDDDDDDDPPp.","..DDDDDDDDDDDDDDDDDDDDDD....","..dDDDDDDDDDDDDDDDDDDDDd....","..DDDDDDdDDDDDDDDDDdDDDD....","..DDDDDDDDDDDDDDDDDDDDDD....","..dDDDDDDDDDDDDDDDDDDDD.....","..DDD.DDD.......DDD.DDD.....","..DDD.DDD.......DDD.DDD.....","..kkk.kkk.......kkk.kkk....."],"pal":{"D":"#33302e","d":"#4a4542","e":"#fff","E":"#111","N":"#111","P":"#2a3f7a","p":"#4a66b0","k":"#1a1918"}}}};
+const NS="http://www.w3.org/2000/svg";
+const F3=DATA.F3, BASE=DATA.BASE;
+function body(o){const g=BASE.map(r=>[...r]);const set=(x,y,c)=>{g[y][x]=c};
+ if(o.long){for(let y=3;y<=5;y++){set(1,y,'T');set(2,y,'T');set(15,y,'T');set(16,y,'T')}}
+ if(o.collar)[7,8,9,10].forEach(x=>set(x,0,'C'));
+ if(o.buttons)for(let y=1;y<=7;y++)set(9,y,'D');
+ if(o.blouse){for(let y=0;y<=5;y++){set(8,y,'C');set(9,y,'C')}set(7,0,'C');set(10,0,'C');set(7,1,'C');set(10,1,'C')}
+ if(o.placket){set(8,1,'C');set(9,1,'C');set(9,2,'D')}
+ if(o.stripe){[1,2,15,16].forEach(x=>{set(x,2,'O')})}
+ if(o.num!=null)String(o.num).split('').forEach((d,k)=>F3[d].forEach((row,j)=>[...row].forEach((b,i)=>{if(b=='1')set(5+k*4+i,2+j,'O')})));
+ if(o.tie){for(let y=1;y<=6;y++)set(9,y,'D');set(8,1,'D')}
+ return g.map(r=>r.join(''))}
+// Bears jersey with any of the numbers 4,10,15,18,25,84,99 for 'ryan' or 'tyler'
+function jersey(who,num){const base=DATA.looks[who=='ryan'?'ryan_bears':'tyler_bears'];
+ return {who,rows:[...DATA.heads[who],...body({stripe:1,num})],pal:base.pal}}
+const flip=rows=>rows.map(r=>[...r].reverse().join(''));
+// opts.flip mirrors a dog fully, but only a person's head (so jersey numbers stay readable).
+// Build an SVG <g> from character rows (1 unit per pixel, horizontal runs merged).
+// Position/scale/animate it with gsap: gsap.set(g,{x,y,scale,transformOrigin:'0 0'}).
+function sprite(parent,spr,opts={}){const nh=spr.who?DATA.heads[spr.who].length:spr.rows.length;const rows=opts.flip?[...flip(spr.rows.slice(0,nh)),...spr.rows.slice(nh)]:spr.rows,pal={...spr.pal,...(opts.pal||{})};
+ const g=document.createElementNS(NS,'g');if(opts.id)g.id=opts.id;
+ rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;
+  if(pal[c]){const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',1);r.setAttribute('fill',pal[c]);g.appendChild(r)}x+=w}});
+ parent.appendChild(g);return g}
+window.DC={DATA,looks:DATA.looks,dogs:DATA.dogs,heads:DATA.heads,body,jersey,flip,sprite,
+ size:spr=>({w:spr.rows[0].length,h:spr.rows.length})};
+})();
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const I=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const c=(t,f)=>({t,f});
+const up=Math.ceil;
+const MOODS=['Grumpy','Sleepy','Hangry','Hyped'];
+const RYAN=['out buying bourbon','researching the newest Recteq accessory','fixing the Christmas lights','cleaning beer cans out of the gutters'];
+const CODES=['ORD','DEN','CLT','DFW','MSP','ATL','PHX','BOS'];
+const CHAINS=['Marriott','Hilton','Hyatt','IHG'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const BASEC=[
+  ...MOODS.map(m=>c(`Tyler is ${m}`,s=>s.mood==m)),
+  c('the Bears lost last game',s=>s.bears=='Lost'),c('the Bears won last game',s=>s.bears=='Won'),
+  ...RYAN.map(a=>c(`Ryan is ${a}`,s=>s.ryan==a)),
+  c('Evan texted asking for casino money',s=>s.evan),
+  c('there are 2 or more wine glasses in the sink',s=>s.glasses>=2),
+  c('the cookie jar is empty',s=>!s.jar),
+  c("it's the weekend",s=>s.day=='Saturday'||s.day=='Sunday'),
+  c("it's Monday",s=>s.day=='Monday'),
+  c("it's morning (AM)",s=>s.half=='AM'),
+  c('Eva is barking',s=>s.eva=='Barking'),c('Eva is demanding belly rubs',s=>s.eva=='Demanding belly rubs'),
+  c('Kasha is raiding the trash',s=>s.kasha=='Raiding the trash'),c('Kasha is staring at you',s=>s.kasha=='Staring at you'),
+  c('Luna is carrying a slipper',s=>s.luna=='Carrying a slipper'),c('Luna is hiding',s=>s.luna=='Hiding')
+];
+
+// ---------- The ten stages ----------
+const ST=[
+{id:'pack',home:true,name:'Pack the Suitcase',blurb:'Dawn flies out for work. Pack for the trip.',
+ vars:[['dest','Destination',()=>P(CODES)],['nights','Nights away',()=>I(1,4)],['chain','Hotel chain',()=>P(CHAINS)],['fc','Forecast there',()=>P(['Sunny','Rain','Snow'])]],
+ conds:[c('the destination is ORD',s=>s.dest=='ORD'),c('the forecast is Snow',s=>s.fc=='Snow'),c('the forecast is Rain',s=>s.fc=='Rain'),c('the destination is DEN',s=>s.dest=='DEN'),c('the hotel is a Marriott',s=>s.chain=='Marriott')],
+ sts:[
+  {n:'Clothes',fin:'Fold clothes',c:[
+    {k:'outfits',l:'Outfits',t:'num',fx:[{t:'nights + 1',f:s=>s.nights+1},{t:'nights × 2',f:s=>s.nights*2},{t:'nights + 2 if the forecast is Snow, otherwise nights + 1',f:s=>s.nights+(s.fc=='Snow'?2:1)}]},
+    {k:'shoes',l:'Shoes',t:'seg',o:['Heels','Flats','Sneakers','Boots']}]},
+  {n:'Toiletries',fin:'Zip the toiletry bag',c:[
+    {k:'bag',l:'Bag',t:'seg',o:['Carry-on','Checked']},
+    {k:'liquids',l:'Travel-size bottles',t:'num',fx:[{t:'outfits − 1',rel:'outfits',f:(s,A)=>Math.max(1,A.outfits-1)},{t:'the same as the outfits',rel:'outfits',f:(s,A)=>A.outfits},{t:'outfits + 1',rel:'outfits',f:(s,A)=>A.outfits+1}]}]},
+  {n:'Extras',fin:'Close the suitcase',c:[
+    {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener','Monster cookies']},
+    {k:'laptop',l:'Laptops',t:'seg',o:['Work laptop','Both laptops','Just the iPad']}]}]},
+{id:'esop',name:'ESOP Closing Day',blurb:'A retiring owner is selling to his employees. Close the deal.',
+ vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain on contract',()=>P(['Yes','No'])]],
+ conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the valuation is over $50M',s=>s.val>50),c("there's a coffee stain on the contract",s=>s.stain=='Yes')],
+ sts:[
+  {n:'Review',fin:'Sign the docs',c:[
+    {k:'stamp',l:'Stamp',t:'seg',o:['Approve','Deny','Send to Legal']},
+    {k:'pen',l:'Pen',t:'seg',o:['Blue ink','Black ink','Fountain pen']}]},
+  {n:'Shares',fin:'Issue the shares',c:[
+    {k:'blocks',l:'Share blocks',t:'num',fx:[{t:'employees ÷ 50, rounded up',f:s=>up(s.emp/50)},{t:'valuation ÷ 10, rounded up',f:s=>up(s.val/10)},{t:'employees ÷ 100 (rounded up), plus 2',f:s=>up(s.emp/100)+2}]},
+    {k:'party',l:'Celebration',t:'seg',o:['Sheet cake','Monster cookies','Handshake only','Bourbon toast']}]},
+  {n:'Filing',fin:'File it',c:[
+    {k:'file',l:'Send the original to',t:'seg',o:['File cabinet','Shredder',"Owner's lawyer","Dawn's desk"]},
+    {k:'copies',l:'Copies to print',t:'num',fx:[{t:'share blocks + 1',rel:'blocks',f:(s,A)=>A.blocks+1},{t:'share blocks × 2',rel:'blocks',f:(s,A)=>A.blocks*2},{t:'share blocks + 2',rel:'blocks',f:(s,A)=>A.blocks+2}]}]}]},
+{id:'hotel',name:'Hotel Points Check-In',blurb:'Dawn knows every hotel chain. Prove it.',
+ vars:[['chain','Hotel chain',()=>P(CHAINS)],['status','Dawn\'s status',()=>P(['Silver','Gold','Platinum','Titanium'])],['nights','Nights',()=>I(1,4)],['arr','Arrival',()=>P(['On time','Late','Very late'])],['bar','Hotel bar',()=>P(['Open','Closed'])]],
+ conds:[c("it's a Hyatt",s=>s.chain=='Hyatt'),c("Dawn's status is Titanium",s=>s.status=='Titanium'),c('Dawn arrived Very late',s=>s.arr=='Very late'),c('the hotel bar is Open',s=>s.bar=='Open'),c("Dawn's status is Gold",s=>s.status=='Gold')],
+ sts:[
+  {n:'Front desk',fin:'Check in',c:[
+    {k:'card',l:'Loyalty card',t:'seg',o:['Bonvoy','Honors','World of Hyatt','IHG One'],fixed:s=>({Marriott:'Bonvoy',Hilton:'Honors',Hyatt:'World of Hyatt',IHG:'IHG One'})[s.chain],fixedT:'Always match the hotel chain: Marriott → <b>Bonvoy</b> · Hilton → <b>Honors</b> · Hyatt → <b>World of Hyatt</b> · IHG → <b>IHG One</b>'},
+    {k:'room',l:'Room',t:'seg',o:['King','Two queens','Suite','Whatever is left']}]},
+  {n:'Room',fin:'Get the keys',c:[
+    {k:'floor',l:'Floor',t:'num',fx:[{t:'nights × 3',f:s=>s.nights*3},{t:'nights + 7',f:s=>s.nights+7},{t:'status level × 4 (Silver 1, Gold 2, Platinum 3, Titanium 4)',f:s=>4*(['Silver','Gold','Platinum','Titanium'].indexOf(s.status)+1)}]}]},
+  {n:'Settle in',fin:'Settle in',c:[
+    {k:'towels',l:'Extra towels',t:'num',fx:[{t:'the floor ÷ 3, rounded up',rel:'floor',f:(s,A)=>up(A.floor/3)},{t:'the floor − 5 (at least 1)',rel:'floor',f:(s,A)=>Math.max(1,A.floor-5)},{t:'the floor ÷ 2, rounded up',rel:'floor',f:(s,A)=>up(A.floor/2)}]},
+    {k:'wake',l:'Wake-up call',t:'seg',o:['5:00 AM','6:00 AM','7:00 AM','No call']},
+    {k:'drink',l:'Nightcap',t:'seg',o:['Red wine','Bourbon','Skip it']}]}]},
+{id:'evan',name:'Dinner with Evan',blurb:'Dawn drives to Omaha to take Evan to dinner at The Drover. Party of two. Dawn is paying. Obviously.',
+ vars:[['golf','Evan\'s golf score today',()=>I(72,110)],['bet','Evan\'s golf bet',()=>'Push'],['wait','Restaurant wait (min)',()=>I(0,12)*5],['game','Creighton plays tonight',()=>P(['Yes','No'])]],
+ conds:[c("Evan's bet was a Push",s=>s.bet=='Push'),c('Evan lost his golf bet',s=>s.bet=='Lost'),c("Evan's golf score is over 95",s=>s.golf>95),c('Creighton plays tonight',s=>s.game=='Yes'),c('the wait is 30 minutes or more',s=>s.wait>=30)],
+ sts:[
+  {n:'Table',fin:'Get a table',c:[
+    {k:'seat',l:'Where they sit',t:'seg',o:['Booth','At the bar','By the window','Back corner']}]},
+  {n:'Order',fin:'Place the order',c:[
+    {k:'entree',l:"Evan's steak",t:'seg',o:['Ribeye','Filet','New York Strip','Prime Rib']},
+    {k:'cook',l:'Cooked',t:'seg',o:['Rare','Medium rare','Medium','Well done']},
+    {k:'apps',l:'Appetizers',t:'num',fx:[{t:'2 if Evan won his bet, otherwise 1',f:s=>s.bet=='Won'?2:1},{t:'3 if Creighton plays tonight, otherwise 2',f:s=>s.game=='Yes'?3:2},{t:'the wait ÷ 15, rounded up (at least 1)',f:s=>Math.max(1,up(s.wait/15))}]}]},
+  {n:'Check',fin:'Pay the check',c:[
+    {k:'tip',l:'Tip',t:'seg',o:['18%','20%','25%']}]}]},
+{id:'gate',name:'Gate Change Panic',blurb:'Dawn is flying home. The departures board has other plans.',
+ vars:[['air','Airline',()=>P(['Southwest','Delta','American','United'])],['oc','Concourse',()=>P(['A','B','C','D'])],['on','Gate',()=>I(1,30)],['fs','Flight status',()=>P(['On time','Delayed','Boarding now'])],['grp','Boarding group',()=>I(1,5)],['tsa','TSA line',()=>P(['Short','Long','PreCheck closed'])]],
+ conds:[c("Dawn is flying Southwest",s=>s.air=='Southwest'),c("Dawn is flying Delta",s=>s.air=='Delta'),c('the flight status is Gate change',s=>s.fs=='Gate change'),c('the flight is Delayed',s=>s.fs=='Delayed'),c("Dawn's boarding group is 1 or 2",s=>s.grp<=2),c('PreCheck is closed',s=>s.tsa=='PreCheck closed'),c('the concourse is C',s=>s.oc=='C')],
+ sts:[
+  {n:'Security',fin:'Clear security',c:[
+    {k:'line',l:'Line',t:'seg',o:['PreCheck','Regular','CLEAR']},
+    {k:'shoes',l:'Shoes',t:'seg',o:['Shoes on','Shoes off']}]},
+  {n:'Gate',fin:'Run to the gate',c:[
+    {k:'conc',l:'Concourse',t:'seg',o:['A','B','C','D'],fixed:s=>s.oc,fixedT:'Go to the concourse on the board. <b>If the gate changes, use the NEW one.</b>'},
+    {k:'gnum',l:'Gate number',t:'num',fixed:s=>s.on,fixedT:'Go to the gate on the board. <b>If the gate changes, use the NEW one.</b>'}]},
+  {n:'Board',fin:'Board the plane',c:[
+    {k:'snack',l:'Grab on the way',t:'seg',o:['Starbucks','Dunkin\'','Hotel coffee','Airport bar Bloody Mary']},
+    {k:'when',l:'Board at',t:'seg',o:['Pre-board','Group call','Last call']}]}]},
+{id:'wine',home:true,food:'Toss her some cheese',name:'Wine Night',blurb:'Friday night. Dawn has earned this.',
+ vars:[['week','How the week went (1-10)',()=>I(1,10)],['bottles','Bottles in the rack',()=>I(3,6)],['who','Who\'s over',()=>P(['Just Ryan','Heidi & Haily'])],['fire','Fireplace',()=>P(['Lit','Not lit'])]],
+ conds:[c("it's just Ryan",s=>s.who=='Just Ryan'),c('the week went 4 or worse',s=>s.week<=4),c('Heidi & Haily are over',s=>s.who=='Heidi & Haily'),c('there are 4 or fewer bottles in the rack',s=>s.bottles<=4),c('the fireplace is Lit',s=>s.fire=='Lit')],
+ sts:[
+  {n:'Bottle',fin:'Open it',c:[
+    {k:'bottle',l:'Winery',t:'seg',o:['Duckhorn','Orin Swift','Hess']},
+    {k:'opener',l:'Opener',t:'seg',o:['Corkscrew','Wing opener','Electric opener']}]},
+  {n:'Pour',c:[
+    {k:'glasses2',l:'Bottles to open',t:'seg',o:['1','2','3']},
+    {k:'pour',l:'Pour level',t:'meter',z:['Splash','Polite','Generous','Dawn pour','Overflow'],go:'Start pouring',stop:'Stop pouring'}]},
+  {n:'Vibe',fin:'Set the mood',c:[
+    {k:'snack',l:'Snack',t:'seg',o:['Cheese board','Popcorn','Nothing']},
+    {k:'music',l:"What's on TV",t:'seg',o:['True crime murder show','Scandal','Put a Ring on It: CheatHab']}]}]},
+{id:'breakfast',home:true,food:'Toss her a bacon bit',name:"Tyler's Breakfast",blurb:'Half a pound of bacon, biscuits and eggs. Tyler is waiting.',
+ vars:[['pkg','Bacon package',()=>P(['Regular','Thick-cut','Turkey'])],['can','Biscuit can',()=>P(['Blue','Red','Gold'])],['carton','Eggs in carton',()=>I(2,12)]],
+ conds:[c('the bacon is Thick-cut',s=>s.pkg=='Thick-cut'),c('the biscuit can is Blue',s=>s.can=='Blue'),c('there are 10 or more eggs in the carton',s=>s.carton>=10),c('the bacon is Turkey',s=>s.pkg=='Turkey'),c('the biscuit can is Gold',s=>s.can=='Gold'),c('there are 6 or fewer eggs in the carton',s=>s.carton<=6)],
+ sts:[
+  {n:'Bacon',c:[
+    {k:'strips',l:'Strips',t:'num',fx:[{t:'Regular 8 · Thick-cut 6 · Turkey 10',f:s=>({Regular:8,'Thick-cut':6,Turkey:10})[s.pkg]}]},
+    {k:'done',l:'Doneness',t:'meter',z:['Floppy','Chewy','Crispy','Extra crispy','Burnt'],go:'Start frying',stop:'Pull bacon'}]},
+  {n:'Biscuits',fin:'Bake biscuits',c:[
+    {k:'biscuits',l:'Biscuits',t:'num',fx:[{t:'strips ÷ 2, rounded up',rel:'strips',f:(s,A)=>up(A.strips/2)},{t:'strips − 2',rel:'strips',f:(s,A)=>Math.max(1,A.strips-2)},{t:'strips ÷ 3 (rounded up), plus 2',rel:'strips',f:(s,A)=>up(A.strips/3)+2}]},
+    {k:'temp',l:'Oven',t:'seg',o:['350°','375°','400°','425°']}]},
+  {n:'Eggs',fin:'Cook eggs',c:[
+    {k:'eggs',l:'Eggs',t:'num',fx:[{t:'biscuits − 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(Math.max(1,A.biscuits-1),s.carton)},{t:'the same as the biscuits (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits,s.carton)},{t:'biscuits + 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits+1,s.carton)}]},
+    {k:'style',l:'Style',t:'seg',o:['Scrambled','Over easy','Sunny side up','Fried hard']}]},
+  {n:'The Dogs',fin:'Feed the dogs',c:[
+    {k:'eva',l:'Eva gets',t:'seg',o:['A bacon bit','A biscuit crumb','Belly rubs instead','Nothing']},
+    {k:'kasha',l:'Kasha gets',t:'seg',o:['A bacon bit','Scrambled egg','A stern look','Nothing']},
+    {k:'luna',l:'Luna gets',t:'seg',o:['A biscuit crumb','Her slipper back','Nothing']}]}]},
+{id:'cookies',home:true,food:'Toss her a carrot',name:'Monster Cookies',blurb:"Dawn's famous monster cookies. Don't mess this up.",
+ vars:[['blue','Blue M&Ms in a handful',()=>I(0,9)],['pb','Peanut butter jar',()=>P(['Creamy','Crunchy','Almost empty'])],['eat','Who is eating',()=>P(['Just Tyler','Evan is home','The neighbors'])]],
+ conds:[c('the peanut butter is Crunchy',s=>s.pb=='Crunchy'),c('there are 5 or more blue M&Ms',s=>s.blue>=5),c('the peanut butter is Almost empty',s=>s.pb=='Almost empty'),c('the neighbors are eating',s=>s.eat=='The neighbors'),c('Evan is home',s=>s.eat=='Evan is home')],
+ sts:[
+  {n:'Mix',fin:'Mix the dough',c:[
+    {k:'oats',l:'Cups of oats',t:'num',fx:[{t:'blue M&Ms ÷ 2 (rounded up), plus 2',f:s=>up(s.blue/2)+2},{t:'blue M&Ms + 1',f:s=>s.blue+1},{t:'4 if the neighbors are eating, otherwise 3',f:s=>s.eat=='The neighbors'?4:3}]},
+    {k:'pb2',l:'Peanut butter',t:'seg',o:['Creamy','Crunchy','Half and half']}]},
+  {n:'Scoop',fin:'Scoop the dough',c:[
+    {k:'addin',l:'Add-in',t:'seg',o:['Extra M&Ms','Chocolate chips','Butterscotch','Nothing extra']},
+    {k:'dozen',l:'Dozens of cookies',t:'num',fx:[{t:'cups of oats × 2',rel:'oats',f:(s,A)=>A.oats*2},{t:'cups of oats + 2',rel:'oats',f:(s,A)=>A.oats+2},{t:'cups of oats − 1 (at least 1)',rel:'oats',f:(s,A)=>Math.max(1,A.oats-1)}]}]},
+  {n:'Bake',c:[
+    {k:'bake',l:'Bake',t:'meter',z:['Doughy','Gooey','Perfect','Crunchy','Charcoal'],go:'Start baking',stop:'Pull from oven'},
+    {k:'cool',l:'Cool them on',t:'seg',o:['Cooling rack','Paper towel','Straight to Tyler']}]}]},
+{id:'karaoke',home:true,noDogs:true,name:'Hot Tub Karaoke',blurb:'Saturday night. Hot tub. Mariah. The neighbors are about to hear something.',
+ vars:[['temp','Water temp (°F)',()=>I(98,106)],['snow','Snow falling',()=>P(['Yes','No'])],['nbr',"Neighbors' lights",()=>P(['On','Off'])],['rd',"Ryan's hot tub drink",()=>P(['Bourbon','Beer'])]],
+ conds:[c('Ryan is drinking beer',s=>s.rd=='Beer'),c("it's snowing",s=>s.snow=='Yes'),c("the neighbors' lights are On",s=>s.nbr=='On'),c('the water is 103° or hotter',s=>s.temp>=103),c('Ryan is drinking bourbon',s=>s.rd=='Bourbon')],
+ sts:[
+  {n:'Tub',fin:'Fire up the jets',c:[
+    {k:'jets',l:'Jets on',t:'num',fx:[{t:'water temp − 100 (at least 1)',f:s=>Math.max(1,s.temp-100)},{t:'4 if it is snowing, otherwise 2',f:s=>s.snow=='Yes'?4:2},{t:'water temp − 98',f:s=>s.temp-98}]},
+    {k:'towel',l:'Towel',t:'seg',o:['Bears towel','Beach towel','No towel']}]},
+  {n:'Song',fin:'Cue it up',c:[
+    {k:'song',l:'Song',t:'seg',o:['The holiday one','The 90s ballad','The whistle-note one','The breakup one']},
+    {k:'key',l:'Key change',t:'seg',o:['Up 1','Up 2','No key change']}]},
+  {n:'The note',c:[
+    {k:'mic',l:'Mic',t:'seg',o:['Waterproof mic','Hairbrush',"Ryan's beer can"]},
+    {k:'note',l:'Whistle note',t:'meter',z:['Flat','Close','Mariah','Glass-shatter','Neighbors called'],go:'Start the note',stop:'Hold it… stop!'}]}]},
+{id:'bears',home:true,food:'Toss her a bite of brat',name:'Bears Game: 1st Half',blurb:'Sunday. Bears. Every superstition matters. Brandy is on her way.',
+ vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>I(0,8)*3],['os','Opponent halftime score',()=>I(0,8)*3],['wx','Weather at Soldier Field',()=>P(['Snow','Wind','Clear'])]],
+ conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
+ sts:[
+  {n:'Gear',fin:'Suit up',c:[
+    {k:'rname',l:"Whose jersey is Ryan wearing?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.rno]},
+    {k:'tname',l:"Whose jersey is Tyler wearing?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.tno]},
+    {k:'jersey',l:'Jersey',t:'seg',o:['Navy home','White away','Orange alternate','Sweater vest']},
+    {k:'socks',l:'Socks',t:'seg',o:['Lucky socks','Regular socks',"Ryan's socks"]}]},
+  {n:'Snacks',fin:'Set out snacks',c:[
+    {k:'food',l:'Snack',t:'seg',o:['Wings','Chili','Monster cookies','Brats']},
+    {k:'beers',l:'Beers on ice',t:'num',fx:[{t:'Bears halftime score ÷ 3 (rounded up), plus 1',f:s=>up(s.bs/3)+1},{t:"opponent's halftime score ÷ 3 (rounded up), plus 2",f:s=>up(s.os/3)+2},{t:'6 if playing the Packers, otherwise 4',f:s=>s.opp=='Packers'?6:4}]}]},
+  {n:'Seat',fin:'Take your seat',c:[
+    {k:'seat',l:'Seat',t:'seg',o:['Couch left','Couch right','Standing',"Hallway (can't watch)"]},
+    {k:'yell',l:'Times to yell at the TV',t:'num',fx:[{t:'beers on ice − 1',rel:'beers',f:(s,A)=>Math.max(0,A.beers-1)},{t:'beers on ice + 2',rel:'beers',f:(s,A)=>A.beers+2},{t:'beers on ice × 2',rel:'beers',f:(s,A)=>A.beers*2}]}]}]},
+{id:'bears2',home:true,food:'Toss her a bite of brat',name:'Bears Game: 2nd Half',blurb:'Down at the half. Brandy is gone. New jerseys. Do NOT jinx this.',
+ vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>0],['os','Opponent halftime score',()=>3],['wx','Weather at Soldier Field',()=>P(['Snow','Wind','Clear'])]],
+ conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
+ sts:[
+  {n:'Superstition',fin:'Lock in the luck',c:[
+    {k:'rname2',l:"Whose jersey is Ryan wearing NOW?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.rno]},
+    {k:'tname2',l:"Whose jersey is Tyler wearing NOW?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.tno]},
+    {k:'hat',l:'Hat',t:'seg',o:['Forward','Backwards','Inside out (rally cap)','No hat']},
+    {k:'spot',l:'Lucky spot',t:'seg',o:['Same spot','Swap with Ryan','On the floor','Kitchen doorway']},
+    {k:'bseat',l:"Who sits in Brandy's empty seat",t:'seg',o:['Nobody (it\'s cursed)','Luna','Kasha','The lucky blanket']}]},
+  {n:'Restock',fin:'Restock',c:[
+    {k:'snack2',l:'2nd-half snack',t:'seg',o:['Leftover wings','More chili','Monster cookies','Nothing (bad luck)']},
+    {k:'refill',l:'Beers to restock',t:'num',fx:[{t:'points the Bears are down ÷ 3, rounded up',f:s=>up((s.os-s.bs)/3)},{t:"opponent's halftime score ÷ 7 (rounded up), plus 2",f:s=>up(s.os/7)+2},{t:'5 if playing the Packers, otherwise 3',f:s=>s.opp=='Packers'?5:3}]}]},
+  {n:'Final drive',fin:'Watch the final drive',c:[
+    {k:'chant',l:'Chant',t:'seg',o:['Bear Down!','Da Bears!','Silent prayer','Everybody hold hands']}]}]}
+];
+// Household goings-on: a couple per home stage, shown on the board and used in that stage's rules.
+const HH={
+  ryan:{l:'Ryan is',v:s=>cap(s.ryan),c:[c('Ryan is out buying bourbon',s=>s.ryan=='out buying bourbon'),c('Ryan is fixing the Christmas lights',s=>s.ryan=='fixing the Christmas lights')]},
+  tyler:{l:"Tyler's mood",v:s=>s.mood,c:[c('Tyler is Grumpy',s=>s.mood=='Grumpy'),c('Tyler is Hyped',s=>s.mood=='Hyped')]},
+  evan:{l:'Evan',v:s=>s.evan?'Texted: needs casino money':'Radio silence',c:[c('Evan texted asking for casino money',s=>s.evan)]},
+  bears:{l:'Bears last game',v:s=>s.bears,c:[c('the Bears lost last game',s=>s.bears=='Lost')]},
+  eva:{l:'Eva',v:s=>s.eva,c:[c('Eva is barking',s=>s.eva=='Barking'),c('Eva is demanding belly rubs',s=>s.eva=='Demanding belly rubs')]},
+  kasha:{l:'Kasha',v:s=>s.kasha,c:[c('Kasha is raiding the trash',s=>s.kasha=='Raiding the trash'),c('Kasha is staring at you',s=>s.kasha=='Staring at you')]},
+  luna:{l:'Luna',v:s=>s.luna,c:[c('Luna is carrying a slipper',s=>s.luna=='Carrying a slipper'),c('Luna is hiding',s=>s.luna=='Hiding')]}
+};
+const HHBY={pack:['ryan','kasha'],wine:['ryan','luna'],cookies:['tyler','kasha','eva'],karaoke:['ryan','evan'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
+const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)];
+const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
+const SI=Object.fromEntries(ST.map((s,i)=>[s.id,i]));
+const ctrls=st=>st.sts.flatMap(x=>x.c);
+
+// ---------- Seeded rules ----------
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const shuf=(arr,r)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function table(seed,pool,opts){
+  const r=rng(hash(seed)),seen=new Set(),conds=[];
+  for(const x of shuf(pool,r)){if(!seen.has(x.t)){seen.add(x.t);conds.push(x)}if(conds.length==2)break}
+  const outs=shuf(opts,r);while(outs.length<3)outs.push(opts[Math.floor(r()*opts.length)]);
+  return {list:conds.map((x,i)=>({c:x,o:outs[i]})),def:outs[2]};
+}
+const RC={};
+function rulesFor(code,st){
+  const key=code+st.id;if(RC[key])return RC[key];
+  const pool=poolOf(st),R={};
+  for(const x of ctrls(st)){
+    const seed=`v4|${code}|${st.id}|${x.k}`;
+    if(x.fixed)R[x.k]={fixed:1};
+    else if(x.t=='num')R[x.k]=x.fx[hash(seed)%x.fx.length];
+    else R[x.k]=table(seed,pool,x.t=='meter'?x.z.slice(0,4):x.o);
+  }
+  R._order=table(`v4|${code}|${st.id}|order`,pool,st.sts.map(x=>x.n));
+  return RC[key]=R;
+}
+const pick1=(T,s)=>{const h=T.list.find(x=>x.c.f(s));return h?h.o:T.def};
+function solve(code,st,s){
+  const R=rulesFor(code,st),A={};
+  for(const x of ctrls(st))A[x.k]=x.fixed?x.fixed(s):x.t=='num'?R[x.k].f(s,A):pick1(R[x.k],s);
+  A._order=pick1(R._order,s);
+  return A;
+}
+const INT={
+  evanBroke:{t:'Evan is calling from the casino',opts:['Venmo him $100','Tell him to call Dad','Decline the call']},
+  evanWon:{t:'Evan is calling from the casino AGAIN',opts:['Congratulate him','Ask him to Venmo YOU','Tell him to cash out and go to bed']},
+  client:{t:'A retiring owner is calling Dawn\'s cell',opts:['Take the call','Voicemail']},
+  eva:{t:'Eva is barking at Dawn',opts:['Belly rubs','Give her a bite','Ignore her']},
+  kasha:{t:'Kasha got into something',opts:['Take it away','Trade for a treat','Let her have it']},
+  luna:{t:'Luna brought Dawn her slipper',opts:['Throw it','Pet her','Let her keep it']},
+  page:{t:'"Passenger Dawn, please come to the gate desk"',opts:['Run to the desk','Finish my coffee first',"Pretend it's a different Dawn"]},
+  brandyCall:{t:'Brandy is calling',opts:['Answer','Decline','Put her on speaker']},
+  brandyText:{t:'Brandy texted Dawn',opts:['Reply "Bear Down!"','Send a GIF','Leave her on read']},
+  brandyDoor:{t:'Brandy just showed up at the door',opts:['Let her in','Hand her a beer','Pretend nobody is home']},
+  tyler:{t:'Tyler texted: "what\'s for dinner?"',opts:['DoorDash','Ask Dad','Leftovers']},
+  brian:{t:'Brian is calling about promoting his son-in-law',opts:['Tell him no',"Tell him we'll talk about it later",'Make hissing sounds like a bad connection and hang up']}
+};
+const WIPE=[{t:'exactly 3 times',f:s=>3},{t:'once for every wine glass in the sink, plus 1',f:s=>s.glasses+1},{t:'4 times if Tyler is Grumpy, otherwise 2 times',f:s=>s.mood=='Grumpy'?4:2}];
+function intRules(code,st){
+  const k='int'+code+st.id;if(RC[k])return RC[k];const R={};
+  for(const t of intTypes(st))R[t]=table(`v5|${code}|${st.id}|${t}`,poolOf(st),INT[t].opts);
+  return RC[k]=R;
+}
+
+const screens=['home','join','manual','game','dawn'];
+const show=id=>screens.forEach(s=>$('#'+s).classList.toggle('hide',s!=id));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
+
+// ---------- Phone manual ----------
+const RELAY='<span class="relay">RELAY</span>';
+const tblH=(h,T)=>`<div class="tbl"><h4>${h}</h4><p class="order">First true rule wins:</p><ol>${T.list.map(x=>`<li>If ${x.c.t} → <b>${x.o}</b></li>`).join('')}<li>Otherwise → <b>${T.def}</b></li></ol></div>`;
+let M={code:'',me:1,tab:'pack'};
+function manualStage(st){
+  const R=rulesFor(M.code,st),me=M.me,all=ctrls(st),O=owners(M.code,st);let h='';
+  for(const x of all.filter(x=>O[x.k]==me)){
+    if(x.t=='num'){
+      const f=R[x.k],src=f.rel&&all.find(y=>y.k==f.rel),need=all.filter(y=>y.t=='num'&&R[y.k].rel==x.k&&O[y.k]!=me);
+      h+=`<div class="tbl"><h4>${x.l}</h4><p>${x.l} = <b>${f.t}</b></p>${src&&O[src.k]!=me?`<p>${RELAY} Get "${src.l}" from ${rn(O[src.k])}.</p>`:''}${need.map(y=>`<p>${RELAY} ${rn(O[y.k])} needs this number.</p>`).join('')}</div>`;
+    }else if(x.fixed)h+=`<div class="tbl"><h4>${x.l}</h4><p>${x.fixedT}</p></div>`;
+    else h+=tblH(x.t=='meter'?`${x.l}: stop when it hits…`:x.l,R[x.k]);
+  }
+  if(O._order==me)h+=tblH(`Order: finish this station FIRST (${st.sts.map(x=>x.n).join(', ')})`,R._order);
+  return `<div class="sect"><h3>${st.name}</h3><p class="memo">${st.blurb}</p>${h||'<p class="none">Nothing for you this stage. Help the others.</p>'}</div>`;
+}
+const DOGI=['eva','kasha','luna'];
+// Each interruption happens exactly once per week, on a fixed stage.
+const FIXED={pack:[],hotel:['tyler'],evan:['client'],esop:['brian'],gate:[],wine:['luna','eva'],cookies:['kasha','eva'],karaoke:['evanBroke','evanWon'],breakfast:['eva'],bears:['brandyCall','brandyText','brandyDoor'],bears2:[]};
+const intTypes=st=>FIXED[st.id]||[];
+let rn=k=>'Reader '+k;let nOf;const nOf0=code=>Math.min(7,Math.max(3,+code[3]||3));
+// Every rule card on a stage (each control, the finish-first rule, each interruption) is dealt round-robin to the readers.
+function owners(code,st){const N=nOf(code),r=rng(hash(`own|${code}|${st.id}`)),o={},off=Math.floor(r()*N);
+  shuf([...ctrls(st).filter(x=>!x.solo).map(x=>x.k),'_order',...intTypes(st).map(t=>'int:'+t)],r).forEach((k,i)=>o[k]=(i+off)%N+1);return o}
+function intBlock(t,R){
+  if(t=='starter')return `<div class="tbl"><h4>Ryan's sourdough starter overflowed</h4><p>Wipe it <b>${R.wipe.t}</b>, then tap Back to work.</p></div>`;
+  if(t=='kasha')return `<div class="tbl"><h4>Kasha got into something</h4><p>If she has <b>a sock</b> → <b>Trade for a treat</b>, always. Otherwise use the table below.</p></div>`+tblH('Kasha got into something (no sock)',R.kasha);
+  return tblH({evanBroke:'Evan calls from the casino (call #1): he needs you to Venmo him $100',evanWon:'Evan calls from the casino (call #2): he WON and wants to tell you',page:'The gate agent pages "Passenger Dawn" over the speaker',brandyCall:'Brandy is calling',brandyText:'Brandy texted Dawn. Reply…',brandyDoor:'Brandy just showed up at the door',evan:'Evan is calling for casino money (answering costs 10 sec)',client:'A retiring owner is calling Dawn\'s cell',eva:'Eva is barking at Dawn',luna:'Luna brought Dawn her slipper',tyler:'Tyler texted: "what\'s for dinner?" He grades the answer AND the speed (10 seconds or less). Reply…',brian:'Brian is calling about promoting his son-in-law'}[t],R[t]);
+}
+function manualIntFor(st){
+  const own=owners(M.code,st),mine=intTypes(st).filter(t=>own['int:'+t]==M.me),R=intRules(M.code,st);
+  if(!mine.length)return '';
+  return `<div class="sect" style="background:#ffe48a;box-shadow:0 6px 0 #c9a400"><h3>If this interrupts Dawn…</h3><p class="memo">On this stage these interruptions are yours. Her screen freezes until she handles it. A right answer adds 20 seconds to the clock. A wrong answer gets no bonus time.</p>${mine.map(t=>intBlock(t,R)).join('')}</div>`;
+}
+function renderManual(){
+  const tabs=ST.map(s=>[s.id,s.name]);
+  $('#mTabs').innerHTML=tabs.map(([id,n])=>`<button data-tab="${id}" class="${M.tab==id?'on':''}">${n}</button>`).join('');
+  const st=ST[SI[M.tab]];$('#mBody').innerHTML=manualStage(st)+manualIntFor(st);
+}
+$('#mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){M.tab=b.dataset.tab;renderManual();scrollTo(0,0)}});
+$('#joinBtn').onclick=()=>{show('join');$('#codeIn').focus()};
+const cleanCode=()=>$('#codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+if(0)$('#codeIn').addEventListener('input',()=>{const c=cleanCode(),n=/^[A-Z]{3}[3-7]$/.test(c)?+c[3]:0,cur=$('#meIn').value;
+  if(n){$('#meIn').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">Reader ${i+1}</option>`).join('');$('#meIn').value=Math.min(+cur,n);$('#nInfo').textContent=`${n} readers in this game.`}else $('#nInfo').textContent=''});
+$('#openManual').onclick=()=>joinRoom();
+if(0)$('#openManual').onclick=()=>{
+  const code=cleanCode();
+  if(!/^[A-Z]{3}[3-7]$/.test(code)){$('#joinErr').textContent='Room codes are 3 letters and a number, like ABC5.';return}
+  $('#joinErr').textContent='';M={code,me:+$('#meIn').value,tab:'pack'};
+  $('#mCode').textContent=code;$('#mWho').textContent=`Reader ${M.me} of ${nOf(code)}`;
+  renderManual();show('manual');scrollTo(0,0);
+};
+
+// ---------- The TV ----------
+const DIFF=i=>{i=Math.min(i,10);const j=Math.min(i,9);return {time:[180,170,160,150,140,130,120,110,100,120,120][i],ints:[0,1,1,1,1,2,2,2,2,3,0][i],meter:14-j*.75,stars:Math.min(5,1+Math.floor(j/2))}};
+const CARDS=[
+  {grp:'Family',who:'Tyler',rel:'The son at home',col:'#f26a21',ids:['breakfast','cookies','bears','bears2'],ints:['tyler'],
+   say:{A:'Best mom in the league. The bacon was elite.',B:"Pretty good week. I'd eat it again.",C:'It was fine. I ate cereal twice.',F:"I'm getting my own breakfast from now on. Bye."}},
+  {grp:'Family',who:'Evan',rel:'The son at Creighton',col:'#5b8def',ids:['evan','bears','bears2'],ints:['evanBroke','evanWon'],
+   say:{A:'Dinner was clutch and the money showed up. Five stars.',B:'Solid week, Mom. Could still use a little casino money.',C:'Dinner was okay. I had to pay for the appetizers, which hurt.',F:"I'm telling Dad. Also, I need money."}},
+  {grp:'Dogs',who:'Eva',rel:'Mini doodle, very demanding',col:'#8fa8d6',ids:['gate'],keys:['eva'],ints:['eva'],barks:true,on:"Coming home (Gate Change Panic), her kitchen bites, her barks and her barking fit",
+   say:{A:'Belly rubs on demand. Bacon delivered. I only had to bark twice.',B:'Acceptable. I barked more than I wanted to.',C:'I had to bark. A LOT.',F:'I barked all week and nobody listened. I am filing a formal complaint.'}},
+  {grp:'Dogs',who:'Kasha',rel:'aka Big Booty Judy',col:'#1b1a20',ids:['gate','pack'],keys:['kasha'],ints:['kasha'],on:'Coming home (Gate Change Panic), her kitchen snacks and her trash raid',
+   say:{A:'*stares lovingly* Also I ate a sock and nobody got mad. Ten out of ten.',B:'*stares* Good. But I could have had more snacks.',C:'*stares at you for an uncomfortably long time*',F:'*stares* I ate your other sock. You know why.'}},
+  {grp:'Dogs',who:'Luna',rel:'Slipper carrier',col:'#7a4a2a',ids:['gate'],keys:['luna'],ints:['luna'],on:'Coming home (Gate Change Panic), her kitchen treats and her slipper',
+   say:{A:'Mom came home and threw my slipper. Best week ever.',B:'Mom was nice. I brought her my slipper twice.',C:'I hid under the table most of the week.',F:"I'm keeping your slipper. Forever."}},
+  {grp:'Work',who:'Brian',rel:'The boss with a son-in-law',col:'#ffd23f',ids:['pack','hotel'],ints:['brian'],
+   sayFn:()=>{const e=G.log.flatMap(x=>x.ev).find(e=>e.type=='brian');return !e?'':e.got=='Tell him no'?"No? Okay… I'll tell him at Thanksgiving.":e.got.startsWith("Tell him we")?"Later. Got it. I'll call you again tomorrow. And the day after.":e.got.startsWith('Make hissing')?"Hello? Dawn? You're breaking up… again. That's the fourth time this month.":''}},
+  {grp:'Work',who:'',rel:'The retiring owner',col:'#ffd23f',ids:['esop'],ints:['client'],
+   whoFn:()=>{const x=G.log.find(x=>x.id=='esop');return x?x.s.owner+' ('+x.s.biz+')':'The retiring owner'},
+   say:{A:"Best ESOP deal I've ever done. Only one I've ever done, but still.",B:'The employees are thrilled. Mostly.',C:"I signed something. I'm not sure what.",F:"I'm keeping the company. And the pen."}},
+  {grp:'Family',who:'Ryan',rel:'The husband',col:'#5ee08a',ids:['pack','wine','karaoke','bears','bears2'],ints:['brandyCall','brandyText','brandyDoor'],
+   say:{A:'Wine poured right, the note was hit, and the Bears felt it. Perfect week.',B:'Good week. Nobody touched my Recteq.',C:'Not bad. The neighbors have questions about the hot tub.',F:"I'm going to go buy bourbon. Don't wait up."}},
+  {grp:'Friends',who:'Heidi',rel:'Friend',col:'#ff2e7e',ids:['wine','karaoke'],ints:[],
+   say:{A:'Best wine night AND best hot tub concert. Same time next week.',B:'Good week! The wine was right. Mostly.',C:'The pour was… polite. We need to talk.',F:"I'm bringing my own wine next time. And earplugs."}},
+  {grp:'Friends',who:'Haily',rel:"Friend, Heidi's husband",col:'#2bb3a3',ids:['karaoke'],ints:[],
+   say:{A:'That whistle note rattled the windows. Legendary.',B:'Solid hot tub night. Would soak again.',C:'The neighbors called. Again.',F:"I'm putting a lock on the hot tub cover."}},
+  {grp:'Friends',who:'Ella & Aubry',rel:"Heidi and Haily's kids",col:'#c77dff',ids:['cookies'],ints:[],
+   say:{A:'These are the BEST monster cookies ever! Can we have more?',B:'Yummy! A little crunchy.',C:'They were okay… do you have Oreos?',F:'We are telling Mom these were burnt.'}}
+];
+const letter=p=>p>=1?'A+':p>=.85?'A':p>=.7?'B':p>=.55?'C':p>=.4?'D':'F';
+const DAYS=['Monday','Tuesday','Wednesday','Thursday'];
+const LETTERS='ABCDEFGHJKLMNPQRSTUVWXYZ';
+let G=null,tick=null;
+const newCode=n=>Array.from({length:3},()=>LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('')+n;
+function schedule(){
+  const T=(id,day,h,m)=>({id,day,half:h<12?'AM':'PM',min:h*60+m});
+  return [T('pack','Monday',18,0),T('hotel','Tuesday',16,30),T('evan','Wednesday',18,30),T('esop','Thursday',9,0),
+    T('gate','Friday',7,45),T('wine','Friday',19,30),T('cookies','Saturday',10,30),T('karaoke','Saturday',22,0),
+    T('breakfast','Sunday',9,0),T('bears','Sunday',12,0),T('bears2','Sunday',13,35)];
+}
+const live=()=>G&&G.live&&!G.ev;
+const say=t=>$('#dawnSays').innerHTML=`<b>Dawn:</b> ${t}`;
+const ov=html=>{$('#ovc').innerHTML=html;$('#ov').classList.remove('hide')};
+const unov=()=>$('#ov').classList.add('hide');
+const paintStrikes=()=>{};
+const newTrip=()=>({dest:P(CODES),chain:P(CHAINS),nights:3,arr:P(['On time','Late','Very late'])});
+function newGame(n){G={code:newCode(n),i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=G.code;paintStrikes();$('#scoreEl').textContent=0}
+function pickN(){ov(`<h2>How many readers?</h2><p>Everyone except Dawn. Rule cards get split evenly among the readers.</p><div class="row">${[3,4,5,6,7].map(n=>`<button class="big pri" data-n="${n}">${n}</button>`).join('')}</div>`);
+  $('#ovc').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{newGame(+b.dataset.n);lobby()})}
+$('#hostBtn').onclick=()=>hostTV();
+function lobby(){
+  ov(`<h2>Room code</h2><div class="codeShow">${G.code}</div><p>Readers: open this page on your phone, tap <b>Reader: join on phone</b>, enter the code and pick a reader number from 1 to ${nOf(G.code)}.</p><p style="color:var(--dim)">Dawn works this screen. Ten stages, Monday to Sunday, and every stage gets played. It gets harder as the week goes on: less time, faster meters and more interruptions. At the end of the week, Tyler, Evan and Ryan each hand Dawn a report card.</p><div class="row"><button class="big pri" id="goWeek">Start the week</button></div>`);
+  $('#goWeek').onclick=intro;
+}
+function intro(){
+  if(G.cutFor!==G.i+1){G.cutFor=G.i+1;const nx=G.sched[G.i+1];return playCut(CUT(nx.id),intro)}
+  G.i++;const sc=G.sched[G.i],st=ST[SI[sc.id]];
+  if(sc.id=='bears2'&&!G.halftimeShown){G.halftimeShown=true;G.i--;const h=G.h1;
+    ov(`<p style="color:var(--but);font-weight:900;margin:0">Halftime</p><div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(h.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF</div><div>${bulbs(h.os,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>The Bears are losing.</h2><p><b>Dawn:</b> Brandy. You're bad luck. OUT.</p><p>Brandy has been kicked out. Ryan and Tyler are changing into different jerseys for luck. Check the couch before you answer the jersey questions.</p><p style="font-weight:900">The 2nd half decides the game. Dawn's two jersey answers decide if the Bears win.</p><div class="row"><button class="big pri" id="goHalf">Second half</button></div>`);
+    $('#goHalf').onclick=intro;TVpub({phase:'intro',msg:'Halftime. Check the couch: new jerseys!',btn:'Second half'});return}
+  ov(`<p style="color:var(--but);font-weight:900;margin:0">Stage ${Math.min(G.i+1,10)} of 10</p><h2>${sc.day} ${sc.half}</h2><div class="codeShow" style="font-size:clamp(34px,6vw,54px);letter-spacing:0">${st.name}</div><p>${st.blurb}</p><p style="font-weight:900">Difficulty ${'★'.repeat(DIFF(G.i).stars)}${'☆'.repeat(5-DIFF(G.i).stars)} · ${DIFF(G.i).time} seconds · ${intTypes(st).length||'no'} interruption${intTypes(st).length==1?'':'s'}</p><p style="color:var(--dim)">Readers: tap <b>${st.name}</b> in your manual.</p><div class="row"><button class="big pri" id="goStage">Go!</button></div>`);
+  $('#goStage').onclick=()=>{unov();startStage()};
+  TVpub({phase:'intro',stageName:st.name,msg:`Stage ${Math.min(G.i+1,10)} of 10: ${st.name}. Tap Go when the readers have their manuals open.`,btn:'Go!'});
+}
+function minsFor(half){return half=='AM'?I(72,138)*5:I(156,264)*5}
+const clock=m=>{const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return `${(h+11)%12+1}:${mm} ${h<12?'AM':'PM'}`};
+function barcode(seed){const r=rng(hash(seed));let x=0,h='';while(x<200){const w=1+Math.floor(r()*3);h+=`<rect x="${x}" y="0" width="${w}" height="40"/>`;x+=w+1+Math.floor(r()*3)}return `<svg viewBox="0 0 200 40" preserveAspectRatio="none" style="width:100%;height:40px;fill:#0b1a33">${h}</svg>`}
+function qr(seed){const r=rng(hash(seed)),n=21;let h='';const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&r()<.48)h+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+  return `<svg viewBox="-1 -1 23 23" style="width:76px;height:76px;flex:none;fill:#0b1a33;background:#fff">${fin(0,0)+fin(14,0)+fin(0,14)+h}</svg>`}
+function boardingPass(sc,s){const seed=G.code+'pass';
+  return `<div class="pass"><div class="ph"><b>${s.air}</b><span>BOARDING PASS</span></div>
+  <div class="pb"><div style="grid-column:1/-1"><small>PASSENGER</small><span>DAWN</span></div>
+  <div><small>DATE OF BIRTH</small><span>12/24/1979</span></div><div><small>FLIGHT</small><span>${s.fno}</span></div>
+  <div class="route">${s.from}<i>✈</i>STL</div>
+  <div><small>DATE</small><span>${sc.day.slice(0,3).toUpperCase()} · ${clock(s.min)}</span></div><div><small>SEAT</small><span>${s.seat}</span></div>
+  <div class="big"><small>CONCOURSE</small><span>${s.oc}</span></div><div class="big"><small>GATE</small><span>${s.on}</span></div>
+  <div><small>GROUP</small><span>${s.grp}</span></div><div><small>STATUS</small><span class="${s.fs=='Gate change'?'gc':''}">${s.fs.toUpperCase()}</span></div>
+  <div style="grid-column:1/-1"><small>TSA LINE</small><span>${s.tsa}</span></div></div>
+  <div class="tear"></div><div class="codes">${qr(seed)}<div style="flex:1;min-width:0">${barcode(seed)}<div style="font-size:11px;font-weight:900;letter-spacing:.2em;text-align:center">${(hash(seed)%1e10+'').padStart(10,'0')}</div></div></div></div>`}
+function golfCard(s){const par=[4,4,3,5,4,4,3,4,5,4,3,4,5,4,4,3,5,4],r=rng(hash(G.code+'golf'+s.golf)),st=[...par];let extra=s.golf-72;
+  while(extra>0){const i=Math.floor(r()*18);if(st[i]-par[i]<3){st[i]++;extra--}}
+  const row=(a,b)=>`<tr><th>Hole</th>${a.map((_,i)=>`<th>${i+b+1}</th>`).join('')}</tr><tr><th>Par</th>${a.map((_,i)=>`<td>${par[i+b]}</td>`).join('')}</tr><tr><th>Evan</th>${a.map((v,i)=>`<td class="${v>par[i+b]?'o':''}">${v}</td>`).join('')}</tr>`;
+  return `<table>${row(st.slice(0,9),0)}</table><table>${row(st.slice(9),9)}</table>`}
+function fan(x,num,name,beard){return `<g transform="translate(${x},0)">
+  <rect x="-26" y="70" width="52" height="56" rx="14" fill="#0b1a33"/><rect x="-26" y="70" width="52" height="8" fill="#f26a21"/>
+  <rect x="-40" y="78" width="16" height="34" rx="8" fill="#0b1a33"/><rect x="24" y="78" width="16" height="34" rx="8" fill="#0b1a33"/>
+  <rect x="-40" y="98" width="16" height="5" fill="#f26a21"/><rect x="24" y="98" width="16" height="5" fill="#f26a21"/>
+  <text x="0" y="110" text-anchor="middle" font-family="Bowlby One,Impact" font-size="24" fill="#fff" stroke="#f26a21" stroke-width="1.5">${num}</text>
+  <circle cx="0" cy="48" r="22" fill="#f1c7a3"/>${beard?'<path d="M-18 52 Q0 78 18 52 Q0 64 -18 52" fill="#6b4a2e"/>':'<path d="M-22 40 Q0 18 22 40 L22 34 Q0 14 -22 34Z" fill="#0b1a33"/><rect x="-4" y="22" width="30" height="6" rx="3" fill="#0b1a33"/>'}
+  <path d="M-20 40 Q0 24 20 40" fill="none" stroke="${beard?'#6b4a2e':'none'}" stroke-width="6"/>
+  <circle cx="-8" cy="47" r="2.5" fill="#222"/><circle cx="8" cy="47" r="2.5" fill="#222"/><path d="M-7 57 Q0 62 7 57" stroke="#222" stroke-width="2" fill="none"/>
+  <rect x="-24" y="126" width="20" height="26" rx="6" fill="#4a5568"/><rect x="4" y="126" width="20" height="26" rx="6" fill="#4a5568"/>
+  <text x="0" y="176" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#fff">${name}</text></g>`}
+function couch(r,t){return `<svg viewBox="0 0 280 185"><rect x="10" y="60" width="260" height="70" rx="16" fill="#8a4b2a"/><rect x="0" y="100" width="280" height="48" rx="14" fill="#a85d34"/><rect x="0" y="86" width="26" height="62" rx="12" fill="#7a3f22"/><rect x="254" y="86" width="26" height="62" rx="12" fill="#7a3f22"/>${fan(90,r,'RYAN',1)}${fan(190,t,'TYLER',0)}</svg>`}
+const DOT={0:['01110','10001','10011','10101','11001','10001','01110'],1:['00100','01100','00100','00100','00100','00100','01110'],2:['01110','10001','00001','00010','00100','01000','11111'],3:['11110','00001','00001','01110','00001','00001','11110'],4:['00010','00110','01010','10010','11111','00010','00010'],5:['11111','10000','11110','00001','00001','10001','01110'],6:['00110','01000','10000','11110','10001','10001','01110'],7:['11111','00001','00010','00100','01000','01000','01000'],8:['01110','10001','10001','01110','10001','10001','01110'],9:['01110','10001','10001','01111','00001','00010','01100']};
+function bulbs(n,col){const ds=String(n).padStart(2,' ').split('');let h='';ds.forEach((d,di)=>{const g=DOT[d]||Array(7).fill('00000');g.forEach((row,y)=>row.split('').forEach((b,x)=>{h+=`<circle cx="${di*36+x*6+3}" cy="${y*6+3}" r="2.4" fill="${b=='1'?col:'#2a2a2a'}"${b=='1'?` style="filter:drop-shadow(0 0 2px ${col})"`:''}/>`}))});return `<svg viewBox="0 0 66 42" style="width:84px;height:54px">${h}</svg>`}
+const THEME={
+ bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('SOLDIER FIELD · HALFTIME','SOLDIER FIELD · HALFTIME SCORE');t.extra.hd=`<small>THE COUCH</small><b>NEW LUCKY JERSEYS</b>`;return t},
+ pack:(sc,s)=>({cls:'t-tag',wrap:1,hd:`<small>LUGGAGE TAG</small><b>DAWN · STL → ${s.dest}</b>`,ft:`${s.nights} NIGHT${s.nights>1?'S':''} · ${s.chain.toUpperCase()}`}),
+ hotel:(sc,s)=>({cls:'t-key',hd:`<small>ROOM KEY · ${s.status.toUpperCase()} MEMBER</small><b>${s.chain}</b>`,ft:'<div class="stripe"></div>'}),
+ evan:(sc,s)=>({cls:'t-check',keys:['wait','game'],hd:`<small>GUEST CHECK · TABLE FOR 2</small><b>THE DROVER · OMAHA</b>`,ft:'TOTAL: DAWN IS PAYING. OBVIOUSLY.',
+   extra:{cls:'t-golf',keys:['golf','bet'],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s),ft:`TOTAL ${s.golf} · BET: ${s.bet.toUpperCase()}`}}),
+ esop:(sc,s)=>({cls:'t-contract',keys:['owner','biz','stain'],hd:`<small>EMPLOYEE STOCK OWNERSHIP PLAN</small><b>Closing Documents</b>`,ft:`x ________________ Dawn, TI-Trust${s.stain=='Yes'?'<div class="ring"></div>':''}`,
+   extra:{cls:'t-cert',keys:['emp','val'],hd:`<small>STOCK CERTIFICATE</small><b>${s.owner}'s ${s.biz} Co.</b>`,body:'<div class="seal"></div>',ft:'SHARES HELD IN TRUST FOR THE EMPLOYEES'}}),
+ wine:(sc,s)=>({cls:'t-label',hd:`<small>CHÂTEAU DAWN</small><b>Friday Night Reserve</b>`,ft:'BOTTLED AFTER A LONG WEEK · 750 ML'}),
+ cookies:(sc,s)=>({cls:'t-recipe',hd:`<small>FROM THE KITCHEN OF DAWN</small><b>Monster Cookies</b>`,ft:'BAKE WITH LOVE. HIDE FROM KASHA.'}),
+ karaoke:(sc,s)=>({cls:'t-neon',hd:`<small>♪ NOW SINGING ♪</small><b>DAWN</b>`,ft:'HOT TUB KARAOKE · NO REFUNDS'}),
+ breakfast:(sc,s)=>({cls:'t-ticket',hd:`<small>ORDER #024 · SUNDAY</small><b>TYLER'S BREAKFAST</b>`,ft:'½ LB BACON · BISCUITS · EGGS'}),
+ bears:(sc,s)=>({cls:'t-score',keys:['opp','bs','os','wx'],hd:`<div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',
+   extra:{cls:'t-couch',keys:['rno','tno'],hd:`<small>THE COUCH</small><b>GAME DAY JERSEYS</b>`,body:couch(s.rno,s.tno),ft:''}}),
+};
+function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;
+  $('.board').classList.toggle('themed',!!THEME[st.id]||st.id=='gate');
+  if(THEME[st.id]){const T=THEME[st.id](sc,s);
+    const vk=st.vars.filter(([k])=>!T.keys||T.keys.includes(k));
+    const rows=[...vk.map(([k,l])=>[l,s[k]])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+((HHBY[st.id]||[]).length?'<div class="sep"></div>'+HHBY[st.id].map(h=>`<dt>${HH[h].l}</dt><dd>${HH[h].v(s)}</dd>`).join(''):'');
+    const inner=`<div class="hd">${T.hd}</div><dl>${rows}</dl>${T.ft?`<div class="ft">${T.ft}</div>`:''}`;
+    $('.board h2').classList.add('hide');$('#vars').classList.add('hide');$('#passWrap').classList.remove('hide');
+    const X=T.extra,ex=X?`<div class="sb ${X.cls}"><div class="hd">${X.hd}</div>${X.body||''}<dl>${st.vars.filter(([k])=>X.keys.includes(k)).map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')}</dl>${X.ft?`<div class="ft">${X.ft}</div>`:''}</div>`:'';
+    $('#passWrap').innerHTML=`<div class="sb ${T.cls}">${T.wrap?`<div>${inner}<span class="hole"></span></div>`:inner}</div>${ex}`;return}
+  $('.board h2').classList.toggle('hide',st.id=='gate');
+  if(st.id=='gate'){$('#vars').innerHTML='';$('#vars').insertAdjacentHTML('beforebegin','');$('#passWrap').innerHTML=boardingPass(sc,s);$('#passWrap').classList.remove('hide');$('#vars').classList.add('hide');return}
+  $('#passWrap').classList.add('hide');$('#vars').classList.remove('hide');
+  $('#vars').innerHTML=st.vars.map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')+((HHBY[st.id]||[]).length?'<hr>'+HHBY[st.id].map(h=>`<dt>${HH[h].l}</dt><dd>${HH[h].v(s)}</dd>`).join(''):'');}
+function startStage(){
+  const sc=G.sched[G.i],st=ST[SI[sc.id]];
+  const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn'])};
+  for(const [k,,g] of st.vars)s[k]=g();
+  if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack')s.dest=G.trip.dest}
+  if(st.id=='gate'){s.from=P(['OMA','DEN','CLT','ATL','DFW','PHX','BOS','MSP','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
+  if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,4)*3;s.os=s.bs+P([3,4,7,8,10,11,14]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
+  if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
+  if(st.id=='evan')s.bet=s.golf<=85?'Won':s.golf<=95?'Push':'Lost';
+  if(st.id=='hotel'&&G.trip.arr)s.arr=G.trip.arr;if(st.id=='hotel')s.min={'On time':16*60+30,'Late':20*60+15,'Very late':23*60+45}[s.arr];
+  const D=DIFF(G.i);
+  Object.assign(G,{st,s,live:true,ev:null,time:D.time,mspd:100/(D.meter*10),barks:{ok:0,miss:0},bark:0,nextBark:G.i&&st.home&&!st.noDogs?Math.max(15,40-G.i*2.5)+Math.random()*10:1e9,p:{},fin:[],meter:null,evlog:[]});
+  const types=st.id=='karaoke'?[...intTypes(st)]:shuf(intTypes(st),Math.random),span=D.time-40,nI=types.length;
+  if(st.id=='bears'&&!types.slice(0,nI).some(t=>t.startsWith('brandy'))){const j=types.findIndex(t=>t.startsWith('brandy'));[types[0],types[j]]=[types[j],types[0]]}
+  $('#evaFood').textContent=st.food||'';$('#evaFood').classList.toggle('hide',!st.food);
+  G.events=Array.from({length:nI},(_,j)=>({type:types[j],at:D.time-20-span*(j+Math.random()*.8)/nI,pt:.8*(j+1)/(nI+1)}));
+  if(st.id=='gate')G.events.unshift({type:'gatechange',at:D.time-30,pt:9});
+  $('#stageName').innerHTML=`${st.name}`;
+  $('#stNo').textContent=`${Math.min(G.i+1,10)}/10`;
+  renderBoard();
+  $('#stations').innerHTML=ROLE=='tv'?st.sts.map((x,si)=>`<div class="st"><h3>${x.n} <small id="fin${si}"></small></h3><ul class="tl">${x.c.map(c=>`<li>${c.l}</li>`).join('')}</ul>${x.fin?`<div class="tlfin">Then: ${x.fin}</div>`:''}</div>`).join(''):st.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="fin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');
+  G.gen=0;TVpub({phase:'play',stageKey:G.i+'-0',gen:0,ev:null,bark:null,t:Math.ceil(G.time),food:st.food||''});
+  say(P(["Okay team. Tell me what to do and I'll do it.","Read me the rules. Slowly. No, fast.","I'm competitive. Don't make me lose this one.","If we get this wrong I'm blaming Ryan."]));
+  clearInterval(tick);tick=setInterval(step,100);
+}
+function ctl(x){
+  if(x.t=='seg')return `<div class="sub">${x.l}</div><div class="seg" data-k="${x.k}">${x.o.map(o=>`<button data-v="${o}">${o}</button>`).join('')}</div>`;
+  if(x.t=='num')return `<div class="sub">${x.l}</div><div class="stp" data-n="${x.k}"><button data-d="-5">−5</button><button data-d="-1">−</button><b>0</b><button data-d="1">+</button><button data-d="5">+5</button></div>`;
+  const w=[30,25,20,15,10],cols=['#5b8def','#5ee08a','#ffd23f','#f26a21','#ff2e2e'];
+  let acc=0;const grad=w.map((v,i)=>`${cols[i]} ${acc}% ${acc+=v}%`).join(',');
+  return `<div class="sub">${x.l}</div><div class="meter" style="background:linear-gradient(90deg,${grad})"><div class="needle" id="needle-${x.k}"></div></div><div class="zones">${x.z.map((z,i)=>`<span style="width:${w[i]}%">${z}</span>`).join('')}</div><div class="seg"><button data-mgo="${x.k}">${x.go}</button><button data-mstop="${x.k}">${x.stop}</button></div><div class="sub" id="mres-${x.k}"></div>`;
+}
+const zoneOf=(x,p)=>x.z[p<30?0:p<55?1:p<75?2:p<90?3:4];
+const stationOf=k=>G.st.sts.findIndex(x=>x.c.some(y=>y.k==k));
+const finish=si=>{const n=G.st.sts[si].n;G.fin=G.fin.filter(x=>x!=n);G.fin.push(n);if(ROLE!='tv')$('#fin'+si).textContent='Done ✓'};
+const unfinish=si=>{const n=G.st.sts[si].n;G.fin=G.fin.filter(x=>x!=n);$('#fin'+si).textContent=''};
+$('#stations').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!live())return;
+  const seg=b.closest('.seg[data-k]'),stp=b.closest('.stp');
+  if(seg){G.p[seg.dataset.k]=b.dataset.v;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));return}
+  if(stp){const k=stp.dataset.n;G.p[k]=Math.max(0,Math.min(60,(G.p[k]||0)+ +b.dataset.d));stp.querySelector('b').textContent=G.p[k];return}
+  if(b.dataset.fin!=null){finish(+b.dataset.fin);return}
+  if(b.dataset.mgo){const k=b.dataset.mgo;G.meter={k,p:0};G.p[k]=null;unfinish(stationOf(k));$('#mres-'+k).textContent='Going…';return}
+  if(b.dataset.mstop){const k=b.dataset.mstop;if(!G.meter||G.meter.k!=k)return;stopMeter()}
+});
+function stopMeter(){
+  const m=G.meter,x=ctrls(G.st).find(y=>y.k==m.k);G.meter=null;
+  G.p[m.k]=zoneOf(x,m.p);$('#mres-'+m.k).textContent=`Stopped at: ${G.p[m.k]}`;finish(stationOf(m.k));
+}
+function step(){
+  if(!G.live)return;
+  if(G.meter){G.meter.p=Math.min(100,G.meter.p+G.mspd);$('#needle-'+G.meter.k).style.left=`calc(${G.meter.p}% - 3px)`;if(G.meter.p>=100){stopMeter();say('Well, that went too far.')}}
+  G.time-=.1;const t=Math.max(0,Math.ceil(G.time));$('#timer').textContent=t;if(t!==G.lastPubT){G.lastPubT=t;TVpub({t})}$('#timer').classList.toggle('low',t<=20);
+  if(G.bark){G.bark-=.1;if(G.bark<=0){G.bark=0;G.barks.miss++;G.score=Math.max(0,G.score-25);$('#scoreEl').textContent=G.score;$('#petEva').classList.add('hide');TVpub({bark:null});say('Eva is NOT happy about being ignored.');G.nextBark=8+Math.random()*6}}
+  else if(!G.ev){G.nextBark-=.1;if(G.nextBark<=0){G.bark=6;$('#petEva').classList.remove('hide');TVpub({bark:{id:Date.now(),food:G.st.food||''}})}}
+  if(!G.ev){const e=G.events.find(e=>!e.done);if(e&&(G.time<=e.at||progress()>=e.pt)){e.done=true;fire(e.type)}}
+  if(G.time<=0)submit(true);
+}
+// ---------- Interruptions ----------
+function fire(type){
+  if(type=='gatechange')return gateChange();
+  G.ev=type;const s=G.s,R=intRules(G.code,G.st),box=$('#evc'),t0=G.time;
+  const close=(got,want,cost)=>{
+    G.ev=null;G.evClose=null;$('#evbox').classList.add('hide');TVpub({ev:null});if(cost)G.time-=cost;
+    const ok=got==want,secs=Math.round(t0-G.time+(cost||0));G.evlog.push({type,name:INT[type].t,ok,got,want,secs});
+    if(ok){G.time+=20;say('Handled. +20 seconds. That is how DawnCorp does it.')}else{say('Wrong call. No bonus time. Somebody read the manual!')}
+    $('#scoreEl').textContent=G.score;
+  };
+  if(type=='starter'){
+    let n=0;
+    box.innerHTML=`<h2>${INT.starter.t}!</h2><p>It's all over the counter.</p><div class="codeShow" style="font-size:56px;color:#0b1a33" id="wipeN">0</div><div class="row"><button id="wipe">Wipe</button><button id="wipeDone">Back to work</button></div>`;
+    $('#wipe').onclick=()=>{n++;$('#wipeN').textContent=n};
+    $('#wipeDone').onclick=()=>close(String(n),String(R.wipe.f(s)));
+  }else{
+    const item=P(['the trash','the toilet paper','a sock']);
+    let sub={evanBroke:'He needs you to Venmo him $100. Again.',evanWon:'He WON! He wants to tell you all about it.',page:'The whole gate area is looking around.',brandyCall:"It's the middle of the Bears game.",brandyText:'She has opinions about the last play.',brandyDoor:"She's here. During the game. Of course she is.",evan:'He "needs" it. Again.',client:"He got her mobile number somehow. He's very proud of his company and wants to talk about it.",eva:"She wants belly rubs. Or food. Or both. She will not stop.",kasha:`Big Booty Judy got into ${item}. Now she's staring at you.`,luna:"She's wagging. She only does this for Mom.",tyler:'He is 100% capable of making a sandwich. He will not.',brian:'Again. The son-in-law is "a real go-getter."'}[type];
+    const want=type=='kasha'&&item=='a sock'?'Trade for a treat':pick1(R[type],s);
+    const opts=INT[type].opts;
+    box.innerHTML=`<h2>${/[?!."]$/.test(INT[type].t)?INT[type].t:INT[type].t+'!'}</h2><p>${sub}</p><div class="row">${opts.map(o=>`<button data-a="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;
+    box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>close(b.dataset.a,want,0));
+    G.evClose=a=>close(a,want,0);TVpub({ev:{id:Date.now(),title:/[?!."]$/.test(INT[type].t)?INT[type].t:INT[type].t+'!',sub,opts}});
+  }
+  $('#evbox').classList.remove('hide');
+}
+function gateChange(){
+  G.ev='gatechange';const s=G.s;
+  s.oc=P(['A','B','C','D'].filter(x=>x!=s.oc));let g;do{g=I(1,30)}while(g==s.on);s.on=g;s.fs='Gate change';
+  G.p={};G.fin=[];G.meter=null;
+  document.querySelectorAll('#stations .seg button.on').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('#stations .stp b').forEach(b=>b.textContent=0);
+  G.st.sts.forEach((x,si)=>{const f=$('#fin'+si);if(f)f.textContent=''});
+  renderBoard();
+  $('#evc').innerHTML=`<h2>GATE CHANGE!</h2><p>Your flight now departs from</p><div class="codeShow" style="font-size:64px;color:#0b1a33">${s.oc}${s.on}</div><p><b>Everything you did is gone. Start over.</b></p><div class="row"><button id="gcOk">Ugh. Fine.</button></div>`;
+  $('#evbox').classList.remove('hide');
+  G.gen=(G.gen||0)+1;
+  $('#gcOk').onclick=()=>{G.ev=null;G.evClose=null;$('#evbox').classList.add('hide');TVpub({ev:null});say('Of course it changed. Of course it did.')};
+  G.evClose=()=>$('#gcOk').onclick();TVpub({stageKey:G.i+'-'+G.gen,ev:{id:Date.now(),title:'GATE CHANGE!',sub:`Your flight now departs from ${s.oc}${s.on}. Everything you did is gone. Start over.`,opts:['Ugh. Fine.']}});
+}
+// ---------- Scoring ----------
+function progress(){const cs=ctrls(G.st),set=cs.filter(x=>G.p[x.k]!=null).length;return (set+G.fin.length)/(cs.length+G.st.sts.length)}
+$('#submitBtn').onclick=()=>{if(!live())return;const e=G.events.find(e=>!e.done);if(e){e.done=true;say('Not so fast…');fire(e.type);return}submit(false)};
+const doBark=b=>{if(!b||!G||!G.live||!G.bark)return;G.bark=0;TVpub({bark:null});G.barks.ok++;$('#petEva').classList.add('hide');say(b.dataset.bark=='food'?P(['Fine. One bite. Now hush.','There. Happy? Kasha saw that.']):P(['Yes Eva, I see you.','Good girl. Now hush.','Belly rubs delivered. Back to work.']));G.nextBark=Math.max(15,40-G.i*2.5)+Math.random()*10};
+$('#petEva').onclick=e=>doBark(e.target.closest('[data-bark]'));
+function submit(late){
+  if(!G.live)return;
+  G.live=false;clearInterval(tick);G.ev=null;G.evClose=null;$('#evbox').classList.add('hide');$('#petEva').classList.add('hide');G.bark=0;
+  const st=G.st,A=solve(G.code,st,G.s);
+  const rows=ctrls(st).map(x=>({k:x.k,l:x.l,g:G.p[x.k]==null?'nothing':String(G.p[x.k]),w:String(A[x.k])}));
+  rows.push({l:'Finished first',g:G.fin[0]||'nothing',w:A._order});
+  rows.forEach(r=>r.ok=r.g==r.w);
+  const right=rows.filter(r=>r.ok).length,wrong=rows.length-right;
+  let head,quip,grade;
+  if(late){head="Time's up!";quip=`Unacceptable. I had a schedule. (${right} of ${rows.length} still right.)`;grade='Late'}
+  else if(!wrong){head='Perfect!';quip='Nailed it. Somebody write this down.';grade='Perfect'}
+  else if(wrong<=2){head='Close enough… almost.';quip="I'll take it. But I'm not happy about it.";grade='Passable'}
+  else{head='That was a mess.';quip="I'm calling Evan. HE appreciates me.";grade='Rough'}
+  const strike=false;
+  const bonus=!wrong&&!late?300+Math.round(G.time)*5:0;
+  G.score+=right*50+bonus;$('#scoreEl').textContent=G.score;
+  const sc=G.sched[G.i];G.log.push({id:st.id,name:st.name,when:`${sc.day} ${sc.half}`,grade,right,total:rows.length,rows,ev:G.evlog,barks:G.barks,s:G.s});
+  let banner='';
+  if(st.id=='bears2'){const q=rows.filter(r=>r.k=='rname2'||r.k=='tname2'&&true).filter(r=>r.ok).length,h=G.s,o2=P([0,3,7]),m=q==2?P([7,10,14]):q==1?P([1,2,3]):-P([3,7,10]);let of=h.os+o2,bf=of+m;if(bf<h.bs){bf=h.bs;of=bf-m}
+    const res=q==2?'BEARS WIN!':q==1?'NAIL-BITER WIN!':'BEARS LOSE.',quip2=q==2?'Superstition works. Nobody is allowed to change anything ever again.':q==1?'Dawn is lying face down on the couch. They won. Barely.':'Ryan is pouring a bourbon. This is somehow Brandy\'s fault.';
+    G.bears={res,bf,of,opp:h.opp,q};
+    banner=`<div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">SOLDIER FIELD · FINAL</div><div class="sc"><div>${bulbs(bf,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">FINAL</div><div>${bulbs(of,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>${res}</h2><p>${quip2} (${q} of 2 jersey answers right)</p><hr>`}
+  const last=G.i>=G.sched.length-1;
+  ov(`${banner}<h2>${head}</h2><p><b>Dawn:</b> ${quip}</p>${strike?'<p style="color:var(--bad);font-weight:900">This stage is a strike.</p>':''}<ul class="res">${rows.map(r=>`<li><span>${r.l}</span><span class="${r.ok?'y':'n'}">${r.ok?'✓ '+r.w:'✗ '+r.g+' → '+r.w}</span></li>`).join('')}${G.evlog.map(e=>`<li><span>${e.name}</span><span class="${e.ok?'y':'n'}">${e.ok?'✓ '+e.want:'✗ '+e.got+' → '+e.want}${e.type=='tyler'?` · ${e.secs}s${e.secs<=TEXTSECS?'':' (too slow)'}`:''}</span></li>`).join('')}${G.barks.ok+G.barks.miss?`<li><span>Eva's barks</span><span class="${G.barks.miss?'n':'y'}">${G.barks.ok} petted · ${G.barks.miss} ignored</span></li>`:''}</ul>${bonus?`<p>Perfect bonus +${bonus}</p>`:''}<div class="row"><button class="big pri" id="nextBtn">${last?'See the report cards':'Next stage'}</button></div>`);
+  $('#nextBtn').onclick=()=>last?playCut(G.bears?(G.bears.q==2?'12-final-win':G.bears.q==1?'12-final-nailbiter':'12-final-loss'):null,report):intro();
+  TVpub({phase:'result',ev:null,bark:null,msg:`${head} ${right} of ${rows.length} right. The results are on the TV.`,btn:last?'See the report cards':'Next stage'});
+}
+const DOGK=['eva','kasha','luna'],TEXTSECS=10;
+function cardData(C){
+  const items=[];
+  for(const x of G.log){
+    x.rows.filter(r=>(C.ids.includes(x.id)&&!DOGK.includes(r.k))||(C.keys||[]).includes(r.k)).forEach(r=>items.push({...r,stage:x.name}));
+    x.ev.filter(e=>C.ints.includes(e.type)).forEach(e=>{items.push({ok:e.ok,l:e.name,g:e.got,w:e.want,stage:x.name});if(e.type=='tyler')items.push({ok:e.secs<=TEXTSECS,l:'Reply speed',g:`${e.secs} seconds`,w:`${TEXTSECS} seconds or less`,stage:x.name})});
+    if(C.barks){for(let j=0;j<x.barks.ok;j++)items.push({ok:true,stage:x.name});for(let j=0;j<x.barks.miss;j++)items.push({ok:false,l:"Eva's bark",g:'ignored',w:'a pet',stage:x.name})}
+  }
+  const right=items.filter(r=>r.ok).length,tot=items.length,pct=tot?right/tot:1,g=letter(pct),tier={'A+':'A',A:'A',B:'B',C:'C',D:'F',F:'F'}[g];
+  return {right,tot,pct,g,quote:C.sayFn?C.sayFn():C.say[tier],miss:items.find(r=>!r.ok),who:C.whoFn?C.whoFn():C.who};
+}
+function card(C,D){
+  const tyl=C.who=='Tyler'?(()=>{const T=G.log.flatMap(x=>x.ev).filter(e=>e.type=='tyler');return T.length?`<p style="margin:4px 0;font-size:14px"><b>Text replies:</b> ${T.filter(e=>e.ok).length}/${T.length} right · ${T.filter(e=>e.secs<=TEXTSECS).length}/${T.length} fast</p>`:''})():'';
+  return `<div style="background:#fff7ea;color:#1b1a20;border-radius:14px;padding:12px 14px;text-align:start;border-left:8px solid ${C.col}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b style="font-size:18px;color:#0b1a33">${D.who}</b><div style="color:#5a4d3a;font-weight:700;font-size:13px">${C.rel}</div></div></div>
+    <p style="font-style:italic;margin:8px 0 4px">"${D.quote}"</p>${tyl}
+    ${C.sayFn?'':`<p style="margin:4px 0 0;font-size:14px;color:#5a4d3a">${D.miss?`Complaint: ${D.miss.stage}: ${D.miss.l} was ${D.miss.g}, should have been ${D.miss.w}.`:'No complaints. Suspicious.'}</p>`}</div>`;
+}
+const GROUPS=[['Work','#ffd23f'],['Family','#f26a21'],['Dogs','#a8461b'],['Friends','#c77dff']];
+function report(){
+  const sec=GROUPS.map(([gname,col])=>{const Cs=CARDS.filter(C=>C.grp==gname),Ds=Cs.map(cardData),tot=Ds.reduce((a,d)=>a+d.tot,0),right=Ds.reduce((a,d)=>a+d.right,0),pct=tot?right/tot:1;
+    return {gname,col,pct,html:`<section style="margin:18px 0;text-align:start"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:3px solid ${col};padding-bottom:6px;margin-bottom:10px"><h3 style="font-size:28px;color:${col}">${gname}</h3><div class="disp" style="font-size:44px;color:${col}">${letter(pct)}</div></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px">${Cs.map((C,i)=>card(C,Ds[i])).join('')}</div></section>`}});
+  const pct=sec.reduce((a,x)=>a+x.pct,0)/sec.length,perf=G.log.filter(x=>x.grade=='Perfect').length;
+  const line=pct>=.85?'Mom of the Year. Dawn is insufferable about it, and she has earned it.':pct>=.65?'Solid week. Dawn is already demanding a rematch.':'Rough week. Dawn wants a rematch. Right now.';
+  $('#ovc').style.width='min(1100px,100%)';
+  ov(`<h2>How Dawn's week went</h2><div class="codeShow" style="font-size:96px;letter-spacing:0">${letter(pct)}</div><p style="font-weight:900">${GROUPS.map(([g],i)=>`${g} ${letter(sec[i].pct)}`).join(' · ')}</p><p>${line}</p>${G.bears?`<p style="font-weight:900">Bears ${G.bears.bf}, ${G.bears.opp} ${G.bears.of}: ${G.bears.res}</p>`:''}<p style="color:var(--dim)">${perf} perfect stage${perf==1?'':'s'} · ${G.score} points</p>${sec.map(x=>x.html).join('')}<details style="text-align:start;margin-bottom:14px"><summary style="cursor:pointer;font-weight:900">Stage by stage</summary><ul class="res">${G.log.map(x=>`<li><span>${x.when}: ${x.name}</span><span class="${x.grade=='Perfect'||x.grade=='Passable'?'y':'n'}">${x.grade} · ${x.right}/${x.total}</span></li>`).join('')}</ul></details><div class="row"><button class="big pri" id="again">Play another week (same rules)</button><button class="big sec" id="fresh">New room code</button></div>`);
+  const reset=()=>{$('#ovc').style.width=''};
+  $('#again').onclick=()=>{reset();Object.assign(G,{i:-1,cutFor:null,halftimeShown:false,h1:null,bears:null,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()});$('#scoreEl').textContent=0;intro()};
+  $('#fresh').onclick=()=>{reset();location.reload()};
+  TVpub({phase:'report',msg:'The report cards are on the TV.',btn:null});
+}
+if(location.hash=='#join')show('join');
+// ================= LIVE PLAY: TV + Dawn's phone + readers' phones =================
+// Paste your Firebase web config here (from Firebase console → Project settings → Your apps).
+const FIREBASE_CONFIG={apiKey:"AIzaSyAWk-dWO41vVkE-Kste7Y0OgkcAImC0QcE",authDomain:"dawncorp-3adc7.firebaseapp.com",databaseURL:"https://dawncorp-3adc7-default-rtdb.firebaseio.com",projectId:"dawncorp-3adc7",storageBucket:"dawncorp-3adc7.firebasestorage.app",messagingSenderId:"33927289828",appId:"1:33927289828:web:798b0c267ab86eb691c5f1"};
+let ROLE=null,CODE=null,ME=null,READERS=null,VIEW={},PV={},NET,LOCAL=false;
+const CH=[['dawn','Dawn','dawn_home'],['ryan','Ryan','ryan_shirt'],['tyler','Tyler','tyler_tee'],['evan','Evan','evan_golf'],['heidi','Heidi','heidi_wine'],['haily','Haily','haily_wine'],['ella','Ella','ella'],['aubry','Aubry','aubry']];
+const CHN=Object.fromEntries(CH.map(([k,n])=>[k,n]));
+const spriteSVG=key=>{const sp=DC.looks[key];let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 18 ${sp.rows.length}">${h}</svg>`};
+nOf=code=>READERS?READERS.length:nOf0(code);
+rn=k=>READERS&&READERS[k-1]?CHN[READERS[k-1]]:'Reader '+k;
+const devId=localStorage.dcdev||(localStorage.dcdev=Math.random().toString(36).slice(2));
+const clean=v=>JSON.parse(JSON.stringify(v));
+const netWarn=t=>{let w=$('#netwarn');if(!t){if(w)w.remove();return}if(!w){w=document.createElement('div');w.id='netwarn';w.className='netwarn';document.body.appendChild(w)}w.textContent=t};
+if(FIREBASE_CONFIG&&window.firebase){
+  firebase.initializeApp(FIREBASE_CONFIG);const db=firebase.database();
+  NET={get:p=>db.ref(p).get().then(x=>x.val()),set:(p,v)=>db.ref(p).set(clean(v)),update:(p,v)=>db.ref(p).update(clean(v)),push:(p,v)=>db.ref(p).push(clean(v)),remove:p=>db.ref(p).remove(),
+    on:(p,cb)=>{const r=db.ref(p),f=x=>cb(x.val());r.on('value',f);return()=>r.off('value',f)},
+    onChild:(p,cb)=>{db.ref(p).on('child_added',x=>cb(x.key,x.val()))},
+    claim:(p,v)=>db.ref(p).transaction(c=>c&&c.dev!=v.dev?undefined:v).then(r=>r.committed)};
+  let first=true;setTimeout(()=>first=false,4000);
+  db.ref('.info/connected').on('value',x=>{if(!first||x.val())netWarn(x.val()?'':'Reconnecting…')});
+}else{
+  // Local test mode: tabs on ONE device share state. Real play needs the Firebase config above.
+  LOCAL=true;const LS='dcdb',bc=('BroadcastChannel' in window)?new BroadcastChannel('dcdb'):null;let DB={};const subs=[];
+  const load=()=>{try{DB=JSON.parse(localStorage[LS]||'{}')}catch(e){DB={}}};load();
+  const ps=p=>p.split('/').filter(Boolean),getP=a=>a.reduce((o,k)=>o==null?undefined:o[k],DB);
+  const setP=(a,v)=>{let o=DB;for(const k of a.slice(0,-1)){if(typeof o[k]!='object'||o[k]==null)o[k]={};o=o[k]}if(v==null)delete o[a[a.length-1]];else o[a[a.length-1]]=clean(v)};
+  const fire=()=>subs.slice().forEach(f=>f());
+  const save=()=>{localStorage[LS]=JSON.stringify(DB);if(bc)bc.postMessage(1);setTimeout(fire,0)};
+  if(bc)bc.onmessage=()=>{load();fire()};addEventListener('storage',e=>{if(e.key==LS){load();fire()}});
+  NET={get:p=>{load();return Promise.resolve(getP(ps(p))??null)},
+    set:(p,v)=>{load();setP(ps(p),v);save();return Promise.resolve()},
+    update:(p,v)=>{load();for(const k in v)setP(ps(p).concat(ps(k)),v[k]);save();return Promise.resolve()},
+    push:(p,v)=>{load();setP(ps(p).concat(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),v);save();return Promise.resolve()},
+    remove:p=>{load();setP(ps(p),null);save();return Promise.resolve()},
+    on:(p,cb)=>{let last;const f=()=>{const v=JSON.stringify(getP(ps(p))??null);if(v!==last){last=v;cb(JSON.parse(v))}};subs.push(f);setTimeout(f,0);return()=>subs.splice(subs.indexOf(f),1)},
+    onChild:(p,cb)=>{const seen={};const f=()=>{const o=getP(ps(p))||{};for(const k of Object.keys(o).sort())if(!seen[k]){seen[k]=1;cb(k,o[k])}};subs.push(f);setTimeout(f,0)},
+    claim:(p,v)=>{load();const c=getP(ps(p));if(c&&c.dev!=v.dev)return Promise.resolve(false);setP(ps(p),v);save();return Promise.resolve(true)}};
+}
+const room=p=>`rooms/${CODE}/${p}`;
+const TVpub=patch=>{if(ROLE!='tv'||!CODE)return;Object.assign(VIEW,patch);NET.update(room('view'),patch)};
+const send=a=>NET.push(room('input'),{...a,at:Date.now()});
+
+// ---------- Cut scenes (TV only) ----------
+const CUT=id=>({pack:'01-pack',hotel:'02-hotel-'+({'On time':'ontime','Late':'late','Very late':'verylate'}[G.trip.arr]||'ontime'),evan:'03-drover',esop:'04-esop',gate:'05-gate',wine:'06-wine',cookies:'07-cookies',karaoke:'08-karaoke',breakfast:'09-breakfast',bears:'10-bears-pregame',bears2:'11-bears-halftime'})[id];
+let cutDone=null;
+function playCut(name,then){
+  unov();if(!name)return then();
+  const v=$('#cutVid');let over=false;
+  cutDone=()=>{if(over)return;over=true;cutDone=null;v.pause();v.removeAttribute('src');v.load();$('#cutv').classList.add('hide');then()};
+  TVpub({phase:'cut',msg:'Watch the TV!',btn:'Skip cut scene',ev:null,bark:null});
+  $('#cutv').classList.remove('hide');v.onended=()=>cutDone&&cutDone();v.onerror=()=>cutDone&&cutDone();
+  v.src=`cut/${name}.mp4`;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});
+}
+
+// ---------- TV host ----------
+const newRoomCode=()=>Array.from({length:4},()=>LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('');
+const tvZoom=()=>{const z=Math.max(.6,Math.min(innerWidth/1280,innerHeight/720));$('#game').style.zoom=z;$('#ovc').style.zoom=z*.8};
+async function hostTV(){
+  ROLE='tv';document.body.classList.add('tv');show('game');tvZoom();addEventListener('resize',tvZoom);
+  CODE=newRoomCode();if(await NET.get(room('meta')))CODE=newRoomCode();
+  G={code:CODE,i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=CODE;$('#scoreEl').textContent=0;
+  await NET.set(`rooms/${CODE}`,{meta:{created:Date.now()},view:{phase:'lobby'}});VIEW={phase:'lobby'};
+  NET.on(room('players'),pl=>{G.players=pl||{};if(G.i<0&&!READERS)tvLobby()});
+  NET.onChild(room('input'),(k,a)=>{NET.remove(room('input/'+k));tvInput(a)});
+  tvLobby();
+}
+function tvLobby(){
+  const pl=G.players||{},rd=CH.filter(([k])=>k!='dawn'&&pl[k]).length,ready=pl.dawn&&rd>=1;
+  const url=location.href.split('#')[0].split('?')[0];
+  ov(`<h2>Room code</h2><div class="codeShow">${CODE}</div><p>On your phones, go to <b>${url.replace(/^https?:\/\//,'')}</b>, tap <b>Join on your phone</b> and enter the code. Pick who you are. Whoever picks <b>Dawn</b> gets the controls.</p><div class="tvchars">${CH.map(([k,n,look])=>`<div class="${pl[k]?'in':''}">${spriteSVG(look)}${n}</div>`).join('')}</div><p style="color:var(--dim)">${pl.dawn?'Dawn is in.':'Waiting for Dawn.'} ${rd} reader${rd==1?'':'s'} in${rd<3?' (3 to 7 is best)':''}.${LOCAL?' <b style="color:var(--bad)">Local test mode: phones can\'t connect until Firebase is set up.</b>':''}</p><div class="row"><button class="big pri" id="goWeek" ${ready?'':'disabled'}>Start the week</button></div>`);
+  $('#goWeek').onclick=startWeek;
+  TVpub({phase:'lobby',canStart:!!ready,msg:ready?'Everyone in? Start the week.':'Waiting for readers to join.',btn:ready?'Start the week':null});
+}
+function startWeek(){
+  const pl=G.players||{};if(!pl.dawn)return;
+  READERS=CH.map(([k])=>k).filter(k=>k!='dawn'&&pl[k]);if(!READERS.length){READERS=null;return}
+  NET.update(room('meta'),{readers:READERS});intro();
+}
+function tvInput(a){
+  if(!G)return;
+  if(a.t=='next'){if(cutDone)return cutDone();for(const id of ['#goWeek','#goStage','#goHalf','#nextBtn','#again']){const b=$(id);if(b&&!$('#ov').classList.contains('hide')&&!b.disabled){b.click();return}}return}
+  if(a.t=='ans'){if(G.evClose)G.evClose(a.a);return}
+  if(!G.live||a.key!=G.i+'-'+(G.gen||0))return;
+  if(a.t=='bark'){doBark({dataset:{bark:a.kind}});return}
+  if(a.t=='done'){$('#submitBtn').onclick();return}
+  if(a.t=='pick'){G.p[a.k]=a.v;return}
+  if(a.t=='unpick'){G.p[a.k]=null;const si=stationOf(a.k);if(si>=0)unfinish(si);return}
+  if(a.t=='fin'){finish(a.si);return}
+}
+
+// ---------- Phones: join + character select ----------
+async function joinRoom(){
+  const code=cleanCode();
+  if(!/^[A-Z]{4}$/.test(code)){$('#joinErr').textContent='Room codes are 4 letters, like ABCD.';return}
+  $('#joinErr').textContent='Checking…';
+  const meta=await NET.get(`rooms/${code}/meta`);
+  if(!meta){$('#joinErr').textContent=LOCAL?'No room with that code. (Local test mode: phones can only join a TV in another tab on this same device.)':'No room with that code. Check the TV.';return}
+  $('#joinErr').textContent='';CODE=code;$('#jCode').textContent=code;$('#joinStep1').classList.add('hide');$('#joinStep2').classList.remove('hide');
+  NET.on(room('meta/readers'),r=>{READERS=r});
+  NET.on(room('players'),pl=>{pl=pl||{};
+    $('#charGrid').innerHTML=CH.map(([k,n,look])=>{const mine=pl[k]&&pl[k].dev==devId,taken=pl[k]&&!mine,late=READERS&&k!='dawn'&&!READERS.includes(k);
+      return `<button data-ch="${k}" class="${k=='dawn'?'dawn':''}" ${taken||late?'disabled':''}>${spriteSVG(look)}<span>${n}</span><small>${mine?'you':taken?'taken':k=='dawn'?'controls':'reader'}</small></button>`}).join('');
+    if(!ME){const mine=CH.find(([k])=>pl[k]&&pl[k].dev==devId);if(mine&&localStorage['dc-me-'+code]==mine[0])pickChar(mine[0])}});
+}
+$('#charGrid').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(b&&!b.disabled)pickChar(b.dataset.ch)});
+async function pickChar(k){
+  if(ME)return;const ok=await NET.claim(room('players/'+k),{dev:devId,at:Date.now()});
+  if(!ok){$('#charErr').textContent='Someone just took that one. Pick another.';return}
+  ME=k;localStorage['dc-me-'+CODE]=k;ROLE=k=='dawn'?'dawn':'reader';
+  if(ROLE=='dawn')dawnMode();else readerMode();
+}
+$('#leaveBtn').onclick=()=>{if(CODE&&ME)NET.remove(room('players/'+ME));localStorage.removeItem('dc-me-'+CODE);location.reload()};
+
+// ---------- Reader phones ----------
+function readerMode(){
+  M={code:CODE,me:0,tab:'pack'};$('#mCode').textContent=CODE;show('manual');
+  const paint=()=>{
+    if(!READERS){$('#mWho').textContent=CHN[ME];$('#mTabs').innerHTML='';$('#mBody').innerHTML=`<div class="sect"><h3>Hi ${CHN[ME]}!</h3><p class="memo">Waiting for Dawn to start the week. Your rules show up here when the game starts.</p></div>`;return}
+    M.me=READERS.indexOf(ME)+1;if(!M.me){$('#mBody').innerHTML='<div class="sect"><h3>This game already started</h3><p class="memo">You can watch the TV and cheer.</p></div>';return}
+    $('#mWho').textContent=`${CHN[ME]} · reader ${M.me} of ${READERS.length}`;renderManual()};
+  NET.on(room('meta/readers'),r=>{READERS=r;paint()});
+  let lastStage=null;
+  NET.on(room('view'),v=>{v=v||{};const i=v.stageKey?+v.stageKey.split('-')[0]:-1;
+    if(i>=0&&i!==lastStage&&READERS){lastStage=i;M.tab=schedule()[i].id;renderManual();scrollTo(0,0)}});
+}
+
+// ---------- Dawn's phone ----------
+let DST=null,DKEY=null,DM=null,dmTick=null;
+function dawnMode(){
+  show('dawn');
+  let evShown=null;NET.on(room('view'),v=>{PV=v||{};PV.evShown=evShown;dawnPaint();evShown=PV.evShown});
+}
+function dawnPaint(){
+  const v=PV,playing=v.phase=='play';
+  $('#dWait').classList.toggle('hide',playing);$('#dPlay').classList.toggle('hide',!playing);
+  if(!playing){$('#evbox').classList.add('hide');$('#dBark').classList.add('hide');$('#dTimer').textContent='';
+    $('#dStage').textContent=v.stageName||'DawnCorp';
+    $('#dWaitH').textContent={lobby:"You're Dawn!",cut:'Watch the TV!',intro:'Get ready',result:'Stage over',report:"That's the week!"}[v.phase]||"You're Dawn!";
+    $('#dWaitP').textContent=v.msg||'Waiting for everyone to join.';
+    $('#dNext').textContent=v.btn||'';$('#dNext').classList.toggle('hide',!v.btn);DKEY=null;stopDM();return}
+  if(v.stageKey!==DKEY){DKEY=v.stageKey;const i=+DKEY.split('-')[0];DST=ST[SI[schedule()[i].id]];stopDM();
+    $('#dStage').textContent=DST.name;
+    $('#dStations').innerHTML=DST.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="dfin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');scrollTo(0,0)}
+  $('#dTimer').textContent=v.t??'';$('#dTimer').classList.toggle('low',(v.t??99)<=20);
+  if(v.ev){if(PV.evShown!==v.ev.id){PV.evShown=v.ev.id;$('#evc').innerHTML=`<h2>${v.ev.title}</h2><p>${v.ev.sub||''}</p><div class="row">${v.ev.opts.map(o=>`<button data-pa="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;$('#evbox').classList.remove('hide')}}else{$('#evbox').classList.add('hide')}
+  $('#dBark').classList.toggle('hide',!v.bark||!!v.ev);$('#dEvaFood').textContent=(v.bark&&v.bark.food)||'';$('#dEvaFood').classList.toggle('hide',!(v.bark&&v.bark.food));
+}
+const dsend=a=>send({...a,key:DKEY});
+$('#evc').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||ROLE!='dawn'||b.disabled)return;$('#evbox').querySelectorAll('button').forEach(x=>x.disabled=true);send({t:'ans',a:b.dataset.pa})});
+$('#dBark').addEventListener('click',e=>{const b=e.target.closest('[data-bark]');if(!b)return;$('#dBark').classList.add('hide');dsend({t:'bark',kind:b.dataset.bark})});
+$('#dNext').onclick=()=>{const b=$('#dNext');if(b.disabled)return;b.disabled=true;setTimeout(()=>b.disabled=false,1500);send({t:'next'})};
+$('#dDone').onclick=()=>{if(PV.ev)return;dsend({t:'done'})};
+const dStation=k=>DST.sts.findIndex(x=>x.c.some(y=>y.k==k));
+function stopDM(){clearInterval(dmTick);dmTick=null;DM=null}
+$('#dStations').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||PV.ev||PV.phase!='play')return;
+  const seg=b.closest('.seg[data-k]'),stp=b.closest('.stp');
+  if(seg){seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));dsend({t:'pick',k:seg.dataset.k,v:b.dataset.v});return}
+  if(stp){const k=stp.dataset.n,el=stp.querySelector('b'),n=Math.max(0,Math.min(60,(+el.textContent||0)+ +b.dataset.d));el.textContent=n;dsend({t:'pick',k,v:n});return}
+  if(b.dataset.fin!=null){$('#dfin'+b.dataset.fin).textContent='Done ✓';dsend({t:'fin',si:+b.dataset.fin});return}
+  if(b.dataset.mgo){const k=b.dataset.mgo,i=+DKEY.split('-')[0];stopDM();DM={k,p:0,spd:100/(DIFF(i).meter*10)};const si=dStation(k);$('#dfin'+si).textContent='';dsend({t:'unpick',k});$('#mres-'+k).textContent='Going…';
+    dmTick=setInterval(()=>{if(!DM)return;DM.p=Math.min(100,DM.p+DM.spd);$('#needle-'+DM.k).style.left=`calc(${DM.p}% - 3px)`;if(DM.p>=100)dStop()},100);return}
+  if(b.dataset.mstop){if(DM&&DM.k==b.dataset.mstop)dStop()}
+});
+function dStop(){const m=DM;if(!m)return;stopDM();const x=ctrls(DST).find(y=>y.k==m.k),z=zoneOf(x,m.p),si=dStation(m.k);$('#mres-'+m.k).textContent=`Stopped at: ${z}`;$('#dfin'+si).textContent='Done ✓';dsend({t:'pick',k:m.k,v:z});dsend({t:'fin',si})}
+if(LOCAL)setTimeout(()=>netWarn('Local test mode (no Firebase yet)'),300);
+window.__dc={G:()=>G,solve,ctrls,ST,SI,owners,schedule,VIEW:()=>VIEW,PV:()=>PV,READERS:()=>READERS};
+
+}
+</script>
+</body>
+</html>
