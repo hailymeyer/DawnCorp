@@ -176,7 +176,17 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
 .t-check dl,.t-ticket dl{font-size:13px}.t-recipe dl{font-size:14px}.sb dd{margin:0;font-weight:900;text-align:right}
 .sb .sep{grid-column:1/-1;border-top:2px dashed currentColor;opacity:.35;margin:2px 0}
 .sb .ft{padding:8px 14px 12px;font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.8}
-.t-tag{background:#c98a4b;padding:10px;color:#3b2208}.t-tag>div{background:#fff7ea;border-radius:10px;position:relative}.t-tag .hole{position:absolute;top:10px;right:14px;width:18px;height:18px;border-radius:50%;background:#c98a4b;box-shadow:inset 0 0 0 3px #8a5a26}
+.t-tag{background:transparent!important;padding:0!important;box-shadow:none!important;color:#3b2208;display:flex;flex-direction:column;align-items:center}
+.t-tag .strap{width:34px;height:46px;border:7px solid #6b3517;border-bottom:0;border-radius:18px 18px 0 0;margin-bottom:-14px;position:relative;z-index:1}
+.t-tag .tagbody{position:relative;width:100%;background:#8a4a22;border-radius:14px;padding:44px 14px 16px;box-sizing:border-box;clip-path:polygon(22% 0,78% 0,100% 9%,100% 100%,0 100%,0 9%);box-shadow:inset 0 0 0 4px #7a3f1c}
+.t-tag .tagbody:before{content:'';position:absolute;inset:8px;border:2px dashed #d8a46a;border-radius:10px;clip-path:inherit;pointer-events:none}
+.t-tag .hole{position:absolute;top:12px;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#0b1a33;box-shadow:0 0 0 5px #c9ccd2,0 0 0 7px #8a8f98}
+.t-tag .tagwin{position:relative;background:#fff7ea;border-radius:8px;padding:12px 14px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),0 0 0 3px #e9eef5}
+.t-tag .route{font-family:"Bowlby One";font-size:26px;margin-top:6px;letter-spacing:1px}.t-tag .route span{color:#c8102e;font-size:20px}
+.famstat{background:#14254a!important;color:#fff!important;border-radius:14px;padding:12px 14px;margin-top:12px}
+.famstat .hd b{font-family:"Bowlby One";font-weight:400;font-size:18px;color:#ffd23f}
+.famstat .hhi{background:rgba(255,255,255,.08)}
+
 .t-golf{background:#fff;color:#16361f;margin-top:12px}.t-golf .hd{background:#1f6b3a;color:#fff}
 .t-golf table{width:calc(100% - 20px);margin:8px 10px 0;border-collapse:collapse;font-size:11px;text-align:center;table-layout:fixed}
 .t-golf td,.t-golf th{border:1px solid #b9d3bf;padding:2px 0}.t-golf th{background:#e8f3ea;font-weight:900}.t-golf td.o{background:#fde2e2;font-weight:900}
@@ -548,8 +558,8 @@ const ST=[
 ];
 // Household goings-on: a couple per home stage, shown on the board and used in that stage's rules.
 const HH={
-  ryan:{l:'Ryan is',v:s=>cap(s.ryan),c:[c('Ryan is out buying bourbon',s=>s.ryan=='out buying bourbon'),c('Ryan is fixing the Christmas lights',s=>s.ryan=='fixing the Christmas lights')]},
-  tyler:{l:"Tyler's mood",v:s=>s.mood,c:[c('Tyler is Grumpy',s=>s.mood=='Grumpy'),c('Tyler is Hyped',s=>s.mood=='Hyped')]},
+  ryan:{l:'Ryan',v:s=>cap(s.ryan),c:[c('Ryan is out buying bourbon',s=>s.ryan=='out buying bourbon'),c('Ryan is fixing the Christmas lights',s=>s.ryan=='fixing the Christmas lights')]},
+  tyler:{l:'Tyler',v:s=>s.mood,c:[c('Tyler is Grumpy',s=>s.mood=='Grumpy'),c('Tyler is Hyped',s=>s.mood=='Hyped')]},
   evan:{l:'Evan',v:s=>s.evan?'Texted: needs casino money':'Radio silence',c:[c('Evan texted asking for casino money',s=>s.evan)]},
   bears:{l:'Bears last game',v:s=>s.bears,c:[c('the Bears lost last game',s=>s.bears=='Lost')]},
   eva:{l:'Eva',v:s=>s.eva,c:[c('Eva is barking',s=>s.eva=='Barking'),c('Eva is demanding belly rubs',s=>s.eva=='Demanding belly rubs')]},
@@ -776,7 +786,7 @@ const DOT={0:['01110','10001','10011','10101','11001','10001','01110'],1:['00100
 function bulbs(n,col){const ds=String(n).padStart(2,' ').split('');let h='';ds.forEach((d,di)=>{const g=DOT[d]||Array(7).fill('00000');g.forEach((row,y)=>row.split('').forEach((b,x)=>{h+=`<circle cx="${di*36+x*6+3}" cy="${y*6+3}" r="2.4" fill="${b=='1'?col:'#2a2a2a'}"${b=='1'?` style="filter:drop-shadow(0 0 2px ${col})"`:''}/>`}))});return `<svg viewBox="0 0 66 42" style="width:84px;height:54px">${h}</svg>`}
 const THEME={
  bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('SOLDIER FIELD · HALFTIME','SOLDIER FIELD · HALFTIME SCORE');t.extra.hd=`<small>THE COUCH</small><b>NEW LUCKY JERSEYS</b>`;return t},
- pack:(sc,s)=>({cls:'t-tag',wrap:1,hd:`<small>LUGGAGE TAG</small><b>DAWN · STL → ${s.dest}</b>`,ft:`${s.nights} NIGHT${s.nights>1?'S':''} · ${s.chain.toUpperCase()}`}),
+ pack:(sc,s)=>({cls:'t-tag',wrap:1,famSep:1,hd:`<small>IF FOUND, RETURN TO</small><b>DAWN · ST. LOUIS</b><div class="route">STL <span>✈</span> ${s.dest}</div>`,ft:`${s.nights} NIGHT${s.nights>1?'S':''} · ${s.chain.toUpperCase()}`}),
  hotel:(sc,s)=>({cls:'t-key',hd:`<small>ROOM KEY · ${s.status.toUpperCase()} MEMBER</small><b>${s.chain}</b>`,ft:'<div class="stripe"></div>'}),
  evan:(sc,s)=>({cls:'t-check',keys:['wait','game'],hd:`<small>GUEST CHECK · TABLE FOR 2</small><b>THE DROVER · OMAHA</b>`,ft:'TOTAL: DAWN IS PAYING. OBVIOUSLY.',
    extra:{cls:'t-golf',keys:['golf','bet'],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s),ft:`TOTAL ${s.golf} · BET: ${s.bet.toUpperCase()}`}}),
@@ -793,11 +803,13 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;
   $('.board').classList.toggle('themed',!!THEME[st.id]||st.id=='gate');
   if(THEME[st.id]){const T=THEME[st.id](sc,s);
     const vk=st.vars.filter(([k])=>!T.keys||T.keys.includes(k));
-    const rows=[...vk.map(([k,l])=>[l,s[k]])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+((HHBY[st.id]||[]).length?'<div class="sep"></div>'+HHBY[st.id].map(h=>hhRow(h,st,s)).join(''):'');
+    const hh=(HHBY[st.id]||[]).map(h=>hhRow(h,st,s)).join('');
+    const rows=[...vk.map(([k,l])=>[l,s[k]])].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+(hh&&!T.famSep?'<div class="sep"></div>'+hh:'');
+    const fam=hh&&T.famSep?`<div class="sb famstat"><div class="hd"><b>Back at home</b></div><dl>${hh}</dl></div>`:'';
     const inner=`<div class="hd">${T.hd}</div><dl>${rows}</dl>${T.ft?`<div class="ft">${T.ft}</div>`:''}`;
     $('.board h2').classList.add('hide');$('#vars').classList.add('hide');$('#passWrap').classList.remove('hide');
     const X=T.extra,ex=X?`<div class="sb ${X.cls}"><div class="hd">${X.hd}</div>${X.body||''}<dl>${st.vars.filter(([k])=>X.keys.includes(k)).map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')}</dl>${X.ft?`<div class="ft">${X.ft}</div>`:''}</div>`:'';
-    $('#passWrap').innerHTML=`<div class="sb ${T.cls}">${T.wrap?`<div>${inner}<span class="hole"></span></div>`:inner}</div>${ex}`;return}
+    $('#passWrap').innerHTML=`<div class="sb ${T.cls}">${T.wrap?`<div class="strap"></div><div class="tagbody"><span class="hole"></span><div class="tagwin">${inner}</div></div>`:inner}</div>${ex}${fam}`;return}
   $('.board h2').classList.toggle('hide',st.id=='gate');
   if(st.id=='gate'){$('#vars').innerHTML='';$('#vars').insertAdjacentHTML('beforebegin','');$('#passWrap').innerHTML=boardingPass(sc,s);$('#passWrap').classList.remove('hide');$('#vars').classList.add('hide');return}
   $('#passWrap').classList.add('hide');$('#vars').classList.remove('hide');
