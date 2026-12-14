@@ -226,7 +226,18 @@ body:not(.tv) #famWrap{display:none}
 .t-check .hd small{display:block}
 .t-check .ft{border:0!important;padding-top:0!important}
 .t-check .hd b{font-family:"Courier New",monospace;font-weight:900}
-.t-contract{background:#fff;color:#1b1a20;font-family:Georgia,serif}.t-contract .hd{text-align:center;border-bottom:3px double #1b1a20}.t-contract .hd b{font-family:Georgia,serif;font-weight:700;font-size:20px}.t-contract .ring{position:absolute;right:18px;bottom:44px;width:70px;height:70px;border-radius:50%;border:6px solid rgba(120,72,30,.35);transform:rotate(-12deg)}
+.t-contract{background:#fff;color:#1b1a20;font-family:Georgia,serif}.t-contract .hd{text-align:center;border-bottom:3px double #1b1a20}.t-contract .hd b{font-family:Georgia,serif;font-weight:700;font-size:20px}.t-contract,.t-loan{position:relative}
+.t-loan>.hd:empty,.t-loan>dl:empty,.t-contract>dl:empty{display:none}
+.t-contract .doc,.t-loan .doc{padding:6px 14px}
+.t-loan .amort{width:calc(100% - 20px);margin:4px 10px 10px}
+.t-contract .sig{padding:0 14px}
+.dl2{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dotted #bbb;font-size:13px}.dl2 span{color:#555}.dl2 b{text-align:right}
+.t-contract .sig{margin:10px 0 0;font-size:12px}
+.t-loan{background:#f4f7fb!important;color:#14213d;font-family:Georgia,serif}
+.t-loan .loanhd{text-align:center;border-bottom:3px double #14213d;padding:4px 0 6px}.t-loan .loanhd small{display:block;letter-spacing:2px;font-size:11px}.t-loan .loanhd b{font-size:18px}
+.t-loan .loanhd.am{margin-top:8px}
+.amort{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}.amort th,.amort td{border:1px solid #c5cfdd;padding:2px 4px;text-align:right}.amort th{background:#dfe7f2}.amort td:first-child,.amort th:first-child{text-align:center}
+.t-contract .ring{position:absolute;right:18px;bottom:44px;width:70px;height:70px;border-radius:50%;border:6px solid rgba(120,72,30,.35);transform:rotate(-12deg)}
 .t-label{background:#f3e6cf;color:#4a1020;border:6px double #7a1f2b;font-family:Georgia,serif}.t-label .hd{text-align:center}.t-label .hd b{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:24px}
 .t-recipe{background:repeating-linear-gradient(#fff 0 27px,#9cc3e6 27px 28px);color:#1b1a20;border-left:0}.t-recipe::before{content:"";position:absolute;left:30px;top:0;bottom:0;width:2px;background:#e86a6a}.t-recipe .hd,.t-recipe dl,.t-recipe .ft{padding-left:42px}.t-recipe .hd b{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:400;font-size:28px;color:#b8430e}
 .t-neon{background:#12001f;color:#ffd6ff}.t-neon .hd b{color:#ff4fd8;text-shadow:0 0 8px #ff4fd8,0 0 18px #ff4fd8}.t-neon .hd small{color:#7af7ff;text-shadow:0 0 6px #7af7ff}
@@ -477,8 +488,8 @@ const ST=[
     {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener']},
     {k:'laptop',l:'Laptops',t:'seg',o:['Work laptop','Both laptops','Just the iPad']}]}]},
 {id:'esop',name:'ESOP Closing Day',blurb:'A retiring owner is selling to his employees. Close the deal.',
- vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain on contract',()=>P(['Yes','No'])]],
- conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the valuation is over $50M',s=>s.val>50),c("there's a coffee stain on the contract",s=>s.stain=='Yes')],
+ vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain',()=>P(['Yes','No'])],['pct','ESOP buys (%)',()=>P([30,51,100])],['bank','Lender',()=>P(['First Bank of Omaha','Midwest Commerce Bank','Prairie State Bank','Heartland Trust Bank'])],['rate','Interest rate',()=>P([5.5,6.25,7,7.75])],['term','Loan term (years)',()=>P([7,10,15])]],
+ conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the valuation is over $50M',s=>s.val>50),c("there's a coffee stain on the purchase agreement",s=>s.stain=='Yes'),c('the ESOP is buying 100% of the company',s=>s.pct==100),c('the interest rate is 7% or higher',s=>s.rate>=7),c('the loan term is 15 years',s=>s.term==15),c('the lender is First Bank of Omaha',s=>s.bank=='First Bank of Omaha'),c('the annual loan payment is over $3M',s=>esopNums(s).pay>3e6)],
  sts:[
   {n:'Review',fin:'Sign the docs',c:[
     {k:'stamp',l:'Stamp',t:'seg',o:['Approve','Deny','Send to Legal']},
@@ -639,6 +650,16 @@ function bill(s){const items=[[`S1 ${s.es} · ${s.et}`,PRICE[s.es]],[s.ds=='Wedg
   const sub=items.reduce((a,b)=>a+b[1],0),tax=Math.round(sub*7.5)/100,tip=Math.round(sub*s.tipp)/100;return {items,sub,tax,tip,total:sub+tax+tip}}
 function receiptHTML(s){const b=bill(s);const L=(a,v,cls='')=>`<div class="rl ${cls}"><span>${a}</span><span>${v}</span></div>`;
   return `<div class="rcpt">${L(`TABLE ${s.tbl}`,`SERVER: ${s.server.toUpperCase()}`,'sm')}${L('GUESTS: 2',`8:${String(s.mm).padStart(2,'0')} PM`,'sm')}${L('SEAT 1: EVAN','SEAT 2: DAWN','sm')}<div class="rdash"></div>${b.items.map(([n,v])=>L(n,money(v))).join('')}<div class="rdash"></div>${L('SUBTOTAL',money(b.sub))}${L('TAX',money(b.tax))}${L(`TIP (${s.tipp}%)`,money(b.tip))}${L('TOTAL',money(b.total),'tot')}<div class="rdash"></div>${L('VISA ****1224','DAWN','sm')}<p class="thx">THANK YOU! COME BACK SOON</p></div>`}
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+function esopNums(s){const shares=100000,price=s.val*1e6/shares,bought=Math.round(shares*s.pct/100),total=bought*price,r=s.rate/100,n=s.term,pay=total*r/(1-Math.pow(1+r,-n));
+  let bal=total;const rows=[];for(let y=1;y<=n;y++){const int=bal*r,pr=pay-int;bal=Math.max(0,bal-pr);rows.push({y,int,pr,bal})}return {shares,price,bought,total,pay,rows}}
+function spaHTML(s){const N=esopNums(s),co=`${s.owner.split(' ')[0]}'s ${s.biz} Co.`;
+  const L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
+  return `<div class="doc">${L('Seller',s.owner)}${L('Company',co)}${L('Employees',s.emp)}${L('Buyer','ESOP Trust · Dawn, TI-Trust, Trustee')}${L('Company valuation',usd(s.val*1e6))}${L('Shares purchased',`${N.bought.toLocaleString('en-US')} of ${N.shares.toLocaleString('en-US')} (${s.pct}%)`)}${L('Price per share',usd(N.price))}${L('Total purchase price',usd(N.total))}<p class="sig">x ________________ ${s.owner}, Seller</p><p class="sig">x ________________ Dawn, Trustee</p></div>`}
+function loanHTML(s){const N=esopNums(s);const L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
+  const show=N.rows.length<=8?N.rows:[...N.rows.slice(0,4),null,...N.rows.slice(-2)];
+  return `<div class="loanhd"><small>ESOP LOAN AGREEMENT</small><b>${s.bank}</b></div><div class="doc">${L('Borrower','ESOP Trust')}${L('Principal',usd(N.total))}${L('Interest rate',s.rate+'%')}${L('Term',s.term+' years')}${L('Annual payment',usd(N.pay))}</div>
+  <div class="loanhd am"><small>AMORTIZATION SCHEDULE</small></div><table class="amort"><tr><th>Yr</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr>${show.map(r=>r?`<tr><td>${r.y}</td><td>${usd(N.pay)}</td><td>${usd(r.int)}</td><td>${usd(r.pr)}</td><td>${usd(r.bal)}</td></tr>`:'<tr><td colspan="5">⋮</td></tr>').join('')}</table>`}
 const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)].filter(x=>!(st.id=='karaoke'&&/buying bourbon/.test(x.t)));
 const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
 const SI=Object.fromEntries(ST.map((s,i)=>[s.id,i]));
@@ -859,8 +880,8 @@ const THEME={
  hotel:(sc,s)=>({cls:'t-key',hd:`<small>ROOM KEY · ${s.status.toUpperCase()} MEMBER</small><b>${s.chain}</b>`,ft:'<div class="stripe"></div>'}),
  evan:(sc,s)=>({cls:'t-check',keys:[],hd:`<b>THE DROVER</b><small>STEAKHOUSE · OMAHA</small>`,ft:receiptHTML(s),
    extra:{cls:'t-golf',keys:['golf','bet'],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s),ft:`TOTAL ${s.golf} · BET: ${s.bet.toUpperCase()}`}}),
- esop:(sc,s)=>({cls:'t-contract',keys:['owner','biz','stain'],hd:`<small>EMPLOYEE STOCK OWNERSHIP PLAN</small><b>Closing Documents</b>`,ft:`x ________________ Dawn, TI-Trust${s.stain=='Yes'?'<div class="ring"></div>':''}`,
-   extra:{cls:'t-cert',keys:['emp','val'],hd:`<small>STOCK CERTIFICATE</small><b>${s.owner}'s ${s.biz} Co.</b>`,body:'<div class="seal"></div>',ft:'SHARES HELD IN TRUST FOR THE EMPLOYEES'}}),
+ esop:(sc,s)=>({cls:'t-contract',keys:[],hd:`<small>EXHIBIT A</small><b>Stock Purchase Agreement</b>`,body:spaHTML(s),ft:`${s.stain=='Yes'?'<div class="ring"></div>':''}`,
+   extra:{cls:'t-loan',keys:[],hd:'',body:loanHTML(s)}}),
  wine:(sc,s)=>({cls:'t-label',hd:`<small>CHÂTEAU DAWN</small><b>Friday Night Reserve</b>`,ft:'BOTTLED AFTER A LONG WEEK · 750 ML'}),
  cookies:(sc,s)=>({cls:'t-recipe',hd:`<small>FROM THE KITCHEN OF DAWN</small><b>Monster Cookies</b>`,ft:'BAKE WITH LOVE. HIDE FROM KASHA.'}),
  karaoke:(sc,s)=>({cls:'t-neon',hd:`<small>♪ NOW SINGING ♪</small><b>DAWN</b>`,ft:'HOT TUB KARAOKE · NO REFUNDS'}),
