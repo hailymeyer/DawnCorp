@@ -423,10 +423,11 @@ const CODES=['ORD','DEN','CLT','DFW','MSP','ATL','PHX','BOS'];
 const CHAINS=['Marriott','Hilton','Hyatt','IHG'];
 const CITY={ORD:'Chicago',DEN:'Denver',CLT:'Charlotte',DFW:'Dallas',MSP:'Minneapolis',ATL:'Atlanta',PHX:'Phoenix',BOS:'Boston'};
 const LOYAL={Marriott:'Marriott Bonvoy',Hilton:'Hilton Honors',Hyatt:'World of Hyatt',IHG:'IHG One Rewards'};
+const hotelName=s=>{const c=CITY[s.dest]||s.dest,a=s.area;return {Marriott:`${c} Marriott ${a}`,Hilton:`Hilton ${c} ${a}`,Hyatt:`Hyatt Regency ${c} ${a}`,IHG:`InterContinental ${c} ${a}`}[s.chain]||`${s.chain} ${c} ${a}`};
 const HOTELNM={Marriott:'Marriott Downtown',Hilton:'Hilton City Center',Hyatt:'Hyatt Regency',IHG:'InterContinental'};
 function phoneHTML(s){const city=CITY[s.dest]||s.dest,IC={Sunny:'☀',Cloudy:'☁',Rain:'☂',Snow:'❄'},out=s.days[s.days.length-1].d;
   return `<div class="phone"><div class="pbar"><span>6:00</span><span>▮▮▮ 82%</span></div>
-  <div class="papp res"><div class="ph">${LOYAL[s.chain]||s.chain}</div><p class="pk">RESERVATION CONFIRMED</p><b>${HOTELNM[s.chain]||s.chain} ${city}</b><div class="prow"><span>Guest</span><span>Dawn · from STL</span></div><div class="prow"><span>Airport</span><span>${s.dest}</span></div><div class="prow"><span>Check-in</span><span>Tue, 4:00 PM</span></div><div class="prow"><span>Check-out</span><span>${out}, 11:00 AM</span></div><div class="prow"><span>Nights</span><span>${s.nights}</span></div><div class="prow"><span>Conf #</span><span>${(s.chain.slice(0,2)+String(s.nights*7919+city.length*131)).toUpperCase()}</span></div></div>
+  <div class="papp res"><div class="ph">${LOYAL[s.chain]||s.chain}</div><p class="pk">RESERVATION CONFIRMED</p><b>${hotelName(s)}</b><div class="prow"><span>Guest</span><span>Dawn · from STL</span></div><div class="prow"><span>Check-in</span><span>Tue, 4:00 PM</span></div><div class="prow"><span>Check-out</span><span>${out}, 11:00 AM</span></div><div class="prow"><span>Nights</span><span>${s.nights}</span></div><div class="prow"><span>Conf #</span><span>${(s.chain.slice(0,2)+String(s.nights*7919+city.length*131)).toUpperCase()}</span></div></div>
   <div class="papp wx"><div class="ph">Weather · ${city}</div>${s.days.map(d=>`<div class="wxd"><span class="wd">${d.d}</span><span class="wi">${IC[d.c]}</span><span class="wc">${d.c}</span><span class="wt">H <b>${d.hi}°</b> · L ${d.lo}°</span></div>`).join('')}</div><div class="pnote"><span class="cc"></span><div><b>Candy Crush Saga</b><span>You've reached Level 3,200! Congrats on your achievement.</span></div><small>now</small></div></div>`}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const BASEC=[
@@ -448,7 +449,7 @@ const BASEC=[
 const ST=[
 {id:'pack',home:true,name:'Pack the Suitcase',blurb:'Dawn flies out for work. Pack for the trip.',
  vars:[['dest','Destination',()=>P(CODES)],['nights','Nights away',()=>I(1,4)],['chain','Hotel chain',()=>P(CHAINS)],['fc','Forecast there',()=>P(['Sunny','Rain','Snow'])]],
- conds:[c('the hotel is in Chicago',s=>s.dest=='ORD'),c('the hotel is in Denver',s=>s.dest=='DEN'),c('the hotel is in Boston',s=>s.dest=='BOS'),c('the hotel is a Marriott',s=>s.chain=='Marriott'),c('it snows any day of the trip',s=>s.days.some(d=>d.c=='Snow')),c('it rains on Tuesday',s=>s.days[0].c=='Rain'),c("it's below freezing any day",s=>s.days.some(d=>d.lo<32)),c("Tuesday's high is 70° or warmer",s=>s.days[0].hi>=70)],
+ conds:[c('the hotel is in Chicago',s=>s.dest=='ORD'),c('the hotel is in Denver',s=>s.dest=='DEN'),c('the hotel is in Boston',s=>s.dest=='BOS'),c('the hotel is a Marriott',s=>s.chain=='Marriott'),c('the hotel is by the Airport',s=>s.area=='Airport'),c('the hotel is Downtown',s=>s.area=='Downtown'),c('it snows any day of the trip',s=>s.days.some(d=>d.c=='Snow')),c('it rains on Tuesday',s=>s.days[0].c=='Rain'),c("it's below freezing any day",s=>s.days.some(d=>d.lo<32)),c("Tuesday's high is 70° or warmer",s=>s.days[0].hi>=70)],
 
  sts:[
   {n:'Clothes',fin:'Fold clothes',c:[
@@ -780,7 +781,7 @@ const say=t=>$('#dawnSays').innerHTML=`<b>Dawn:</b> ${t}`;
 const ov=html=>{$('#ovc').innerHTML=html;$('#ov').classList.remove('hide')};
 const unov=()=>$('#ov').classList.add('hide');
 const paintStrikes=()=>{};
-const newTrip=()=>({dest:P(CODES),chain:P(CHAINS),nights:P([1,2]),arr:P(['On time','Late','Very late'])});
+const newTrip=()=>({dest:P(CODES),chain:P(CHAINS),nights:P([1,2]),area:P(['Downtown','Airport','Convention Center','Midtown']),arr:P(['On time','Late','Very late'])});
 function newGame(n){G={code:newCode(n),i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=G.code;paintStrikes();$('#scoreEl').textContent=0}
 function pickN(){ov(`<h2>How many readers?</h2><p>Everyone except Dawn. Rule cards get split evenly among the readers.</p><div class="row">${[3,4,5,6,7].map(n=>`<button class="big pri" data-n="${n}">${n}</button>`).join('')}</div>`);
   $('#ovc').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{newGame(+b.dataset.n);lobby()})}
@@ -873,7 +874,7 @@ function startStage(){
   const sc=G.sched[G.i],st=ST[SI[sc.id]];
   const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn']),heidi:P(['Pouring the red','Already on the couch','Running late']),haily:P(['Bringing bourbon','Talking golf with Ryan','Raiding the snacks']),heidiS:P(['Picking the next song','Checking the water temp','Checking her emails from Brad']),hailyS:P(['Refilling drinks','Ordering crab rangoon','Inside eating a monster cookie']),ella:P(['Eating monster cookies','Playing with the dogs','Asking for one more cookie']),aubry:P(['Eating monster cookies','On her phone','Sneaking Kasha a cookie'])};
   for(const [k,,g] of st.vars)s[k]=g();
-  if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
+  if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.area=G.trip.area;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
   if(st.id=='gate'){s.from=P(['OMA','DEN','CLT','ATL','DFW','PHX','BOS','MSP','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
   if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,4)*3;s.os=s.bs+P([3,4,7,8,10,11,14]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
   if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
