@@ -555,11 +555,13 @@ const HH={
   bears:{l:'Bears last game',v:s=>s.bears,c:[c('the Bears lost last game',s=>s.bears=='Lost')]},
   eva:{l:'Eva',v:s=>s.eva,c:[c('Eva is barking',s=>s.eva=='Barking'),c('Eva is demanding belly rubs',s=>s.eva=='Demanding belly rubs')]},
   kasha:{l:'Kasha',v:s=>s.kasha,c:[c('Kasha is raiding the trash',s=>s.kasha=='Raiding the trash'),c('Kasha is staring at you',s=>s.kasha=='Staring at you')]},
+  heidi:{l:'Heidi',v:s=>s.who=='Just Ryan'?'Staying home tonight':s.heidi,c:[c('Heidi is running late',s=>s.who!='Just Ryan'&&s.heidi=='Running late'),c('Heidi is already on the couch',s=>s.who!='Just Ryan'&&s.heidi=='Already on the couch')]},
+  haily:{l:'Haily',v:s=>s.who=='Just Ryan'?'Staying home tonight':s.haily,c:[c('Haily is bringing bourbon',s=>s.who!='Just Ryan'&&s.haily=='Bringing bourbon'),c('Haily is raiding the snacks',s=>s.who!='Just Ryan'&&s.haily=='Raiding the snacks')]},
   luna:{l:'Luna',v:s=>s.luna,c:[c('Luna is carrying a slipper',s=>s.luna=='Carrying a slipper'),c('Luna is hiding',s=>s.luna=='Hiding')]}
 };
-const HHBY={pack:['ryan','kasha'],wine:['ryan','luna'],cookies:['tyler','kasha','eva'],karaoke:['ryan','evan'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
+const HHBY={pack:['ryan','kasha'],wine:['ryan','luna','heidi','haily'],cookies:['tyler','kasha','eva'],karaoke:['ryan','evan'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
 const sprSVG=sp=>{let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 ${sp.rows[0].length} ${sp.rows.length}">${h}</svg>`};
-const hhLook=(h,st,s)=>h=='ryan'?DC.looks[st.id=='karaoke'?'ryan_tub':'ryan_shirt']:h=='tyler'?(st.id=='bears2'&&s.tno?DC.jersey('tyler',s.tno):DC.looks.tyler_tee):h=='evan'?DC.looks.evan_golf:DC.dogs[h]||null;
+const hhLook=(h,st,s)=>h=='ryan'?DC.looks[st.id=='karaoke'?'ryan_tub':'ryan_shirt']:h=='tyler'?(st.id=='bears2'&&s.tno?DC.jersey('tyler',s.tno):DC.looks.tyler_tee):h=='evan'?DC.looks.evan_golf:h=='heidi'?DC.looks.heidi_wine:h=='haily'?DC.looks.haily_wine:DC.dogs[h]||null;
 const hhRow=(h,st,s)=>{const sp=hhLook(h,st,s);return `<dt class="hhdt"><span class="hhi">${sp?sprSVG(sp):''}</span>${HH[h].l}</dt><dd class="hhdd">${HH[h].v(s)}</dd>`};
 const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)];
 const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
@@ -799,7 +801,7 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;
   $('#vars').innerHTML=st.vars.map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('')+((HHBY[st.id]||[]).length?'<hr>'+HHBY[st.id].map(h=>hhRow(h,st,s)).join(''):'');}
 function startStage(){
   const sc=G.sched[G.i],st=ST[SI[sc.id]];
-  const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn'])};
+  const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn']),heidi:P(['Pouring the red','Already on the couch','Running late']),haily:P(['Bringing bourbon','Talking golf with Ryan','Raiding the snacks'])};
   for(const [k,,g] of st.vars)s[k]=g();
   if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack')s.dest=G.trip.dest}
   if(st.id=='gate'){s.from=P(['OMA','DEN','CLT','ATL','DFW','PHX','BOS','MSP','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
