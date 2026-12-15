@@ -236,7 +236,7 @@ body:not(.tv) #famWrap{display:none}
 .t-loan{background:#f4f7fb!important;color:#14213d;font-family:Georgia,serif}
 .t-loan .loanhd{text-align:center;border-bottom:3px double #14213d;padding:4px 0 6px}.t-loan .loanhd small{display:block;letter-spacing:2px;font-size:11px}.t-loan .loanhd b{font-size:18px}
 .t-loan .loanhd.am{margin-top:8px}
-body.tv .t-loan.wide .doc{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.amort.big th,.amort.big td{font-size:15px;padding:5px 8px;text-align:center}
 body.tv .t-contract .sig{display:inline-block;margin-right:14px}
 .amnote{font-size:10px;line-height:1.35;margin:4px 12px 10px;color:#44506a}
 .amort{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}.amort th,.amort td{border:1px solid #c5cfdd;padding:2px 4px;text-align:right}.amort th{background:#dfe7f2}.amort td:first-child,.amort th:first-child{text-align:center}
@@ -666,13 +666,12 @@ function esopNums(s){const shares=100000,price=s.val*1e6/shares,bought=Math.roun
   return {shares,price,bought,total,outPay:out.pay,pay:ins.pay,rows:ins.rows,rel}}
 function spaHTML(s){const N=esopNums(s),co=`${s.owner.split(' ')[0]}'s ${s.biz} Co.`;
   const L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
-  return `<div class="doc">${L('Seller',s.owner)}${L('Company',co)}${L('Employees',s.emp)}${L('Buyer','ESOP Trust · Dawn, TI-Trust, Trustee')}${L('Company valuation',usd(s.val*1e6))}${L('Shares purchased',`${N.bought.toLocaleString('en-US')} of ${N.shares.toLocaleString('en-US')} (${s.pct}%)`)}${L('Price per share',usd(N.price))}${L('Total purchase price',usd(N.total))}<p class="sig">x ________________ ${s.owner}, Seller</p><p class="sig">x ________________ Dawn, Trustee</p></div>`}
-function outsideHTML(s){const N=esopNums(s),co=`${s.owner.split(' ')[0]}'s ${s.biz} Co.`,L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
-  return `<div class="loanhd"><small>OUTSIDE LOAN · ${s.src=='Bank'?'BANK LOAN AGREEMENT':'SELLER PROMISSORY NOTE'}</small><b>${s.src=='Bank'?s.bank:s.owner+', Lender'}</b></div><div class="doc">${L('Borrower',co)}${L('Principal',usd(N.total))}${L('Interest rate',s.rate+'%')}${L('Term',s.term+' years')}${L('Annual payment',usd(N.outPay))}</div>`}
-function loanHTML(s){const N=esopNums(s),co=`${s.owner.split(' ')[0]}'s ${s.biz} Co.`,L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`,n=v=>Math.round(v).toLocaleString('en-US');
-  const show=N.rows.length<=8?N.rows:[...N.rows.slice(0,4),null,...N.rows.slice(-2)];
-  return `<div class="loanhd"><small>INSIDE LOAN · ESOP LOAN AGREEMENT</small><b>${co} → ESOP Trust</b></div><div class="doc">${L('Lender',co)}${L('Borrower','ESOP Trust')}${L('Principal',usd(N.total))}${L('Interest rate',s.irate+'%')}${L('Term',s.iterm+' years')}${L('Annual payment',usd(N.pay))}${L('Shares in suspense at closing',n(N.bought))}</div>
-  <div class="loanhd am"><small>AMORTIZATION SCHEDULE · INSIDE LOAN</small></div><table class="amort"><tr><th>Yr</th><th>Payment*</th><th>Interest</th><th>Principal</th><th>Balance</th><th>Shares released</th><th>In suspense</th></tr>${show.map(r=>r?`<tr><td>${r.y}</td><td>${usd(N.pay)}</td><td>${usd(r.int)}</td><td>${usd(r.pr)}</td><td>${usd(r.bal)}</td><td>${n(r.rel)}</td><td>${n(r.susp)}</td></tr>`:'<tr><td colspan="7">⋮</td></tr>').join('')}</table><p class="amnote">*Each year the company contributes this amount to the ESOP Trust, and the Trust pays it straight back to the company. Shares are released from suspense to employee accounts in proportion to the payments made.</p>`}
+  return `<div class="doc">${L('Seller',s.owner)}${L('Company',co)}${L('Employees',s.emp)}${L('Valuation',usd(s.val*1e6))}${L('ESOP buys',s.pct+'% · '+N.bought.toLocaleString('en-US')+' shares')}${L('Price',usd(N.total))}</div>`}
+function outsideHTML(s){const L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
+  return `<div class="loanhd"><small>OUTSIDE LOAN</small><b>${s.src=='Bank'?s.bank:'Seller Note · '+s.owner}</b></div><div class="doc">${L('Rate',s.rate+'%')}${L('Term',s.term+' yrs')}</div>`}
+function loanHTML(s){const N=esopNums(s),n=v=>Math.round(v).toLocaleString('en-US'),k=v=>'$'+(v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1e3)+'K');
+  const R=N.rows,show=[R[0],R[1],null,R[R.length-1]];
+  return `<div class="loanhd"><small>INSIDE LOAN · COMPANY → ESOP TRUST</small><b>${s.irate}% · ${s.iterm} years</b></div><table class="amort big"><tr><th>Year</th><th>Payment</th><th>Balance</th><th>Shares released</th><th>Left in suspense</th></tr>${show.map(r=>r?`<tr><td>${r.y}</td><td>${k(N.pay)}</td><td>${r.bal?k(r.bal):'$0'}</td><td>${n(r.rel)}</td><td>${n(r.susp)}</td></tr>`:'<tr><td colspan="5">⋮</td></tr>').join('')}</table>`}
 const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)].filter(x=>!(st.id=='karaoke'&&/buying bourbon/.test(x.t)));
 const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
 const SI=Object.fromEntries(ST.map((s,i)=>[s.id,i]));
