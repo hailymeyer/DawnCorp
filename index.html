@@ -23,6 +23,13 @@ body.tv #famWrap h3{font-size:24px;margin:0 0 8px}body.tv #famWrap .famgrid+h3,b
 body.tv .famgrid.three{grid-template-columns:1fr 1fr 1fr}body.tv .famgrid.three .famcard{flex-direction:column;text-align:center;gap:2px;padding:6px}body.tv .famgrid.three .famcard b{font-size:19px}body.tv .famgrid.three .famcard span{font-size:15px}body.tv .famgrid.three .hhi,body.tv .famgrid.three .jcard .hhi{width:56px;height:60px}body.tv .famgrid.three .hhi svg{height:56px;max-height:56px}body.tv .famgrid.two .famcard{flex-direction:row;text-align:left;gap:8px;padding:6px 8px}body.tv .famgrid.two .hhi{width:44px;height:58px;flex:none}body.tv .famgrid.two .hhi svg{height:54px;max-height:54px;max-width:44px}body.tv .famgrid.two .famcard span{font-size:15px;line-height:1.2}body.tv .famgrid.two .famcard b{font-size:18px}
 .t-wl,.t-room{background:none;box-shadow:none!important}.t-wl .hd,.t-wl dl,.t-room .hd,.t-room dl{display:none!important}.t-wl svg,.t-room svg{display:block;width:100%}body.tv #passWrap>.sb.t-wl{flex:0 0 250px}body.tv #passWrap>.sb.t-room{flex:0 0 275px}body.tv .board #passWrap .t-wl{overflow:visible}
 </style>
+<script>
+// Written the old way on purpose so any iPad can run it: missing helpers, and an on-screen note if something breaks
+function nz(a,b){return a===null||a===undefined?b:a}
+if(!Array.prototype.flatMap)Array.prototype.flatMap=function(f){return [].concat.apply([],this.map(f))};
+if(!Object.fromEntries)Object.fromEntries=function(e){var o={};e.forEach(function(x){o[x[0]]=x[1]});return o};
+window.onerror=function(m,u,l){var d=document.getElementById('oops');if(!d){d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b00020;color:#fff;font:14px sans-serif;padding:10px';d.onclick=function(){d.parentNode.removeChild(d)};(document.body||document.documentElement).appendChild(d)}d.innerHTML='';d.appendChild(document.createTextNode('Something broke on this device: '+m+' (line '+l+'). Tap to close.'))};
+</script>
 </head>
 <body>
 
@@ -65,7 +72,7 @@ body.tv .famgrid.three{grid-template-columns:1fr 1fr 1fr}body.tv .famgrid.three 
 </section>
 <style>
 #home.eotw{position:relative;min-height:100vh;overflow:hidden;background:#f26a21;color:#0b1a33;display:flex;align-items:center;justify-content:center;gap:5.5vw;padding:4vh 7vw;box-sizing:border-box}
-.eo-rays{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 28% 50%,rgba(255,255,255,.10) 0 10deg,transparent 10deg 20deg)}
+.eo-rays{position:absolute;top:0;right:0;bottom:0;left:0;background:repeating-conic-gradient(from 0deg at 28% 50%,rgba(255,255,255,.10) 0 10deg,transparent 10deg 20deg)}
 .eo-badge{position:relative;display:flex;flex-direction:column;align-items:center;flex:none;animation:eoswing 3s ease-in-out infinite;transform-origin:50% 0}
 @keyframes eoswing{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
 .eo-strap{width:40px;height:16vh;background:#0b1a33;margin-bottom:-6px}
@@ -302,14 +309,14 @@ body.tv .t-contract .sig{display:inline-block;margin-right:14px}
 .zones span{text-align:center}
 .fin{margin-top:auto;background:var(--but);color:#1b1300}
 .serve{width:100%;margin-top:14px;font-size:24px;padding:16px;font-family:"Bowlby One";font-weight:400}
-.ov{position:fixed;inset:0;background:rgba(5,12,26,.9);display:grid;place-items:center;padding:16px;z-index:5}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(5,12,26,.9);display:grid;place-items:center;padding:16px;z-index:5}
 .ovc{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px;width:min(620px,100%);max-height:92vh;overflow:auto;text-align:center}
 .ovc h2{font-size:34px;color:var(--or);margin-bottom:8px}
 .res{list-style:none;padding:0;margin:14px 0;text-align:start}
 .res li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .res .y{color:var(--ok);font-weight:900;text-align:end}.res .n{color:var(--bad);font-weight:900;text-align:end}
 .codeShow{font-family:"Bowlby One";font-size:clamp(64px,14vw,120px);color:var(--but);letter-spacing:.12em;line-height:1}
-.evbox{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(242,106,33,.35);z-index:4}
+.evbox{position:fixed;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;padding:16px;background:rgba(242,106,33,.35);z-index:4}
 .evc{background:var(--but);color:#1b1300;border-radius:22px;padding:22px;width:min(540px,100%);text-align:center;box-shadow:0 10px 0 #a68300;animation:shake .5s}
 .evc h2{font-size:30px;margin-bottom:6px}
 .evc button{background:#0b1a33;color:#fff;font-size:18px;padding:12px 18px}
@@ -391,7 +398,7 @@ body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 #dBark button{flex:1;font-size:18px}
 #dWait{text-align:center;padding:40px 10px}
 #dWait h2{font-size:30px;color:var(--or);margin:10px 0}
-.cutv{position:fixed;inset:0;background:#000;z-index:9;display:grid;place-items:center}
+.cutv{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;z-index:9;display:grid;place-items:center}
 .cutv video{width:100vw;height:100vh;object-fit:contain;background:#000}
 .cutv small{position:fixed;bottom:12px;right:16px;color:#777;font-weight:700}
 .hhdt{display:flex;align-items:center;gap:8px}.hhdd{align-self:center}
@@ -399,8 +406,8 @@ body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .hhi svg{max-width:40px;max-height:40px;width:auto;height:40px;shape-rendering:crispEdges}
 .evspr{display:flex;justify-content:center;margin:0 auto 6px;animation:shake .5s infinite}.evspr svg{height:96px;width:auto;shape-rendering:crispEdges}
 @font-face{font-family:'PS2P';src:url(assets/ps2p.woff2) format('woff2');font-display:block}
-.introv{position:fixed;inset:0;z-index:9;background:radial-gradient(ellipse at 50% 35%,#24406f 0%,#0b1a33 60%,#050b18 100%);overflow:hidden;font-family:'PS2P',monospace;color:#fff}
-.introv:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px);pointer-events:none}
+.introv{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;background:radial-gradient(ellipse at 50% 35%,#24406f 0%,#0b1a33 60%,#050b18 100%);overflow:hidden;font-family:'PS2P',monospace;color:#fff}
+.introv:after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px);pointer-events:none}
 .introv .ilogo{position:absolute;top:5vh;left:0;right:0;text-align:center;font-size:5.2vw;color:#f26a21;text-shadow:.4vw .4vw 0 #000,0 0 2vw rgba(255,180,60,.5);letter-spacing:.3vw}
 .introv .ilogo span{color:#ffd23f}
 .introv .istage{position:absolute;left:0;right:0;bottom:30vh;display:flex;align-items:flex-end;justify-content:center;gap:2.2vw}
@@ -1264,12 +1271,12 @@ if(FIREBASE_CONFIG&&window.firebase){
   const fire=()=>subs.slice().forEach(f=>f());
   const save=()=>{localStorage[LS]=JSON.stringify(DB);if(bc)bc.postMessage(1);setTimeout(fire,0)};
   if(bc)bc.onmessage=()=>{load();fire()};addEventListener('storage',e=>{if(e.key==LS){load();fire()}});
-  NET={get:p=>{load();return Promise.resolve(getP(ps(p))??null)},
+  NET={get:p=>{load();return Promise.resolve(nz(getP(ps(p)),null))},
     set:(p,v)=>{load();setP(ps(p),v);save();return Promise.resolve()},
     update:(p,v)=>{load();for(const k in v)setP(ps(p).concat(ps(k)),v[k]);save();return Promise.resolve()},
     push:(p,v)=>{load();setP(ps(p).concat(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),v);save();return Promise.resolve()},
     remove:p=>{load();setP(ps(p),null);save();return Promise.resolve()},
-    on:(p,cb)=>{let last;const f=()=>{const v=JSON.stringify(getP(ps(p))??null);if(v!==last){last=v;cb(JSON.parse(v))}};subs.push(f);setTimeout(f,0);return()=>subs.splice(subs.indexOf(f),1)},
+    on:(p,cb)=>{let last;const f=()=>{const v=JSON.stringify(nz(getP(ps(p)),null));if(v!==last){last=v;cb(JSON.parse(v))}};subs.push(f);setTimeout(f,0);return()=>subs.splice(subs.indexOf(f),1)},
     onChild:(p,cb)=>{const seen={};const f=()=>{const o=getP(ps(p))||{};for(const k of Object.keys(o).sort())if(!seen[k]){seen[k]=1;cb(k,o[k])}};subs.push(f);setTimeout(f,0)},
     claim:(p,v)=>{load();const c=getP(ps(p));if(c&&c.dev!=v.dev)return Promise.resolve(false);setP(ps(p),v);save();return Promise.resolve(true)}};
 }
@@ -1440,7 +1447,7 @@ function dawnPaint(){
   if(v.stageKey!==DKEY){DKEY=v.stageKey;const i=+DKEY.split('-')[0];DST=ST[SI[schedule()[i].id]];stopDM();
     $('#dStage').textContent=DST.name;
     $('#dStations').innerHTML=DST.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="dfin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');scrollTo(0,0)}
-  $('#dTimer').textContent=v.t??'';$('#dTimer').classList.toggle('low',(v.t??99)<=20);
+  $('#dTimer').textContent=nz(v.t,'');$('#dTimer').classList.toggle('low',nz(v.t,99)<=20);
   if(v.ev){if(PV.evShown!==v.ev.id){PV.evShown=v.ev.id;const sn=EVSFX[v.ev.who]||'chime';if(sn=='ring')SFX.loop('ring',2000);else if(sn=='bark')SFX.loop('bark',1400);else SFX.play(sn);if(navigator.vibrate)navigator.vibrate([200,100,200]);$('#evc').innerHTML=`${evSprite(v.ev.who)}<h2>${v.ev.title}</h2><p>${v.ev.sub||''}</p><div class="row">${v.ev.opts.map(o=>`<button data-pa="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;$('#evbox').classList.remove('hide')}}else{$('#evbox').classList.add('hide');if(PV.evShown!=null&&!v.bark)SFX.stopLoop()}
   $('#dBark').classList.toggle('hide',!v.bark||!!v.ev);if(v.bark&&!v.ev&&PV.barkShown!==v.bark.id){PV.barkShown=v.bark.id;SFX.loop('bark',1400);if(navigator.vibrate)navigator.vibrate(150)}if(!v.bark&&!v.ev&&PV.barkShown!=null){PV.barkShown=null;SFX.stopLoop()}$('#dEvaFood').textContent=(v.bark&&v.bark.food)||'';$('#dEvaFood').classList.toggle('hide',!(v.bark&&v.bark.food));
 }
