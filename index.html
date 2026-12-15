@@ -841,6 +841,8 @@ const cleanCode=()=>$('#codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(0)$('#codeIn').addEventListener('input',()=>{const c=cleanCode(),n=/^[A-Z]{3}[3-7]$/.test(c)?+c[3]:0,cur=$('#meIn').value;
   if(n){$('#meIn').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">Reader ${i+1}</option>`).join('');$('#meIn').value=Math.min(+cur,n);$('#nInfo').textContent=`${n} readers in this game.`}else $('#nInfo').textContent=''});
 $('#openManual').onclick=()=>joinRoom();
+// the keyboard's Return key works too, since it can cover the Next button on an iPad
+$('#codeIn').addEventListener('keydown',e=>{if(e.key=='Enter'||e.keyCode==13){e.preventDefault();e.target.blur();joinRoom()}});
 if(0)$('#openManual').onclick=()=>{
   const code=cleanCode();
   if(!/^[A-Z]{3}[3-7]$/.test(code)){$('#joinErr').textContent='Room codes are 3 letters and a number, like ABC5.';return}
@@ -1399,7 +1401,9 @@ async function joinRoom(){
   const code=cleanCode();
   if(!/^[A-Z]{4}$/.test(code)){$('#joinErr').textContent='Room codes are 4 letters, like ABCD.';return}
   $('#joinErr').textContent='Checking…';
-  const meta=await NET.get(`rooms/${code}/meta`);
+  let meta;
+  try{meta=await Promise.race([NET.get(`rooms/${code}/meta`),new Promise((ok,no)=>setTimeout(()=>no(new Error('no answer after 10 seconds')),10000))])}
+  catch(e){$('#joinErr').textContent="Couldn't reach the game ("+e.message+"). Check the Wi-Fi and tap Next again.";return}
   if(!meta){$('#joinErr').textContent=LOCAL?'No room with that code. (Local test mode: phones can only join a TV in another tab on this same device.)':'No room with that code. Check the TV.';return}
   $('#joinErr').textContent='';CODE=code;$('#jCode').textContent=code;$('#joinStep1').classList.add('hide');$('#joinStep2').classList.remove('hide');
   NET.on(room('meta/readers'),r=>{READERS=r});
