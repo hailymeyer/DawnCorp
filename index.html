@@ -259,6 +259,10 @@ body.tv .t-contract .sig{display:inline-block;margin-right:14px}
 .fone .song{font-weight:900;font-size:19px;line-height:1.2}.fone .who{font-weight:700;font-size:16px;color:#b3b3b3}.fone .bar{height:5px;border-radius:3px;background:#444}.fone .bar i{display:block;width:40%;height:100%;border-radius:3px;background:#1ed760}
 .fone .btns{display:flex;justify-content:center;align-items:center;gap:18px;font-size:24px}.fone .btns span{background:#fff;color:#000;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px}
 .wx{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:4px 12px;background:linear-gradient(160deg,#1c3566,#2b4f8f);border-radius:20px;padding:12px 16px}.wx .wh{grid-column:1/-1;font-size:11px;font-weight:900;letter-spacing:.16em;color:#b9c8ec}.wx svg{width:84px}.wx .ot{font-family:"Bowlby One";font-size:44px}.wx dl{grid-column:1/-1;display:flex!important;flex-direction:column;gap:2px;margin:0;font-size:17px}.wx dl div{display:flex;justify-content:space-between}.wx dt{color:#b9c8ec;font-weight:700}.wx dd{margin:0;font-weight:900;text-align:right}
+.kit{display:grid;grid-template-columns:400px 1fr;gap:14px;width:100%;align-items:start}.kit .fridge{width:100%;display:block}.kside{display:flex;flex-direction:column;gap:14px}
+.pre{background:#0b1a33;border:8px solid #05070c;border-radius:14px;text-align:center;color:#fff;padding-bottom:10px}.pre .ph1{background:#f26a21;color:#0b1a33;font-weight:900;letter-spacing:.12em;padding:6px;font-size:14px}
+.pre .tm b{display:block;font-family:"Bowlby One";font-weight:400;font-size:28px;margin-top:8px}.pre .tm span{font-weight:900;font-size:24px;color:#ffd23f}.pre .vs{font-weight:900;color:#8fa0c4;font-size:18px}.pre .wh1{margin:10px 16px 0;border-top:2px solid #2a3a63;padding-top:8px;font-weight:900;letter-spacing:.16em}
+.ord{background:#2f6b3a;color:#fff;border-radius:12px;padding:12px 14px;font-family:monospace}.ord small,.ord b,.ord span{display:block}.ord b{font-size:21px;margin:4px 0}.ord span{font-size:13px}
 .t-neon{background:#12001f;color:#ffd6ff}.t-neon .hd b{color:#ff4fd8;text-shadow:0 0 8px #ff4fd8,0 0 18px #ff4fd8}.t-neon .hd small{color:#7af7ff;text-shadow:0 0 6px #7af7ff}
 .t-ticket{background:#eaf6e3;color:#1b2a1b;font-family:"Courier New",monospace}.t-ticket .hd{background:#2f6b3a;color:#fff}.t-ticket .hd b{font-family:"Courier New",monospace;font-weight:900}
 .t-score{background:#111;color:#ffb000}.bulbboard .sc{justify-content:space-between;padding:4px 6px}.bulbboard{background:#0d0d0d;border:6px solid #c9a227;border-radius:10px;padding:6px 4px;box-shadow:inset 0 0 0 3px #222}.bb-top{font-weight:900;letter-spacing:.14em;font-size:11px;color:#fff;margin-bottom:4px}.t-score .sc span{font-family:Impact,'Bowlby One';letter-spacing:.06em;margin-top:4px}.bb-mid{font-size:10px;font-weight:900;color:#ffd23f;letter-spacing:.1em;text-align:center}.t-score .hd{background:#1b1b1b;padding:10px;text-align:center;border-bottom:4px solid #f26a21}.t-score .sc{display:flex;justify-content:space-around;align-items:center;font-family:"Bowlby One";font-size:34px;padding:6px 0}.t-score .sc span{font-size:13px;font-family:Nunito;font-weight:900;display:block;color:#fff;letter-spacing:.1em}
@@ -584,19 +588,25 @@ const ST=[
   {n:'Vibe',fin:'Set the mood',c:[
     {k:'snack',l:'Snack',t:'seg',o:['Cheese board','Popcorn','Nothing']},
     {k:'music',l:"What's on TV",t:'seg',o:SHOWS,fixed:s=>s.show,fixedT:'Ask Dawn what is showing on the TV. Tap that <b>show</b>.'}]}]},
-{id:'breakfast',home:true,food:'Toss her a bacon bit',name:"Tyler's Breakfast",blurb:'Half a pound of bacon, biscuits and eggs. Tyler is waiting.',
- vars:[['pkg','Bacon package',()=>P(['Regular','Thick-cut','Turkey'])],['can','Biscuit can',()=>P(['Blue','Red','Gold'])],['carton','Eggs in carton',()=>I(2,12)]],
- conds:[c('the bacon is Thick-cut',s=>s.pkg=='Thick-cut'),c('the biscuit can is Blue',s=>s.can=='Blue'),c('there are 10 or more eggs in the carton',s=>s.carton>=10),c('the bacon is Turkey',s=>s.pkg=='Turkey'),c('the biscuit can is Gold',s=>s.can=='Gold'),c('there are 6 or fewer eggs in the carton',s=>s.carton<=6)],
+{id:'breakfast',home:true,food:'Toss her a bacon bit',name:"Tyler's Breakfast",blurb:'Bacon, sausage, biscuits and eggs. Tyler is waiting.',
+ vars:[['pkg','Bacon package',()=>P(['Regular','Thick-cut','Turkey'])],['can','Biscuit can',()=>P(['Blue','Red','Gold'])],['carton','Eggs in carton',()=>I(2,12)],['saus','Sausage',()=>P(['Links','Patties'])],['milk','Milk',()=>P(['Full','Half','Almost empty'])],['juice','Juice',()=>P(['Full','Half','Almost empty'])],['opp','Bears play',()=>G.game.opp],['home','Where',()=>G.game.home?'Home':'Away'],['brec','Bears record',()=>G.game.w+'–'+(13-G.game.w)],['orec','Their record',()=>G.game.o+'–'+(13-G.game.o)],['better','Better record',()=>G.game.w>G.game.o?'Bears':'Them']],
+ conds:[c('the bacon is Thick-cut',s=>s.pkg=='Thick-cut'),c('the biscuit can is Blue',s=>s.can=='Blue'),c('there are 10 or more eggs in the carton',s=>s.carton>=10),c('the bacon is Turkey',s=>s.pkg=='Turkey'),c('the biscuit can is Gold',s=>s.can=='Gold'),c('there are 6 or fewer eggs in the carton',s=>s.carton<=6),
+  c('the sausage is Links',s=>s.saus=='Links'),c('the sausage is Patties',s=>s.saus=='Patties'),c('the milk is Almost empty',s=>s.milk=='Almost empty'),c('the juice is Almost empty',s=>s.juice=='Almost empty'),
+  c('the Bears are playing at home',s=>s.home=='Home'),c('the Bears are playing away',s=>s.home=='Away'),c('the Bears have the better record',s=>s.better=='Bears'),c("they're playing the Packers",s=>s.opp=='Packers')],
  sts:[
   {n:'Bacon',c:[
-    {k:'strips',l:'Strips',t:'num',fx:[{t:'Regular 8 · Thick-cut 6 · Turkey 10',f:s=>({Regular:8,'Thick-cut':6,Turkey:10})[s.pkg]}]},
+    {k:'strips',l:'Strips',t:'num',fx:[{t:'Regular 8 · Thick-cut 6 · Turkey 10, plus 2 if the Bears have the better record',f:s=>({Regular:8,'Thick-cut':6,Turkey:10})[s.pkg]+(s.better=='Bears'?2:0)}]},
     {k:'done',l:'Doneness',t:'meter',z:['Floppy','Chewy','Crispy','Extra crispy','Burnt'],go:'Start frying',stop:'Pull bacon'}]},
   {n:'Biscuits',fin:'Bake biscuits',c:[
     {k:'biscuits',l:'Biscuits',t:'num',fx:[{t:'strips ÷ 2, rounded up',rel:'strips',f:(s,A)=>up(A.strips/2)},{t:'strips − 2',rel:'strips',f:(s,A)=>Math.max(1,A.strips-2)},{t:'strips ÷ 3 (rounded up), plus 2',rel:'strips',f:(s,A)=>up(A.strips/3)+2}]},
     {k:'temp',l:'Oven',t:'seg',o:['350°','375°','400°','425°']}]},
   {n:'Eggs',fin:'Cook eggs',c:[
     {k:'eggs',l:'Eggs',t:'num',fx:[{t:'biscuits − 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(Math.max(1,A.biscuits-1),s.carton)},{t:'the same as the biscuits (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits,s.carton)},{t:'biscuits + 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits+1,s.carton)}]},
-    {k:'style',l:'Style',t:'seg',o:['Scrambled','Over easy','Sunny side up','Fried hard']}]},
+    {k:'style',l:'Style',t:'seg',o:['Scrambled','Over easy','Sunny side up','Fried hard']},
+    {k:'drink',l:'Pour Tyler',t:'seg',o:['Milk','Orange juice','Water']}]},
+  {n:'Sausage',fin:'Cook sausage',c:[
+    {k:'saus2',l:'Sausages',t:'num',fx:[{t:'4 if Links, 3 if Patties',f:s=>s.saus=='Links'?4:3},{t:'eggs + 1',rel:'eggs',f:(s,A)=>A.eggs+1},{t:'biscuits − 1 (at least 1)',rel:'biscuits',f:(s,A)=>Math.max(1,A.biscuits-1)}]},
+    {k:'brown',l:'Cook them',t:'seg',o:['Light','Golden','Extra brown']}]},
   {n:'The Dogs',fin:'Feed the dogs',c:[
     {k:'eva',l:'Eva gets',t:'seg',o:['A bacon bit','A biscuit crumb','Belly rubs instead','Nothing']},
     {k:'kasha',l:'Kasha gets',t:'seg',o:['A bacon bit','Scrambled egg','A stern look','Nothing']},
@@ -629,8 +639,8 @@ const ST=[
     {k:'hat',l:'Hat',t:'seg',o:['Beanie','Bears stocking cap','No hat']},
     {k:'supp',l:'Supplements',t:'seg',o:['Gummies','Cones','Small cardboard tubes']}]}]},
 {id:'bears',home:true,food:'Toss her a bite of brat',name:'Bears Game: 1st Half',blurb:'Sunday. Bears. Every superstition matters. Brandy is on her way.',
- vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>I(0,8)*3],['os','Opponent halftime score',()=>I(0,8)*3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
- conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Ryan is wearing a White jersey",s=>s.rcol=='White'),c("Tyler is wearing an Orange jersey",s=>s.tcol=='Orange'),c("Ryan and Tyler are wearing the same color",s=>s.rcol==s.tcol),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
+ vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>G.game.opp],['bs','Bears halftime score',()=>I(0,8)*3],['os','Opponent halftime score',()=>I(0,8)*3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
+ conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Ryan is wearing a White jersey",s=>s.rcol=='White'),c("Tyler is wearing an Orange jersey",s=>s.tcol=='Orange'),c("Ryan and Tyler are wearing the same color",s=>s.rcol==s.tcol),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at the game",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at the game",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
  sts:[
   {n:'Gear',fin:'Suit up',c:[
     {k:'rname',l:"Whose jersey is Ryan wearing?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.rno]},
@@ -644,8 +654,8 @@ const ST=[
     {k:'seat',l:'Seat',t:'seg',o:['Couch left','Couch right','Standing',"Hallway (can't watch)"]},
     {k:'yell',l:'Times to yell at the TV',t:'num',fx:[{t:'beers on ice − 1',rel:'beers',f:(s,A)=>Math.max(0,A.beers-1)},{t:'beers on ice + 2',rel:'beers',f:(s,A)=>A.beers+2},{t:'beers on ice × 2',rel:'beers',f:(s,A)=>A.beers*2}]}]}]},
 {id:'bears2',home:true,food:'Toss her a bite of brat',name:'Bears Game: 2nd Half',blurb:'Down at the half. Brandy is gone. New jerseys. Do NOT jinx this.',
- vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>P(['Packers','Vikings','Lions','Cowboys'])],['bs','Bears halftime score',()=>0],['os','Opponent halftime score',()=>3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
- conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Ryan is wearing a White jersey",s=>s.rcol=='White'),c("Tyler is wearing an Orange jersey",s=>s.tcol=='Orange'),c("Ryan and Tyler are wearing the same color",s=>s.rcol==s.tcol),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at Soldier Field",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at Soldier Field",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
+ vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>G.game.opp],['bs','Bears halftime score',()=>0],['os','Opponent halftime score',()=>3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
+ conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Ryan is wearing a White jersey",s=>s.rcol=='White'),c("Tyler is wearing an Orange jersey",s=>s.tcol=='Orange'),c("Ryan and Tyler are wearing the same color",s=>s.rcol==s.tcol),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at the game",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at the game",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
  sts:[
   {n:'Superstition',fin:'Lock in the luck',c:[
     {k:'rname2',l:"Whose jersey is Ryan wearing NOW?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.rno]},
@@ -725,7 +735,7 @@ function table(seed,pool,opts,must){
 }
 const RC={};
 // What is on each day's screen, one pattern per extra document; anything unmatched is the first document
-const DOCS={karaoke:[/phone is playing|station/,/snowing|raining|outside|sky/],gate:[/status|Delayed|PreCheck|concourse/],pack:[/snows|rains|freezing|high is/],esop:[/bank|seller note/,/ESOP loan|shares are released/],hotel:[/door|room /,/ticket/],evan:[/golf|pars|nine/],bears:[/wearing|jersey/],bears2:[/wearing|jersey/]};
+const DOCS={breakfast:[/Bears|they're playing/],karaoke:[/phone is playing|station/,/snowing|raining|outside|sky/],gate:[/status|Delayed|PreCheck|concourse/],pack:[/snows|rains|freezing|high is/],esop:[/bank|seller note/,/ESOP loan|shares are released/],hotel:[/door|room /,/ticket/],evan:[/golf|pars|nine/],bears:[/wearing|jersey/],bears2:[/wearing|jersey/]};
 function groupsOf(st){const x=DOCS[st.id]||[];
   return [st.conds.filter(c=>!x.some(r=>r.test(c.t))),...x.map(r=>st.conds.filter(c=>r.test(c.t))),poolOf(st).filter(c=>!st.conds.includes(c))]}
 function rulesFor(code,st){
@@ -875,8 +885,10 @@ const say=t=>$('#dawnSays').innerHTML=`<b>Dawn:</b> ${t}`;
 const ov=html=>{$('#ovc').innerHTML=html;$('#ov').classList.remove('hide')};
 const unov=()=>$('#ov').classList.add('hide');
 const paintStrikes=()=>{};
+const newMatch=()=>{const w=I(3,11);let o;do{o=I(3,11)}while(o==w);return {opp:P(['Packers','Vikings','Lions','Cowboys']),home:Math.random()<.5,w,o}};
+const venue=()=>G.game.home?'SOLDIER FIELD':'AT THE '+G.game.opp.toUpperCase();
 const newTrip=()=>({dest:P(CODES),chain:P(CHAINS),nights:P([1,2]),area:P(['Downtown','Airport','Convention Center','Midtown']),arr:P(['On time','Late','Very late'])});
-function newGame(n){G={code:newCode(n),i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=G.code;paintStrikes();$('#scoreEl').textContent=0}
+function newGame(n){G={code:newCode(n),i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip(),game:newMatch()};$('#codeBig').textContent=G.code;paintStrikes();$('#scoreEl').textContent=0}
 function pickN(){ov(`<h2>How many readers?</h2><p>Everyone except Dawn. Rule cards get split evenly among the readers.</p><div class="row">${[3,4,5,6,7].map(n=>`<button class="big pri" data-n="${n}">${n}</button>`).join('')}</div>`);
   $('#ovc').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{newGame(+b.dataset.n);lobby()})}
 $('#hostBtn').onclick=()=>hostTV();
@@ -888,7 +900,7 @@ function intro(){
   if(G.cutFor!==G.i+1){G.cutFor=G.i+1;const nx=G.sched[G.i+1];return playCut(CUT(nx.id),intro)}
   G.i++;const sc=G.sched[G.i],st=ST[SI[sc.id]];
   if(sc.id=='bears2'&&!G.halftimeShown){G.halftimeShown=true;G.i--;const h=G.h1;
-    ov(`<p style="color:var(--but);font-weight:900;margin:0">Halftime</p><div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(h.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF</div><div>${bulbs(h.os,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>The Bears are losing.</h2><p><b>Dawn:</b> Brandy. You're bad luck. OUT.</p><p>Brandy has been kicked out. Ryan and Tyler are changing into different jerseys for luck. Check the couch before you answer the jersey questions.</p><p style="font-weight:900">The 2nd half decides the game. Dawn's two jersey answers decide if the Bears win.</p><div class="row"><button class="big pri" id="goHalf">Second half</button></div>`);
+    ov(`<p style="color:var(--but);font-weight:900;margin:0">Halftime</p><div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">${venue()} · HALFTIME</div><div class="sc"><div>${bulbs(h.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF</div><div>${bulbs(h.os,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>The Bears are losing.</h2><p><b>Dawn:</b> Brandy. You're bad luck. OUT.</p><p>Brandy has been kicked out. Ryan and Tyler are changing into different jerseys for luck. Check the couch before you answer the jersey questions.</p><p style="font-weight:900">The 2nd half decides the game. Dawn's two jersey answers decide if the Bears win.</p><div class="row"><button class="big pri" id="goHalf">Second half</button></div>`);
     $('#goHalf').onclick=intro;TVpub({phase:'intro',replay:!!G.lastCut,msg:'Halftime. Check the couch: new jerseys!',btn:'Second half'});return}
   ov(`<p style="color:var(--but);font-weight:900;margin:0">Stage ${Math.min(G.i+1,10)} of 10</p><h2>${sc.day} ${sc.half}</h2><div class="codeShow" style="font-size:clamp(34px,6vw,54px);letter-spacing:0">${st.name}</div><p>${st.blurb}</p><p style="font-weight:900">Difficulty ${'★'.repeat(DIFF(G.i).stars)}${'☆'.repeat(5-DIFF(G.i).stars)} · ${DIFF(G.i).time} seconds · ${intTypes(st).length||'no'} interruption${intTypes(st).length==1?'':'s'}</p><p style="color:var(--dim)">Readers: tap <b>${st.name}</b> in your manual.</p><div class="row"><button class="big pri" id="goStage">Go!</button></div>`);
   $('#goStage').onclick=()=>{unov();startStage()};
@@ -974,6 +986,23 @@ function tubHTML(s){const r=rng(hash(G.code+'jets'+s.jon)),on=shuf([1,2,3,4,5,6,
   <div class="fone"><div class="notch"></div><div class="app">Spotify</div><div class="stn">${s.station.toUpperCase()}</div>
     <div class="art">♫</div><div class="song">${s.song}</div><div class="who">${s.artist}</div><div class="bar"><i></i></div><div class="btns">⏮ <span>⏸</span> ⏭</div></div>
   <div class="wx"><div class="wh">WEATHER · TONIGHT</div>${icon}<div class="ot">${s.ot}°</div><dl><div><dt>Precip</dt><dd>${s.precip}</dd></div><div><dt>Cloud cover</dt><dd>${s.sky}</dd></div></dl></div></div>`}
+// Sunday kitchen: the open fridge, the pregame show and Tyler's order
+function fridgeHTML(s){const T=(x,y,t,z=13,f='#1b2333')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="900" fill="${f}">${t}</text>`;
+  const eggs=Array.from({length:12},(_,i)=>{const x=52+(i%6)*36,y=58+Math.floor(i/6)*32;return `<circle cx="${x}" cy="${y}" r="13" fill="#b7a98c"/>`+(i<s.carton?`<ellipse cx="${x}" cy="${y-3}" rx="11" ry="14" fill="#fff8e8" stroke="#c9b896"/>`:'')}).join('');
+  const can={Blue:'#2f6fd0',Red:'#c8392f',Gold:'#d9a520'}[s.can];
+  const saus=s.saus=='Links'?[0,1,2,3].map(i=>`<rect x="${68+i*44}" y="388" width="30" height="62" rx="15" fill="#a9543a" stroke="#7a3522" stroke-width="3"/>`).join(''):[0,1,2].map(i=>`<circle cx="${90+i*66}" cy="420" r="30" fill="#a9543a" stroke="#7a3522" stroke-width="4"/>`).join('');
+  const jug=(y,label,lvl,col)=>{const h={Full:96,Half:54,'Almost empty':12}[lvl];return `<rect x="330" y="${y}" width="66" height="120" rx="12" fill="#dfe9f5" stroke="#7d8db0" stroke-width="3"/><rect x="334" y="${y+116-h}" width="58" height="${h}" rx="6" fill="${col}"/><rect x="348" y="${y-12}" width="30" height="14" rx="4" fill="#5c6a88"/><rect x="330" y="${y+46}" width="66" height="24" fill="#1b2333"/>${T(363,y+63,label,13,'#fff')}`};
+  return `<div class="kit"><svg class="fridge" viewBox="0 0 420 500">
+    <rect width="290" height="500" rx="18" fill="#c3cddc"/><rect x="14" y="14" width="262" height="472" rx="8" fill="#eef6ff"/>
+    ${[128,250,362].map(y=>`<rect x="14" y="${y}" width="262" height="8" fill="#aebbd0"/>`).join('')}
+    <rect x="28" y="36" width="234" height="92" rx="8" fill="#cbbd9f"/>${eggs}
+    <rect x="50" y="152" width="190" height="98" rx="8" fill="#b9333f"/>${[0,1,2,3].map(i=>`<rect x="62" y="${196+i*12}" width="166" height="6" rx="3" fill="${s.pkg=='Turkey'?'#e6b8a2':'#f3d3c4'}" height="${s.pkg=='Thick-cut'?9:6}"/>`).join('')}<rect x="62" y="160" width="166" height="28" rx="4" fill="#fff"/>${T(145,180,s.pkg.toUpperCase()+' BACON',14)}
+    <rect x="82" y="276" width="126" height="86" rx="14" fill="${can}"/><ellipse cx="88" cy="319" rx="6" ry="43" fill="#d5dbe6"/><ellipse cx="202" cy="319" rx="6" ry="43" fill="#d5dbe6"/><rect x="104" y="304" width="82" height="30" rx="4" fill="#fff"/>${T(145,324,'BISCUITS')}
+    ${saus}<rect x="96" y="454" width="98" height="24" rx="4" fill="#1b2333"/>${T(145,471,'SAUSAGE',13,'#fff')}
+    <path d="M296 14 L420 0 L420 500 L296 486 Z" fill="#d7e0ee" stroke="#8b9ab8" stroke-width="4"/>
+    ${jug(80,'MILK',s.milk,'#fff')}<rect x="312" y="204" width="102" height="14" rx="5" fill="#8b9ab8"/>${jug(290,'JUICE',s.juice,'#ffa51f')}<rect x="312" y="414" width="102" height="14" rx="5" fill="#8b9ab8"/></svg>
+  <div class="kside"><div class="pre"><div class="ph1">BEARS PREGAME</div><div class="tm"><b>BEARS</b><span>${s.brec}</span></div><div class="vs">${s.home=='Home'?'vs':'at'}</div><div class="tm"><b>${s.opp.toUpperCase()}</b><span>${s.orec}</span></div><div class="wh1">${s.home.toUpperCase()} GAME</div></div>
+    <div class="ord"><small>ORDER #024 · SUNDAY</small><b>TYLER'S BREAKFAST</b><span>Bacon · sausage · biscuits · eggs</span></div></div></div>`}
 const DOORCOL={Red:'#c8392f',Blue:'#2f6fd0',Green:'#2f8f4e',Purple:'#7a45b5'};
 const roomDoor=(door,room)=>`<div class="door" style="background:${DOORCOL[door]}"><div class="plate">${room}</div><i class="pane"></i><i class="pane"></i><span class="handle"></span></div>`;
 const TIXCOL={Yellow:'#f2b134',Red:'#e8604c',Blue:'#6fb1e8'};
@@ -988,7 +1017,7 @@ const KEYART={
   DCA:'<path d="M14 90l4-78 4-8 4 8 4 78Z"/><path d="M91 6h2v10h-2ZM86 24q6-12 12 0ZM84 24h16v5H84ZM74 48q0-20 18-20t18 20ZM72 48h40v5H72Z"/><path d="M76 53h4v11h-4Z"/><path d="M85 53h4v11h-4Z"/><path d="M95 53h4v11h-4Z"/><path d="M104 53h4v11h-4Z"/><path d="M56 64h72v5H56Z"/><path d="M59 69h4v21h-4Z"/><path d="M68 69h4v21h-4Z"/><path d="M77 69h4v21h-4Z"/><path d="M86 69h4v21h-4Z"/><path d="M95 69h4v21h-4Z"/><path d="M104 69h4v21h-4Z"/><path d="M113 69h4v21h-4Z"/><path d="M122 69h4v21h-4Z"/><path fill-rule="evenodd" d="M134 90V62h44v28ZM139 68v6h4v-6ZM148 68v6h4v-6ZM160 68v6h4v-6ZM169 68v6h4v-6ZM153 78v12h6V78ZM139 79v6h4v-6ZM169 79v6h4v-6Z"/><path d="M142 62l14-10 14 10ZM155 40h2v12h-2ZM157 40h10v6h-10Z"/><circle cx="42" cy="74" r="11"/><path d="M41 83h2v7h-2Z"/><circle cx="49" cy="78" r="7"/><path d="M48 83h2v7h-2Z"/><circle cx="183" cy="81" r="4"/><path d="M182 83h2v7h-2Z"/><path d="M2 90h184v4H2Z"/><path d="M14 97q8-5 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="currentColor" stroke-width="2"/>'};
 const keyCard=(status,chain,dest)=>{const [a,b,ink]=KEYCOL[status];return `<div class="kcard" style="background:linear-gradient(135deg,${a},${b});color:${ink}"><svg class="wide" viewBox="0 0 188 100" fill="currentColor">${KEYART[dest]}</svg><b>${chain}</b></div>`};
 const THEME={
- bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('SOLDIER FIELD · HALFTIME','SOLDIER FIELD · HALFTIME SCORE');return t},
+ bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('· HALFTIME','· HALFTIME SCORE');return t},
  pack:(sc,s)=>({cls:'t-phone',keys:[],hd:'',body:phoneHTML(s)}),
  hotel:(sc,s)=>({cls:'t-key',hd:'',keys:[],body:keyCard(s.status,s.chain,s.dest)+drinkTicket(1,'a',s.t1)+drinkTicket(2,'b',s.t2),extra2:{cls:'t-door',hd:'',body:roomDoor(s.door,s.room)}}),
  evan:(sc,s)=>({cls:'t-check',keys:[],hd:`<b>THE DROVER</b><small>STEAKHOUSE · OMAHA</small>`,ft:receiptHTML(s),
@@ -1000,8 +1029,8 @@ const THEME={
     body:`<div class="rc"><div><h4>Ingredients</h4><ul>${['Butter and sugar','3 eggs','1½ cups peanut butter','Oats','M&amp;Ms and one add-in'].map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div><h4>Instructions</h4><ol>${['Heat the oven to <b>350°F</b>.','Mix it all together.','Scoop 2 inches apart.','Bake <b>10–12 minutes</b>.'].map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`,ft:'BAKE WITH LOVE. HIDE FROM KASHA.'}),
  karaoke:(sc,s)=>({cls:'t-tub wide',hd:'',keys:[],body:tubHTML(s)}),
- breakfast:(sc,s)=>({cls:'t-ticket',hd:`<small>ORDER #024 · SUNDAY</small><b>TYLER'S BREAKFAST</b>`,ft:'½ LB BACON · BISCUITS · EGGS'}),
- bears:(sc,s)=>({cls:'t-score',keys:['wx'],hd:`<div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',}),
+ breakfast:(sc,s)=>({cls:'t-tub wide',hd:'',keys:[],body:fridgeHTML(s)}),
+ bears:(sc,s)=>({cls:'t-score',keys:['wx'],hd:`<div class="bulbboard"><div class="bb-top">${venue()} · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',}),
 };
 const FAMT={pack:'Around the House',hotel:'Back at Home',evan:'Back at Home',esop:'Back at Home',gate:'Back at Home',wine:'On the Couch',cookies:'In the Kitchen',breakfast:'In the Kitchen',karaoke:'In the Hot Tub',bears:'Watching the Game',bears2:'Watching the Game'};
 // Top of the right-hand panel on every event: what's going on, and what Dawn has to get done
@@ -1013,7 +1042,7 @@ const SIT={pack:['Dawn flies out for work.','Pack her clothes, toiletries and ex
   wine:['Friday night. Dawn has earned this.','Open the wine and set the mood.'],
   cookies:['Time for Dawn\'s famous monster cookies.','Mix the dough and scoop it.'],
   karaoke:['Saturday night in the hot tub. It\'s Mariah time.','Fire up the tub and cue the music.'],
-  breakfast:['Half a pound of bacon, biscuits and eggs. Tyler is waiting.','Bake, cook and feed the dogs.'],
+  breakfast:['Bacon, sausage, biscuits and eggs. Tyler is waiting.','Bake, cook and feed the dogs.'],
   bears:['Sunday Bears game. Brandy is on her way.','Suit up, set out snacks and take her seat.'],
   bears2:['The Bears are down at the half. Brandy is gone.','Lock in the luck, restock and watch the final drive.']};
 const sitHTML=st=>`<h3>The situation</h3><div class="road">${sprSVG(DC.looks.dawn_road)}<div><p>${SIT[st.id][0]}</p><p class="todo"><b>Dawn needs to:</b> ${SIT[st.id][1]}</p></div></div>`;
@@ -1050,6 +1079,8 @@ function startStage(){
   if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,4)*3;s.os=s.bs+P([3,4,7,8,10,11,14]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
   if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
   if(st.id=='evan')s.bet=s.golf<=85?'Won':s.golf<=95?'Push':'Lost';
+  // no dog sleeps while someone is in the kitchen
+  if(st.id=='breakfast'||st.id=='cookies'){s.eva=P(['Barking','Demanding belly rubs','Begging for a bite']);s.kasha=P(['Staring at you','Raiding the trash','Sniffing the counter']);}
   if(NOBOURBON.includes(st.id)){s.ryan=P([...RYAN.filter(a=>a!='out buying bourbon'),'drinking bourbon']);if(st.id=='karaoke'&&s.ryan=='drinking bourbon')s.rd='Bourbon';}
   if(st.id=='hotel'){s.dest=G.trip.dest;s.room=I(1,9)*100+I(1,20);s.door=P(Object.keys(DOORCOL));s.t1=P(Object.keys(TIXCOL));s.t2=P(Object.keys(TIXCOL));}if(st.id=='hotel'&&G.trip.arr)s.arr=G.trip.arr;if(st.id=='hotel')s.min={'On time':16*60+30,'Late':20*60+15,'Very late':23*60+45}[s.arr];
   const D=DIFF(G.i);
@@ -1166,7 +1197,7 @@ function submit(late){
   if(st.id=='bears2'){const q=rows.filter(r=>r.k=='rname2'||r.k=='tname2'&&true).filter(r=>r.ok).length,h=G.s,o2=P([0,3,7]),m=q==2?P([7,10,14]):q==1?P([1,2,3]):-P([3,7,10]);let of=h.os+o2,bf=of+m;if(bf<h.bs){bf=h.bs;of=bf-m}
     const res=q==2?'BEARS WIN!':q==1?'NAIL-BITER WIN!':'BEARS LOSE.',quip2=q==2?'Superstition works. Nobody is allowed to change anything ever again.':q==1?'Dawn is lying face down on the couch. They won. Barely.':'Ryan is pouring a bourbon. This is somehow Brandy\'s fault.';
     G.bears={res,bf,of,opp:h.opp,q};
-    banner=`<div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">SOLDIER FIELD · FINAL</div><div class="sc"><div>${bulbs(bf,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">FINAL</div><div>${bulbs(of,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>${res}</h2><p>${quip2} (${q} of 2 jersey answers right)</p><hr>`}
+    banner=`<div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">${venue()} · FINAL</div><div class="sc"><div>${bulbs(bf,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">FINAL</div><div>${bulbs(of,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>${res}</h2><p>${quip2} (${q} of 2 jersey answers right)</p><hr>`}
   const last=G.i>=G.sched.length-1;
   ov(`${banner}<h2>${head}</h2><p><b>Dawn:</b> ${quip}</p>${strike?'<p style="color:var(--bad);font-weight:900">This stage is a strike.</p>':''}<ul class="res">${rows.map(r=>`<li><span>${r.l}</span><span class="${r.ok?'y':'n'}">${r.ok?'✓ '+r.w:'✗ '+r.g+' → '+r.w}</span></li>`).join('')}${G.evlog.map(e=>`<li><span>${e.name}</span><span class="${e.ok?'y':'n'}">${e.ok?'✓ '+e.want:'✗ '+e.got+' → '+e.want}${e.type=='tyler'?` · ${e.secs}s${e.secs<=TEXTSECS?'':' (too slow)'}`:''}</span></li>`).join('')}${G.barks.ok+G.barks.miss?`<li><span>Eva's barks</span><span class="${G.barks.miss?'n':'y'}">${G.barks.ok} petted · ${G.barks.miss} ignored</span></li>`:''}</ul>${bonus?`<p>Perfect bonus +${bonus}</p>`:''}<div class="row"><button class="big pri" id="nextBtn">${last?'See the report cards':'Next stage'}</button></div>`);
   $('#nextBtn').onclick=()=>last?playCut(G.bears?(G.bears.q==2?'12-final-win':G.bears.q==1?'12-final-nailbiter':'12-final-loss'):null,report):intro();
