@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>DawnCorp cut scenes</title>
+<style>body{margin:0;background:#0b1a33;color:#fff;font-family:system-ui,sans-serif;padding:16px}main{max-width:720px;margin:0 auto}h1{color:#f26a21;margin:0 0 12px}figure{margin:0 0 22px}figcaption{font-size:20px;font-weight:800;margin-bottom:6px;color:#ffd23f}video{width:100%;background:#000;border-radius:10px}button{font-size:20px;font-weight:800;background:#f26a21;color:#0b1a33;border:0;border-radius:12px;padding:12px 22px;margin-bottom:20px}</style></head>
+<body><main><h1>DawnCorp cut scenes</h1><button id="all">Play all in order</button>
+<figure><figcaption>Monday: Packing</figcaption><video controls playsinline preload="metadata" src="cut/01-pack.mp4#t=0.5"></video></figure>
+<figure><figcaption>Tuesday: Hotel (on time)</figcaption><video controls playsinline preload="metadata" src="cut/02-hotel-ontime.mp4#t=0.5"></video></figure>
+<figure><figcaption>Tuesday: Hotel (late)</figcaption><video controls playsinline preload="metadata" src="cut/02-hotel-late.mp4#t=0.5"></video></figure>
+<figure><figcaption>Tuesday: Hotel (very late)</figcaption><video controls playsinline preload="metadata" src="cut/02-hotel-verylate.mp4#t=0.5"></video></figure>
+<figure><figcaption>Wednesday: Dinner with Evan</figcaption><video controls playsinline preload="metadata" src="cut/03-drover.mp4#t=0.5"></video></figure>
+<figure><figcaption>Thursday: ESOP</figcaption><video controls playsinline preload="metadata" src="cut/04-esop.mp4#t=0.5"></video></figure>
+<figure><figcaption>Friday: Gate change</figcaption><video controls playsinline preload="metadata" src="cut/05-gate.mp4#t=0.5"></video></figure>
+<figure><figcaption>Friday: Wine night</figcaption><video controls playsinline preload="metadata" src="cut/06-wine.mp4#t=0.5"></video></figure>
+<figure><figcaption>Saturday: Cookies</figcaption><video controls playsinline preload="metadata" src="cut/07-cookies.mp4#t=0.5"></video></figure>
+<figure><figcaption>Saturday: Hot tub</figcaption><video controls playsinline preload="metadata" src="cut/08-karaoke.mp4#t=0.5"></video></figure>
+<figure><figcaption>Sunday: Tyler's breakfast</figcaption><video controls playsinline preload="metadata" src="cut/09-breakfast.mp4#t=0.5"></video></figure>
+<figure><figcaption>Sunday: Bears pregame</figcaption><video controls playsinline preload="metadata" src="cut/10-bears-pregame.mp4#t=0.5"></video></figure>
+<figure><figcaption>Sunday: Halftime</figcaption><video controls playsinline preload="metadata" src="cut/11-bears-halftime.mp4#t=0.5"></video></figure>
+<figure><figcaption>Ending: Bears win</figcaption><video controls playsinline preload="metadata" src="cut/12-final-win.mp4#t=0.5"></video></figure>
+<figure><figcaption>Ending: Nailbiter</figcaption><video controls playsinline preload="metadata" src="cut/12-final-nailbiter.mp4#t=0.5"></video></figure>
+<figure><figcaption>Ending: Bears lose</figcaption><video controls playsinline preload="metadata" src="cut/12-final-loss.mp4#t=0.5"></video></figure>
+</main>
+<script>
+var v=[].slice.call(document.querySelectorAll('video'));
+function go(i){var x=v[i];if(!x)return;x.currentTime=0;x.scrollIntoView();var p=x.play();if(p&&p['catch'])p['catch'](function(){})}
+v.forEach(function(x,i){x.onended=function(){if(window.chain)go(i+1)};x.onplay=function(){v.forEach(function(o){if(o!==x)o.pause()})}});
+document.getElementById('all').onclick=function(){window.chain=true;go(0)};
+</script></body></html>
