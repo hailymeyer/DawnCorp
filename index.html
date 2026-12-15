@@ -21,6 +21,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .t-door{background:#d8cdb6;padding:14px 14px 0;display:flex}.t-door .hd,.t-door dl,.t-key dl{display:none!important}.door{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 24px 26px;border:9px solid #4a3b2a;border-bottom:0}.door .plate{background:#f4e7b8;border:3px solid #8a6d1d;border-radius:6px;padding:4px 18px;font-family:"Bowlby One";font-size:44px;color:#2b1d00}.door .pane{display:block;align-self:stretch;flex:1;border:4px solid rgba(0,0,0,.25)}.door .handle{position:absolute;right:8px;top:54%;width:18px;height:18px;border-radius:50%;background:#e2c15a;box-shadow:0 -22px 0 -4px #222}body.tv.hotelonly #passWrap{align-items:stretch}body.tv #passWrap{min-width:0}body.tv.hotelonly #passWrap{flex-wrap:nowrap}body.tv #passWrap>.sb.t-door{flex:0 0 190px}body .t-key{background:none;box-shadow:none;overflow:visible;padding:0}.t-key .kcard{margin:0}.tix{display:flex;align-items:center;gap:10px;width:74%;margin-top:22px;padding:0 16px 0 0;position:relative;background:#f2b134;color:#3a1600;border-radius:6px;box-shadow:0 5px 10px rgba(0,0,0,.45)}.tix.a{transform:rotate(-5deg);margin-left:2%}.tix.b{transform:rotate(4deg);margin-left:24%;background:#e8604c;margin-bottom:12px}.tix::before,.tix::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#0b1a33}.tix::before{left:-9px}.tix::after{right:-9px}.tix .stub{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:10px 10px 10px 16px;border-right:3px dashed currentColor;font-size:10px;font-weight:900;text-align:center}.tix .main{flex:1;text-align:center;padding:8px 0}.tix .main b{display:block;font-family:"Bowlby One";font-weight:400;font-size:21px}.tix .main small{display:block;font-size:10px;font-weight:900;letter-spacing:.1em}.tix svg{width:32px;height:32px;flex:none}
 body.tv #famWrap h3{font-size:24px;margin:0 0 8px}body.tv #famWrap .famgrid+h3,body.tv #famWrap .road+h3{margin-top:12px}body.tv .road{padding:12px 14px;gap:14px}body.tv .road svg{height:110px}body.tv .road p{font-size:19px}body.tv .road p.todo{margin-top:8px;color:#ffd23f}body.tv .famgrid{gap:8px}body.tv .famcard{padding:8px 12px}body.tv .famgrid.two{grid-template-columns:1fr 1fr}body.tv .famgrid.two .famcard{flex-direction:column;text-align:center;gap:4px;padding:8px}body.tv .famgrid.two .famcard b{font-size:20px}body.tv .famgrid.two .famcard span{font-size:17px}body.tv .famgrid.two .hhi,body.tv .famgrid.two .jcard .hhi{width:64px;height:68px}body.tv .famgrid.two .hhi svg{height:64px;max-height:64px}
 body.tv .famgrid.three{grid-template-columns:1fr 1fr 1fr}body.tv .famgrid.three .famcard{flex-direction:column;text-align:center;gap:2px;padding:6px}body.tv .famgrid.three .famcard b{font-size:19px}body.tv .famgrid.three .famcard span{font-size:15px}body.tv .famgrid.three .hhi,body.tv .famgrid.three .jcard .hhi{width:56px;height:60px}body.tv .famgrid.three .hhi svg{height:56px;max-height:56px}body.tv .famgrid.two .famcard{flex-direction:row;text-align:left;gap:8px;padding:6px 8px}body.tv .famgrid.two .hhi{width:44px;height:58px;flex:none}body.tv .famgrid.two .hhi svg{height:54px;max-height:54px;max-width:44px}body.tv .famgrid.two .famcard span{font-size:15px;line-height:1.2}body.tv .famgrid.two .famcard b{font-size:18px}
+.t-wl,.t-room{background:none;box-shadow:none!important}.t-wl .hd,.t-wl dl,.t-room .hd,.t-room dl{display:none!important}.t-wl svg,.t-room svg{display:block;width:100%}body.tv #passWrap>.sb.t-wl{flex:0 0 250px}body.tv #passWrap>.sb.t-room{flex:0 0 275px}body.tv .board #passWrap .t-wl{overflow:visible}
 </style>
 </head>
 <body>
@@ -453,6 +454,8 @@ const c=(t,f)=>({t,f});
 const up=Math.ceil;
 const MOODS=['Grumpy','Sleepy','Hangry','Hyped'];
 const RYAN=['out buying bourbon','researching the newest Recteq accessory','fixing the Christmas lights','cleaning beer cans out of the gutters'];
+const REGIONS=['Napa Valley','Alexander Valley','Columbia Valley'];
+const SHOWS=['True crime murder show','Scandal','Put a Ring on It: CheatHab'];
 const CODES=['DEN','ATL','LAS','SEA','SFO','DCA'];
 const CHAINS=['Marriott','Hilton','Hyatt','IHG'];
 const CITY={DEN:'Denver',ATL:'Atlanta',LAS:'Las Vegas',SEA:'Seattle',SFO:'San Francisco',DCA:'Washington DC'};
@@ -549,18 +552,21 @@ const ST=[
     {k:'snack',l:'Grab on the way',t:'seg',o:['Starbucks','Dunkin\'','Hotel coffee','Airport bar Bloody Mary']},
     {k:'when',l:'Board at',t:'seg',o:['Pre-board','Group call','Last call']}]}]},
 {id:'wine',home:true,food:'Toss her some cheese',name:'Wine Night',blurb:'Friday night. Dawn has earned this.',
- vars:[['week','How the week went (1-10)',()=>I(1,10)],['bottles','Bottles in the rack',()=>I(3,6)],['who','Who\'s over',()=>P(['Just Ryan','Heidi & Haily'])],['fire','Fireplace',()=>P(['Lit','Not lit'])]],
- conds:[c("it's just Ryan",s=>s.who=='Just Ryan'),c('the week went 4 or worse',s=>s.week<=4),c('Heidi & Haily are over',s=>s.who=='Heidi & Haily'),c('there are 4 or fewer bottles in the rack',s=>s.bottles<=4),c('the fireplace is Lit',s=>s.fire=='Lit')],
+ vars:[['week','How the week went (1-10)',()=>I(1,10)],['bottles','Bottles in the rack',()=>I(2,6)],['region','Wine region',()=>P(REGIONS)],['show','On TV',()=>P(SHOWS)],['fire','Fireplace',()=>P(['Lit','Not lit'])]],
+ conds:[...REGIONS.map(r=>({...c(`the wine label says ${r}`,s=>s.region==r),tag:'label'})),{...c("the label's score is 7 or higher",s=>s.week>=7),tag:'label'},{...c("the label's score is 4 or lower",s=>s.week<=4),tag:'label'},
+  {...c('CheatHab is on the TV',s=>s.show==SHOWS[2]),tag:'tv'},{...c('a true crime show is on the TV',s=>s.show==SHOWS[0]),tag:'tv'},{...c('Scandal is on the TV',s=>s.show==SHOWS[1]),tag:'tv'},
+  {...c('there are 4 or fewer bottles in the rack',s=>s.bottles<=4),tag:'rack'},{...c('the fireplace is Lit',s=>s.fire=='Lit'),tag:'fire'}],
  sts:[
   {n:'Bottle',fin:'Open it',c:[
-    {k:'bottle',l:'Winery',t:'seg',o:['Duckhorn','Orin Swift','Hess']},
+    {k:'bottle',l:'Winery',t:'seg',o:['Château Cousteau','Plateau Rouge','Deep Sea Jacques']},
+    {k:'count',l:'Bottles in the rack',t:'num',fixed:s=>s.bottles,fixedT:'Ask Dawn to count the bottles in the <b>wine rack</b>. Enter that number.'},
     {k:'opener',l:'Opener',t:'seg',o:['Corkscrew','Wing opener','Electric opener']}]},
   {n:'Pour',c:[
     {k:'glasses2',l:'Bottles to open',t:'seg',o:['1','2','3']},
     {k:'pour',l:'Pour level',t:'meter',z:['Splash','Polite','Generous','Dawn pour','Overflow'],go:'Start pouring',stop:'Stop pouring'}]},
   {n:'Vibe',fin:'Set the mood',c:[
     {k:'snack',l:'Snack',t:'seg',o:['Cheese board','Popcorn','Nothing']},
-    {k:'music',l:"What's on TV",t:'seg',o:['True crime murder show','Scandal','Put a Ring on It: CheatHab']}]}]},
+    {k:'music',l:"What's on TV",t:'seg',o:SHOWS,fixed:s=>s.show,fixedT:'Ask Dawn what is showing on the TV. Tap that <b>show</b>.'}]}]},
 {id:'breakfast',home:true,food:'Toss her a bacon bit',name:"Tyler's Breakfast",blurb:'Half a pound of bacon, biscuits and eggs. Tyler is waiting.',
  vars:[['pkg','Bacon package',()=>P(['Regular','Thick-cut','Turkey'])],['can','Biscuit can',()=>P(['Blue','Red','Gold'])],['carton','Eggs in carton',()=>I(2,12)]],
  conds:[c('the bacon is Thick-cut',s=>s.pkg=='Thick-cut'),c('the biscuit can is Blue',s=>s.can=='Blue'),c('there are 10 or more eggs in the carton',s=>s.carton>=10),c('the bacon is Turkey',s=>s.pkg=='Turkey'),c('the biscuit can is Gold',s=>s.can=='Gold'),c('there are 6 or fewer eggs in the carton',s=>s.carton<=6)],
@@ -642,8 +648,8 @@ const HH={
   bears:{l:'Bears last game',v:s=>s.bears,c:[c('the Bears lost last game',s=>s.bears=='Lost')]},
   eva:{l:'Eva',v:s=>s.eva,c:[c('Eva is barking',s=>s.eva=='Barking'),c('Eva is demanding belly rubs',s=>s.eva=='Demanding belly rubs')]},
   kasha:{l:'Kasha',v:s=>s.kasha,c:[c('Kasha is raiding the trash',s=>s.kasha=='Raiding the trash'),c('Kasha is staring at you',s=>s.kasha=='Staring at you')]},
-  heidi:{l:'Heidi',v:s=>s.who=='Just Ryan'?'Staying home tonight':s.heidi,c:[c('Heidi is running late',s=>s.who!='Just Ryan'&&s.heidi=='Running late'),c('Heidi is already on the couch',s=>s.who!='Just Ryan'&&s.heidi=='Already on the couch')]},
-  haily:{l:'Haily',v:s=>s.who=='Just Ryan'?'Staying home tonight':s.haily,c:[c('Haily is bringing bourbon',s=>s.who!='Just Ryan'&&s.haily=='Bringing bourbon'),c('Haily is raiding the snacks',s=>s.who!='Just Ryan'&&s.haily=='Raiding the snacks')]},
+  heidi:{l:'Heidi',v:s=>s.heidi,c:[c('Heidi is picking the cheese',s=>s.heidi=='Picking the cheese'),c('Heidi is pouring the red',s=>s.heidi=='Pouring the red')]},
+  haily:{l:'Haily',v:s=>s.haily,c:[c('Haily is bringing bourbon',s=>s.haily=='Bringing bourbon'),c('Haily is raiding the snacks',s=>s.haily=='Raiding the snacks')]},
   heidiS:{l:'Heidi',v:s=>s.heidiS,c:[c('Heidi is checking the water temp',s=>s.heidiS=='Checking the water temp'),c('Heidi is checking her emails from Brad',s=>s.heidiS=='Checking her emails from Brad')]},
   hailyS:{l:'Haily',v:s=>s.hailyS,c:[c('Haily is refilling drinks',s=>s.hailyS=='Refilling drinks'),c('Haily is ordering crab rangoon',s=>s.hailyS=='Ordering crab rangoon')]},
   ella:{l:'Ella',v:s=>s.ella,c:[c('Ella is asking for one more cookie',s=>s.ella=='Asking for one more cookie'),c('Ella is playing with the dogs',s=>s.ella=='Playing with the dogs')]},
@@ -689,9 +695,11 @@ const ctrls=st=>st.sts.flatMap(x=>x.c);
 const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const rng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const shuf=(arr,r)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function table(seed,pool,opts){
+function table(seed,pool,opts,must){
   const r=rng(hash(seed)),seen=new Set(),conds=[];
-  for(const x of shuf(pool,r)){if(!seen.has(x.t)){seen.add(x.t);conds.push(x)}if(conds.length==2)break}
+  // wine night: the first line of every card has to be read off the wine label
+  const first=must?[shuf(must,r)[0]]:[];
+  for(const x of [...first,...shuf(pool,r)]){if(!seen.has(x.t)){seen.add(x.t);conds.push(x)}if(conds.length==2)break}
   // the Otherwise answer never repeats in an If line, so every rule matters
   const outs=shuf(opts,r),def=outs[0],rest=outs.length>1?outs.slice(1):outs;
   return {list:conds.map((x,i)=>({c:x,o:rest[i%rest.length]})),def};
@@ -699,14 +707,18 @@ function table(seed,pool,opts){
 const RC={};
 function rulesFor(code,st){
   const key=code+st.id;if(RC[key])return RC[key];
-  const pool=poolOf(st),R={};
+  const pool=poolOf(st),R={},tabs=[...ctrls(st).filter(x=>!x.fixed&&x.t!='num').map(x=>x.k),'_order'],
+    // wine night: two cards open with the label, one each with the fireplace, TV and rack; every other line is about who is home
+    deal=st.id=='wine'?shuf(['label','label','fire','tv','rack'].concat(Array(tabs.length).fill('')).slice(0,tabs.length),rng(hash(`deal|${code}`))):[],
+    home=st.id=='wine'?pool.filter(x=>!x.tag):pool,
+    must=k=>{const t=deal[tabs.indexOf(k)];return t?st.conds.filter(x=>x.tag==t):null};
   for(const x of ctrls(st)){
     const seed=`v4|${code}|${st.id}|${x.k}`;
     if(x.fixed)R[x.k]={fixed:1};
     else if(x.t=='num')R[x.k]=x.fx[hash(seed)%x.fx.length];
-    else R[x.k]=table(seed,pool,x.t=='meter'?x.z.slice(0,4):x.o);
+    else R[x.k]=table(seed,home,x.t=='meter'?x.z.slice(0,4):x.o,must(x.k));
   }
-  R._order=table(`v4|${code}|${st.id}|order`,pool,st.sts.map(x=>x.n));
+  R._order=table(`v4|${code}|${st.id}|order`,home,st.sts.map(x=>x.n),must('_order'));
   return RC[key]=R;
 }
 const pick1=(T,s)=>{const h=T.list.find(x=>x.c.f(s));return h?h.o:T.def};
@@ -899,6 +911,21 @@ const DOT={0:['01110','10001','10011','10101','11001','10001','01110'],1:['00100
 function bulbs(n,col){const ds=String(n).padStart(2,' ').split('');let h='';ds.forEach((d,di)=>{const g=DOT[d]||Array(7).fill('00000');g.forEach((row,y)=>row.split('').forEach((b,x)=>{h+=`<circle cx="${di*36+x*6+3}" cy="${y*6+3}" r="2.4" fill="${b=='1'?col:'#2a2a2a'}"${b=='1'?` style="filter:drop-shadow(0 0 2px ${col})"`:''}/>`}))});return `<svg viewBox="0 0 66 42" style="width:84px;height:54px">${h}</svg>`}
 // Key card: the color is the only clue to Dawn's status.
 const KEYCOL={Silver:['#f4f5f7','#9ea3ab','#1b1a20'],Gold:['#ffe289','#c58d0c','#2b1d00'],Platinum:['#d9f1ff','#6fa8d8','#06243d'],Titanium:['#55555f','#121216','#ffffff']};
+const wineLabel=s=>`<svg viewBox="0 0 200 300" font-family="Georgia, serif" text-anchor="middle" fill="#3d0f1c">
+<rect width="200" height="300" rx="6" fill="#f6efdc"/><rect x="8" y="8" width="184" height="284" fill="none" stroke="#a8842c" stroke-width="2.5"/><rect x="13" y="13" width="174" height="274" fill="none" stroke="#a8842c" stroke-width=".8"/>
+<text x="100" y="40" font-size="10" letter-spacing="3">ESTATE BOTTLED</text><text x="100" y="68" font-size="24" font-weight="bold">CHÂTEAU</text><text x="100" y="94" font-size="28" font-weight="bold" letter-spacing="3">DAWN</text>
+<g stroke="#3d0f1c" stroke-width="1" fill="none"><path d="M28 162Q70 140 100 152T172 148M28 170Q80 152 120 164T172 160M40 176l14-10M62 178l16-13M90 178l18-13M120 178l18-12M148 176l14-10"/><path fill="#f6efdc" d="M76 150v-26h10v-10l6-10 6 10v10h4v-10l6-10 6 10v10h10v26ZM92 150v-12h16v12M82 132h6M112 132h6"/><circle cx="152" cy="116" r="9"/></g>
+<text x="100" y="196" font-size="14" font-style="italic">Friday Night Reserve</text><text x="100" y="211" font-size="9" letter-spacing="2">CABERNET SAUVIGNON</text><text x="100" y="226" font-size="13" font-weight="bold">${s.region.toUpperCase()}</text><path d="M60 231h80" stroke="#a8842c"/>
+<text x="100" y="245" font-size="9" letter-spacing="1">THIS WEEK'S SCORE</text><text x="100" y="269" font-size="26" font-weight="bold">${s.week}/10</text><text x="100" y="281" font-size="8" letter-spacing="2">750 ML · 14.5% ALC</text></svg>`;
+// What's on the screen, one picture per show. The show's name is never written.
+const TVPIC=[
+ `<rect width="200" height="120" fill="#10142a"/><rect y="92" width="200" height="28" fill="#2a2d38"/><g><rect x="40" y="46" width="90" height="46" fill="#f2f2f2"/><path d="M130 58h22l16 18v16h-38Z" fill="#f2f2f2"/><path d="M136 62h14l11 13h-25Z" fill="#6fb1e8"/><rect x="40" y="76" width="128" height="7" fill="#d22f2f"/><path d="M76 52h10v8h8v10h-8v8H76v-8h-8V60h8Z" fill="#d22f2f"/><rect x="132" y="50" width="14" height="8" fill="#d22f2f"/><g fill="#14141a"><circle cx="66" cy="93" r="11"/><circle cx="146" cy="93" r="11"/></g><g fill="#aaa"><circle cx="66" cy="93" r="4"/><circle cx="146" cy="93" r="4"/></g><path d="M139 46l-8-14M139 46V28M139 46l8-14" stroke="#ff5a4f" stroke-width="3"/></g>`,
+ `<rect width="200" height="120" fill="#8cc4ee"/><rect y="92" width="200" height="28" fill="#3f8a45"/><g fill="#fbfbfb" stroke="#9aa3ad" stroke-width=".8"><path d="M14 92V62h50v30ZM136 92V62h50v30ZM60 92V50h80v42Z"/><path d="M68 50l32-18 32 18Z"/></g><path d="M99 32V14" stroke="#555" stroke-width="1.5"/><path d="M100 14h16v10h-16Z" fill="#c8392f"/><g fill="#6d7f95">${[20,32,44,142,154,166].map(x=>`<rect x="${x}" y="68" width="7" height="12"/>`).join('')}${[68,80,113,125].map(x=>`<rect x="${x}" y="58" width="7" height="12"/>`).join('')}<rect x="94" y="68" width="12" height="24"/></g><g fill="#fbfbfb">${[62,74,88,108,122,134].map(x=>`<rect x="${x}" y="52" width="4" height="40"/>`).join('')}</g>`,
+ `<rect width="200" height="120" fill="#5a2a6e"/><path d="M30 0 70 120H0V0ZM170 0 130 120h70V0Z" fill="#7a3d8f"/><g shape-rendering="crispEdges"><path d="M62 120V96q0-14 20-16h36q20 2 20 16v24Z" fill="#1b1a20"/><path d="M88 80h24l-12 22Z" fill="#f4f4f4"/><rect x="90" y="66" width="20" height="16" fill="#7a4a2e"/><rect x="78" y="26" width="44" height="46" rx="12" fill="#8a5636"/><path d="M76 44V32q4-14 24-14t24 14v12l-6-10H82Z" fill="#17120f"/><rect x="86" y="44" width="8" height="5" fill="#17120f"/><rect x="106" y="44" width="8" height="5" fill="#17120f"/><path d="M89 61q11 8 22 0" fill="none" stroke="#3a1f12" stroke-width="3"/></g><path d="M86 82q0 20 14 24 14-4 14-24" fill="none" stroke="#d9dee5" stroke-width="4" stroke-dasharray="5 1.5"/><g fill="#e6ebf1" stroke="#7f8894" stroke-width="1"><path d="M94 104q-10-1-12-10 7 0 14 6ZM106 104q10-1 12-10-7 0-14 6Z"/><path d="M93 101h14l-2 11-3 5h-4l-3-5ZM93 105l-9 3 9 3ZM107 105l9 3-9 3Z"/><path d="M98 117h4l-2 3Z"/></g><g fill="#3a3f47"><circle cx="97" cy="107" r="1.4"/><circle cx="103" cy="107" r="1.4"/></g>`];
+const livingRoom=s=>{const lit=s.fire=='Lit';return `<svg viewBox="0 0 220 300"><rect width="220" height="300" rx="10" fill="#6b4a3a"/>
+<rect x="6" y="10" width="208" height="130" rx="4" fill="#0c0c10"/><g transform="translate(10,14) scale(1)">${TVPIC[SHOWS.indexOf(s.show)]}</g><rect x="96" y="140" width="28" height="6" fill="#0c0c10"/>
+<rect x="14" y="166" width="120" height="14" fill="#d8c7a8"/><rect x="24" y="180" width="100" height="112" fill="#a8533c"/><path d="M42 292v-70q32-30 64 0v70Z" fill="#1a1210"/><rect x="48" y="278" width="52" height="8" rx="4" fill="#5a3a22" transform="rotate(8 74 282)"/><rect x="48" y="278" width="52" height="8" rx="4" fill="#6d4628" transform="rotate(-8 74 282)"/>${lit?'<path d="M74 226q26 30 12 50-12 12-24 0-12-18 4-30 0 14 8 14-10-16 0-34Z" fill="#ff8a1e"/><path d="M74 250q14 16 6 28-6 6-12 0-6-10 6-28Z" fill="#ffd23f"/>':''}
+<rect x="146" y="166" width="62" height="126" fill="#4a3022"/>${Array.from({length:6},(_,i)=>{const y=172+i*20;return `<rect x="150" y="${y}" width="54" height="16" fill="#2c1c12"/>`+(i<s.bottles?`<g fill="#5c1224"><rect x="153" y="${y+3}" width="34" height="10" rx="4"/><rect x="185" y="${y+5.5}" width="16" height="5"/></g><rect x="163" y="${y+3}" width="14" height="10" fill="#f6efdc"/>`:'')}).join('')}</svg>`};
 const DOORCOL={Red:'#c8392f',Blue:'#2f6fd0',Green:'#2f8f4e',Purple:'#7a45b5'};
 const roomDoor=(door,room)=>`<div class="door" style="background:${DOORCOL[door]}"><div class="plate">${room}</div><i class="pane"></i><i class="pane"></i><span class="handle"></span></div>`;
 const TIXCOL={Yellow:'#f2b134',Red:'#e8604c',Blue:'#6fb1e8'};
@@ -920,7 +947,7 @@ const THEME={
    extra:{cls:'t-golf',keys:[],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s)}}),
  esop:(sc,s)=>({cls:'t-contract',keys:[],hd:`<small>EXHIBIT A</small><b>Stock Purchase Agreement</b>`,body:spaHTML(s),ft:`${s.stain=='Yes'?'<div class="ring"></div>':''}`,
    extra:{cls:'t-loan',keys:[],hd:'',body:outsideHTML(s)},extra2:{cls:'t-loan wide',keys:[],hd:'',body:loanHTML(s)}}),
- wine:(sc,s)=>({cls:'t-label',hd:`<small>CHÂTEAU DAWN</small><b>Friday Night Reserve</b>`,ft:'BOTTLED AFTER A LONG WEEK · 750 ML'}),
+ wine:(sc,s)=>({cls:'t-wl',keys:[],hd:'',body:wineLabel(s),extra2:{cls:'t-room',hd:'',body:livingRoom(s)}}),
  cookies:(sc,s)=>({cls:'t-recipe',hd:`<small>FROM THE KITCHEN OF DAWN</small><b>Monster Cookies</b>`,ft:'BAKE WITH LOVE. HIDE FROM KASHA.'}),
  karaoke:(sc,s)=>({cls:'t-neon',hd:`<small>♪ NOW SINGING ♪</small><b>DAWN</b>`,ft:'HOT TUB KARAOKE · NO REFUNDS'}),
  breakfast:(sc,s)=>({cls:'t-ticket',hd:`<small>ORDER #024 · SUNDAY</small><b>TYLER'S BREAKFAST</b>`,ft:'½ LB BACON · BISCUITS · EGGS'}),
@@ -965,7 +992,7 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;document.body.classLi
   $('#vars').innerHTML=st.vars.map(([k,l])=>`<dt>${l}</dt><dd>${s[k]}</dd>`).join('');}
 function startStage(){
   const sc=G.sched[G.i],st=ST[SI[sc.id]];
-  const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn']),heidi:P(['Pouring the red','Already on the couch','Running late']),haily:P(['Bringing bourbon','Talking golf with Ryan','Raiding the snacks']),heidiS:P(['Picking the next song','Checking the water temp','Checking her emails from Brad']),hailyS:P(['Refilling drinks','Ordering crab rangoon','Inside eating a monster cookie']),ella:P(['Eating monster cookies','Playing with the dogs','Asking for one more cookie']),aubry:P(['Eating monster cookies','On her phone','Sneaking Kasha a cookie'])};
+  const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn']),heidi:P(['Pouring the red','Already on the couch','Picking the cheese']),haily:P(['Bringing bourbon','Talking golf with Ryan','Raiding the snacks']),heidiS:P(['Picking the next song','Checking the water temp','Checking her emails from Brad']),hailyS:P(['Refilling drinks','Ordering crab rangoon','Inside eating a monster cookie']),ella:P(['Eating monster cookies','Playing with the dogs','Asking for one more cookie']),aubry:P(['Eating monster cookies','On her phone','Sneaking Kasha a cookie'])};
   for(const [k,,g] of st.vars)s[k]=g(s);
   if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.area=G.trip.area;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
   if(st.id=='gate'){s.from=P(['OMA','DEN','ATL','SFO','SEA','DCA','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
