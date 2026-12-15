@@ -705,13 +705,20 @@ function table(seed,pool,opts,must){
   return {list:conds.map((x,i)=>({c:x,o:rest[i%rest.length]})),def};
 }
 const RC={};
+// What is on each day's screen, one pattern per extra document; anything unmatched is the first document
+const DOCS={pack:[/snows|rains|freezing|high is/],esop:[/bank|seller note/,/ESOP loan|shares are released/],hotel:[/door|room /,/ticket/],evan:[/golf|pars|nine/],bears:[/wearing|jersey/],bears2:[/wearing|jersey/]};
+function groupsOf(st){const x=DOCS[st.id]||[];
+  return [st.conds.filter(c=>!x.some(r=>r.test(c.t))),...x.map(r=>st.conds.filter(c=>r.test(c.t))),poolOf(st).filter(c=>!st.conds.includes(c))]}
 function rulesFor(code,st){
   const key=code+st.id;if(RC[key])return RC[key];
   const pool=poolOf(st),R={},tabs=[...ctrls(st).filter(x=>!x.fixed&&x.t!='num').map(x=>x.k),'_order'],
     // wine night: two cards open with the label, one each with the fireplace, TV and rack; every other line is about who is home
     deal=st.id=='wine'?shuf(['label','label','fire','tv','rack'].concat(Array(tabs.length).fill('')).slice(0,tabs.length),rng(hash(`deal|${code}`))):[],
     home=st.id=='wine'?pool.filter(x=>!x.tag):pool,
-    must=k=>{const t=deal[tabs.indexOf(k)];return t?st.conds.filter(x=>x.tag==t):null};
+    G2=st.id=='wine'?[]:groupsOf(st),dr=rng(hash(`docs|${code}|${st.id}`)),
+    // one card for every group first, any spare cards pick a group at random
+    docDeal=G2.length?shuf([...G2.keys(),...tabs.slice(G2.length).map(()=>Math.floor(dr()*G2.length))],dr):[],
+    must=k=>{const i=tabs.indexOf(k);if(G2.length)return G2[docDeal[i]];const t=deal[i];return t?st.conds.filter(x=>x.tag==t):null};
   for(const x of ctrls(st)){
     const seed=`v4|${code}|${st.id}|${x.k}`;
     if(x.fixed)R[x.k]={fixed:1};
