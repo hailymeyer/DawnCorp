@@ -702,7 +702,7 @@ const HH={
   aubry:{l:'Aubry',v:s=>s.aubry,c:[c('Aubry is on her phone',s=>s.aubry=='On her phone'),c('Aubry is sneaking Kasha a cookie',s=>s.aubry=='Sneaking Kasha a cookie')]},
   luna:{l:'Luna',v:s=>s.luna,c:[c('Luna is carrying a slipper',s=>s.luna=='Carrying a slipper'),c('Luna is hiding',s=>s.luna=='Hiding')]}
 };
-const HHBY={pack:['ryan','kasha'],hotel:['tyler','eva'],evan:['ryan','luna'],esop:['tyler','kasha'],gate:['ryan','eva'],wine:['ryan','luna','heidi','haily'],cookies:['tyler','kasha'],karaoke:['ryan','heidiS','hailyS'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
+const HHBY={pack:['ryan','kasha'],hotel:['tyler','luna','kasha'],evan:['ryan','luna'],esop:['tyler','kasha'],gate:['ryan','eva'],wine:['ryan','luna','heidi','haily'],cookies:['tyler','kasha'],karaoke:['ryan','heidiS','hailyS'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
 const sprSVG=sp=>{let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 ${sp.rows[0].length} ${sp.rows.length}">${h}</svg>`};
 const hhLook=(h,st,s)=>h=='ryan'?DC.looks[st.id=='karaoke'?'ryan_tub':'ryan_shirt']:h=='tyler'?(st.id=='bears2'&&s.tno?DC.jersey('tyler',s.tno):DC.looks.tyler_tee):h=='evan'?DC.looks.evan_golf:h=='heidi'?DC.looks.heidi_wine:h=='haily'?DC.looks.haily_wine:h=='heidiS'?DC.looks.heidi_tub:h=='hailyS'?DC.looks.haily_tub:h=='ella'?DC.looks.ella:h=='aubry'?DC.looks.aubry:DC.dogs[h]||null;
 const JCOL=['Navy','White','Orange'],JPAL={Navy:{T:'#0b1a33',O:'#f26a21'},White:{T:'#f2f2f2',O:'#0b1a33'},Orange:{T:'#f26a21',O:'#0b1a33'}};
@@ -787,7 +787,7 @@ const INT={
   client:{t:'A retiring owner is calling Dawn\'s cell',opts:['Take the call','Voicemail']},
   eva:{t:'Eva is barking at Dawn',opts:['Belly rubs','Give her a bite','Ignore her']},
   kasha:{t:'Kasha got into something',opts:['Take it away','Trade for a treat','Let her have it']},
-  luna:{t:'Luna brought Dawn her slipper',opts:['Throw it','Pet her','Let her keep it']},
+  luna:{t:'Luna brought Dawn her own slipper',opts:['Throw it','Pet her','Let her keep it']},
   page:{t:'"Passenger Dawn, please come to the gate desk"',opts:['Run to the desk','Finish my coffee first',"Pretend it's a different Dawn"]},
   brandyCall:{t:'Brandy is calling',opts:['Answer','Decline','Put her on speaker']},
   brandyText:{t:'Brandy texted Dawn',opts:['Reply "Bear Down!"','Send a GIF','Leave her on read']},
@@ -833,7 +833,7 @@ function owners(code,st){const N=nOf(code),r=rng(hash(`own|${code}|${st.id}`)),o
 function intBlock(t,R){
   if(t=='starter')return `<div class="tbl"><h4>Ryan's sourdough starter overflowed</h4><p>Wipe it <b>${R.wipe.t}</b>, then tap Back to work.</p></div>`;
   if(t=='kasha')return `<div class="tbl"><h4>Kasha got into something</h4><p>If she has <b>a sock</b> → <b>Trade for a treat</b>, always. Otherwise use the table below.</p></div>`+tblH('Kasha got into something (no sock)',R.kasha);
-  return tblH({evanBroke:'Evan calls from the casino (call #1): he needs you to Venmo him $100',evanWon:'Evan calls from the casino (call #2): he WON and wants to tell you',page:'The gate agent pages "Passenger Dawn" over the speaker',brandyCall:'Brandy is calling',brandyText:'Brandy texted Dawn. Reply…',brandyDoor:'Brandy just showed up at the door',evan:'Evan is calling for casino money (answering costs 10 sec)',client:'A retiring owner is calling Dawn\'s cell',eva:'Eva is barking at Dawn',luna:'Luna brought Dawn her slipper',tyler:'Tyler texted: "what\'s for dinner?" He grades the answer AND the speed (10 seconds or less). Reply…',brian:'Brian is calling about promoting his son-in-law'}[t],R[t]);
+  return tblH({evanBroke:'Evan calls from the casino (call #1): he needs you to Venmo him $100',evanWon:'Evan calls from the casino (call #2): he WON and wants to tell you',page:'The gate agent pages "Passenger Dawn" over the speaker',brandyCall:'Brandy is calling',brandyText:'Brandy texted Dawn. Reply…',brandyDoor:'Brandy just showed up at the door',evan:'Evan is calling for casino money (answering costs 10 sec)',client:'A retiring owner is calling Dawn\'s cell',eva:'Eva is barking at Dawn',luna:'Luna brought Dawn her own slipper',tyler:'Tyler texted: "what\'s for dinner?" He grades the answer AND the speed (10 seconds or less). Reply…',brian:'Brian is calling about promoting his son-in-law'}[t],R[t]);
 }
 function manualIntFor(st){
   const own=owners(M.code,st),mine=intTypes(st).filter(t=>own['int:'+t]==M.me),R=intRules(M.code,st);
