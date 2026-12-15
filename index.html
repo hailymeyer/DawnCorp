@@ -493,14 +493,14 @@ const ST=[
     {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener']},
     {k:'laptop',l:'Laptops',t:'seg',o:['Work laptop','Both laptops','Just the iPad']}]}]},
 {id:'esop',name:'ESOP Closing Day',blurb:'A retiring owner is selling to his employees. Close the deal.',
- vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain',()=>P(['Yes','No'])],['pct','ESOP buys (%)',()=>P([30,51,100])],['bank','Lender',()=>P(['First Bank of Omaha','Midwest Commerce Bank','Prairie State Bank','Heartland Trust Bank'])],['rate','Interest rate',()=>P([5.5,6.25,7,7.75])],['term','Loan term (years)',()=>P([7,10,15])],['src','Outside loan',()=>P(['Bank','Seller note'])],['irate','Inside loan rate',()=>P([4,4.5,5,5.5])],['iterm','Inside loan term (years)',()=>P([15,20,25])]],
- conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the valuation is over $50M',s=>s.val>50),c("there's a coffee stain on the purchase agreement",s=>s.stain=='Yes'),c('the ESOP is buying 100% of the company',s=>s.pct==100),c('the outside loan is a Seller Note',s=>s.src=='Seller note'),c('the outside loan rate is 7% or higher',s=>s.rate>=7),c('the inside loan term is 20 years or more',s=>s.iterm>=20),c('the annual ESOP loan payment is over $1M',s=>esopNums(s).pay>1e6),c('more than 5,000 shares are released each year',s=>esopNums(s).rel>5000)],
+ vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain',()=>P(['Yes','No'])],['pct','ESOP buys (%)',()=>P([30,51,100])],['bank','Lender',()=>P(['First Bank of Omaha','Midwest Commerce Bank','Prairie State Bank','Heartland Trust Bank'])],['bpct','Bank lends (%)',()=>P([40,50,60,70])],['rate','Bank rate',()=>P([6.5,7,7.5,8])],['term','Bank term (years)',()=>P([5,7])],['nrate','Seller note rate',s=>s.rate+P([3,4])],['nterm','Seller note term (years)',()=>P([7,10])],['irate','Inside loan rate',()=>P([4,4.5,5,5.5])],['iterm','Inside loan term (years)',()=>P([15,20,25])]],
+ conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the appraised value is over $50M',s=>s.val>50),c("there's a coffee stain on the purchase agreement",s=>s.stain=='Yes'),c('the ESOP is buying 100% of the company',s=>s.pct==100),c('the bank lends 60% or more of the price',s=>s.bpct>=60),c('the bank rate is 7% or higher',s=>s.rate>=7),c('the seller note rate is 11% or higher',s=>s.nrate>=11),c('the ESOP loan term is 20 years or more',s=>s.iterm>=20),c('the annual ESOP loan payment is over $1M',s=>esopNums(s).pay>1e6),c('more than 5,000 shares are released each year',s=>esopNums(s).rel>5000)],
  sts:[
   {n:'Review',fin:'Sign the docs',c:[
     {k:'stamp',l:'Stamp',t:'seg',o:['Approve','Deny','Send to Legal']},
     {k:'pen',l:'Pen',t:'seg',o:['Blue ink','Black ink','Fountain pen']}]},
   {n:'Shares',fin:'Issue the shares',c:[
-    {k:'blocks',l:'Share blocks',t:'num',fx:[{t:'employees ÷ 50, rounded up',f:s=>up(s.emp/50)},{t:'valuation ÷ 10, rounded up',f:s=>up(s.val/10)},{t:'employees ÷ 100 (rounded up), plus 2',f:s=>up(s.emp/100)+2}]},
+    {k:'blocks',l:'Share blocks',t:'num',fx:[{t:'employees ÷ 50, rounded up',f:s=>up(s.emp/50)},{t:'appraised value ($M) ÷ 10, rounded up',f:s=>up(s.val/10)},{t:'employees ÷ 100 (rounded up), plus 2',f:s=>up(s.emp/100)+2}]},
     {k:'party',l:'Celebration',t:'seg',o:['Sheet cake','Monster cookies','Handshake only','Bourbon toast']}]},
   {n:'Filing',fin:'File it',c:[
     {k:'file',l:'Send the original to',t:'seg',o:['File cabinet','Shredder',"Owner's lawyer","Dawn's desk"]},
@@ -660,18 +660,18 @@ function receiptHTML(s){const b=bill(s);const L=(a,v,cls='')=>`<div class="rl ${
 const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
 function esopNums(s){const shares=100000,price=s.val*1e6/shares,bought=Math.round(shares*s.pct/100),total=bought*price;
   const amort=(P,rt,n)=>{const r=rt/100,pay=P*r/(1-Math.pow(1+r,-n));let bal=P;const rows=[];for(let y=1;y<=n;y++){const int=bal*r,pr=y==n?bal:pay-int;bal=y==n?0:bal-pr;rows.push({y,int,pr,bal})}return {pay,rows}};
-  const out=amort(total,s.rate,s.term),ins=amort(total,s.irate,s.iterm);
+  const ins=amort(total,s.irate,s.iterm),bankAmt=Math.round(total*s.bpct/100),noteAmt=total-bankAmt;
   // principal-and-interest method: level payments release the same share of the suspense account each year
   const rel=Math.floor(bought/s.iterm);let left=bought;ins.rows.forEach((r,i)=>{const n=i==ins.rows.length-1?left:rel;r.rel=n;left-=n;r.susp=left});
-  return {shares,price,bought,total,outPay:out.pay,pay:ins.pay,rows:ins.rows,rel}}
+  return {shares,price,bought,total,bankAmt,noteAmt,pay:ins.pay,rows:ins.rows,rel}}
 function spaHTML(s){const N=esopNums(s),co=`${s.owner.split(' ')[0]}'s ${s.biz} Co.`;
   const L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
-  return `<div class="doc">${L('Seller',s.owner)}${L('Company',co)}${L('Employees',s.emp)}${L('Valuation',usd(s.val*1e6))}${L('ESOP buys',s.pct+'% · '+N.bought.toLocaleString('en-US')+' shares')}${L('Price',usd(N.total))}</div>`}
-function outsideHTML(s){const L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
-  return `<div class="loanhd"><small>OUTSIDE LOAN</small><b>${s.src=='Bank'?s.bank:'Seller Note · '+s.owner}</b></div><div class="doc">${L('Rate',s.rate+'%')}${L('Term',s.term+' yrs')}</div>`}
+  return `<div class="doc">${L('Seller',s.owner)}${L('Buyer','ESOP Trust · Dawn, Independent Trustee')}${L('Company',co+' · '+s.emp+' employees')}${L('Appraised value',usd(s.val*1e6))}${L('Shares sold',s.pct+'% · '+N.bought.toLocaleString('en-US')+' shares')}${L('Purchase price',usd(N.total))}</div>`}
+function outsideHTML(s){const N=esopNums(s),L=(a,b)=>`<div class="dl2"><span>${a}</span><b>${b}</b></div>`;
+  return `<div class="loanhd"><small>SENIOR TERM LOAN AGREEMENT</small><b>${s.bank}</b></div><div class="doc">${L('Amount',usd(N.bankAmt)+' ('+s.bpct+'%)')}${L('Rate · Term',s.rate+'% · '+s.term+' yrs')}</div><div class="loanhd"><small>SUBORDINATED PROMISSORY NOTE</small><b>Payable to ${s.owner}</b></div><div class="doc">${L('Amount',usd(N.noteAmt)+' ('+(100-s.bpct)+'%)')}${L('Rate · Term',s.nrate+'% · '+s.nterm+' yrs')}</div>`}
 function loanHTML(s){const N=esopNums(s),n=v=>Math.round(v).toLocaleString('en-US'),k=v=>'$'+(v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1e3)+'K');
   const R=N.rows,show=[R[0],R[1],null,R[R.length-1]];
-  return `<div class="loanhd"><small>INSIDE LOAN · COMPANY → ESOP TRUST</small><b>${s.irate}% · ${s.iterm} years</b></div><table class="amort big"><tr><th>Year</th><th>Payment</th><th>Balance</th><th>Shares released</th><th>Left in suspense</th></tr>${show.map(r=>r?`<tr><td>${r.y}</td><td>${k(N.pay)}</td><td>${r.bal?k(r.bal):'$0'}</td><td>${n(r.rel)}</td><td>${n(r.susp)}</td></tr>`:'<tr><td colspan="5">⋮</td></tr>').join('')}</table>`}
+  return `<div class="loanhd"><small>ESOP LOAN AGREEMENT · EXHIBIT B</small><b>Amortization Schedule · ${usd(N.total)} · ${s.irate}% · ${s.iterm} yrs</b></div><table class="amort big"><tr><th>Year</th><th>Payment</th><th>Balance</th><th>Shares released (P+I)</th><th>Left in suspense</th></tr>${show.map(r=>r?`<tr><td>${r.y}</td><td>${k(N.pay)}</td><td>${r.bal?k(r.bal):'$0'}</td><td>${n(r.rel)}</td><td>${n(r.susp)}</td></tr>`:'<tr><td colspan="5">⋮</td></tr>').join('')}</table>`}
 const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)].filter(x=>!(st.id=='karaoke'&&/buying bourbon/.test(x.t)));
 const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
 const SI=Object.fromEntries(ST.map((s,i)=>[s.id,i]));
@@ -927,7 +927,7 @@ function renderBoard(){const sc=G.sched[G.i],st=G.st,s=G.s;renderFam(st,s);setTi
 function startStage(){
   const sc=G.sched[G.i],st=ST[SI[sc.id]];
   const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn']),heidi:P(['Pouring the red','Already on the couch','Running late']),haily:P(['Bringing bourbon','Talking golf with Ryan','Raiding the snacks']),heidiS:P(['Picking the next song','Checking the water temp','Checking her emails from Brad']),hailyS:P(['Refilling drinks','Ordering crab rangoon','Inside eating a monster cookie']),ella:P(['Eating monster cookies','Playing with the dogs','Asking for one more cookie']),aubry:P(['Eating monster cookies','On her phone','Sneaking Kasha a cookie'])};
-  for(const [k,,g] of st.vars)s[k]=g();
+  for(const [k,,g] of st.vars)s[k]=g(s);
   if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.area=G.trip.area;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
   if(st.id=='gate'){s.from=P(['OMA','DEN','CLT','ATL','DFW','PHX','BOS','MSP','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
   if(st.id=='bears'||st.id=='bears2'){s.rcol=P(JCOL);s.tcol=P(JCOL)}
