@@ -214,7 +214,7 @@ body:not(.tv) #famWrap{display:none}
 
 .t-golf{background:#fff;color:#16361f;margin-top:12px}.t-golf .hd{background:#1f6b3a;color:#fff}
 .t-golf table{width:calc(100% - 20px);margin:8px 10px 0;border-collapse:collapse;font-size:11px;text-align:center;table-layout:fixed}
-.t-golf td,.t-golf th{border:1px solid #b9d3bf;padding:2px 0}.t-golf th{background:#e8f3ea;font-weight:900}.t-golf td.o{background:#fde2e2;font-weight:900}
+.t-golf td,.t-golf th{border:1px solid #b9d3bf;padding:2px 0}.t-golf th{background:#e8f3ea;font-weight:900}.t-golf td.t{font-weight:900;background:#f4f1df}.t-golf td.o{background:#fde2e2;font-weight:900}
 .t-cert{background:#fffaf0;color:#3b2a08;margin-top:12px;border:8px double #b08d3c;font-family:Georgia,serif}.t-cert .hd{text-align:center}.t-cert .hd b{font-family:Georgia,serif;font-size:20px;color:#7a5a12}.t-cert .seal{width:54px;height:54px;border-radius:50%;background:radial-gradient(#d9a62e,#a8741a);margin:4px auto 0;box-shadow:0 0 0 4px #f3d27a inset}
 .t-couch{background:#1b2a4a;color:#fff;margin-top:12px}.t-couch svg{display:block;width:100%}
 .t-key dl{display:none!important}body.tv.hotelonly #dawnSays{display:none}.t-key{background:#f3ead8;color:#1b1a20;padding-top:14px}.t-key .hd{display:none}.kcard{margin:0 14px;aspect-ratio:1.586;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 14px rgba(0,0,0,.4)}.kcard svg{width:38%;max-height:55%}.kcard svg.wide{width:88%;max-height:62%}.kcard b{font-family:"Bowlby One";font-weight:400;font-size:28px;letter-spacing:.04em}
@@ -524,7 +524,7 @@ const ST=[
     {k:'bartip',l:'Tip the bartender',t:'seg',o:['$1','$2','$5','No tip']}]}]},
 {id:'evan',name:'Dinner with Evan',blurb:'Dawn drove to Omaha to take Evan to dinner at The Drover. The check is on the TV. Now wrap it up.',
  vars:[['golf','Evan\'s golf score today',()=>I(84,101)],['bet','Evan\'s golf bet',()=>P(['Won','Lost','Push'])],['tbl','Table',()=>I(3,28)],['server','Server',()=>P(['Brenda','Marco','Shelby','Kyle'])],['es',"Evan's steak",()=>P(['Ribeye','Filet','New York Strip','Prime Rib'])],['et',"Evan's steak temp",()=>P(['Rare','Medium rare','Medium','Well done'])],['ds',"Dawn's order",()=>P(['Filet','Sirloin','Wedge salad'])],['apps','Appetizers',()=>shuf(APPS.map(a=>a[0]),Math.random).slice(0,I(1,2)).join(' + ')],['wine',"Dawn's glasses of red",()=>I(2,4)],['tipp','Tip %',()=>P([15,18,20,25])],['mm','Minute',()=>I(5,58)]],
- conds:[c('Evan ordered the Ribeye',s=>s.es=='Ribeye'),c("Evan's steak was Well done",s=>s.et=='Well done'),c('they ordered 2 appetizers',s=>s.apps.includes(' + ')),c('they ordered the Shrimp cocktail',s=>s.apps.includes('Shrimp')),c('they ordered the Crab cakes',s=>s.apps.includes('Crab')),c('Dawn had 4 glasses of red',s=>s.wine==4),c('Dawn tipped 20% or more',s=>s.tipp>=20),c('the total is over $200',s=>bill(s).total>200),c('Dawn had 3 glasses of red',s=>s.wine==3),c('Dawn ordered the Wedge salad',s=>s.ds=='Wedge salad'),c('the server was Brenda',s=>s.server=='Brenda'),c('Evan lost his golf bet',s=>s.bet=='Lost'),c("Evan's golf score is over 95",s=>s.golf>95),c('Evan made 8 or more pars',s=>golfPars(s)>=8),c('Evan made 5 or fewer pars',s=>golfPars(s)<=5),c("Evan's back nine was worse than his front nine",s=>{const [f,b]=golfFront(s);return b>f})],
+ conds:[c('Evan ordered the Ribeye',s=>s.es=='Ribeye'),c("Evan's steak was Well done",s=>s.et=='Well done'),c('they ordered 2 appetizers',s=>s.apps.includes(' + ')),c('they ordered the Shrimp cocktail',s=>s.apps.includes('Shrimp')),c('they ordered the Crab cakes',s=>s.apps.includes('Crab')),c('Dawn had 4 glasses of red',s=>s.wine==4),c('Dawn tipped 20% or more',s=>s.tipp>=20),c('the total is over $200',s=>bill(s).total>200),c('Dawn had 3 glasses of red',s=>s.wine==3),c('Dawn ordered the Wedge salad',s=>s.ds=='Wedge salad'),c('the server was Brenda',s=>s.server=='Brenda'),c("Evan's golf score is over 95",s=>s.golf>95),c('Evan made 8 or more pars',s=>golfPars(s)>=8),c('Evan made 5 or fewer pars',s=>golfPars(s)<=5),c("Evan's back nine was worse than his front nine",s=>{const [f,b]=golfFront(s);return b>f})],
  sts:[
   {n:'At the table',fin:'Flag down the server',c:[
     {k:'tell',l:'What to tell the server',t:'seg',o:['Everything was perfect','The steak was a little overdone','Can we get boxes?','Just the check, please']},
@@ -873,8 +873,11 @@ function golfHoles(s){const par=[4,4,3,5,4,4,3,4,5,4,3,4,5,4,4,3,5,4],r=rng(hash
 const golfPars=s=>{const {par,st}=golfHoles(s);return st.filter((v,i)=>v==par[i]).length};
 const golfFront=s=>{const {st}=golfHoles(s);return [st.slice(0,9).reduce((a,b)=>a+b,0),st.slice(9).reduce((a,b)=>a+b,0)]};
 function golfCard(s){const {par,st}=golfHoles(s);
-  const row=(a,b)=>`<tr><th>Hole</th>${a.map((_,i)=>`<th>${i+b+1}</th>`).join('')}</tr><tr><th>Par</th>${a.map((_,i)=>`<td>${par[i+b]}</td>`).join('')}</tr><tr><th>Evan</th>${a.map((v,i)=>`<td class="${v>par[i+b]?'o':''}">${v}</td>`).join('')}</tr>`;
-  return `<table>${row(st.slice(0,9),0)}</table><table>${row(st.slice(9),9)}</table>`}
+  const sum=v=>v.reduce((x,y)=>x+y,0);
+  // extra: [heading, par, score] for the columns after the nine holes; the front card keeps a blank one so both line up
+  const row=(a,b,extra)=>{const P=par.slice(b,b+9);return `<tr><th>Hole</th>${a.map((_,i)=>`<th>${i+b+1}</th>`).join('')}${extra.map(x=>`<th>${x[0]}</th>`).join('')}</tr><tr><th>Par</th>${P.map(v=>`<td>${v}</td>`).join('')}${extra.map(x=>`<td class="t">${x[1]}</td>`).join('')}</tr><tr><th>Evan</th>${a.map((v,i)=>`<td class="${v>P[i]?'o':''}">${v}</td>`).join('')}${extra.map(x=>`<td class="t">${x[2]}</td>`).join('')}</tr>`};
+  const f=st.slice(0,9),k=st.slice(9);
+  return `<table>${row(f,0,[['OUT',sum(par.slice(0,9)),sum(f)],['','','']])}</table><table>${row(k,9,[['IN',sum(par.slice(9)),sum(k)],['TOT',sum(par),sum(st)]])}</table>`}
 function fan(x,num,name,beard){return `<g transform="translate(${x},0)">
   <rect x="-26" y="70" width="52" height="56" rx="14" fill="#0b1a33"/><rect x="-26" y="70" width="52" height="8" fill="#f26a21"/>
   <rect x="-40" y="78" width="16" height="34" rx="8" fill="#0b1a33"/><rect x="24" y="78" width="16" height="34" rx="8" fill="#0b1a33"/>
@@ -910,7 +913,7 @@ const THEME={
  pack:(sc,s)=>({cls:'t-phone',keys:[],hd:'',body:phoneHTML(s)}),
  hotel:(sc,s)=>({cls:'t-key',hd:'',keys:[],body:keyCard(s.status,s.chain,s.dest)+drinkTicket(1,'a',s.t1)+drinkTicket(2,'b',s.t2),extra2:{cls:'t-door',hd:'',body:roomDoor(s.door,s.room)}}),
  evan:(sc,s)=>({cls:'t-check',keys:[],hd:`<b>THE DROVER</b><small>STEAKHOUSE · OMAHA</small>`,ft:receiptHTML(s),
-   extra:{cls:'t-golf',keys:['golf','bet'],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s),ft:`TOTAL ${s.golf} · BET: ${s.bet.toUpperCase()}`}}),
+   extra:{cls:'t-golf',keys:[],hd:`<small>OFFICIAL SCORECARD</small><b>EVAN'S ROUND</b>`,body:golfCard(s)}}),
  esop:(sc,s)=>({cls:'t-contract',keys:[],hd:`<small>EXHIBIT A</small><b>Stock Purchase Agreement</b>`,body:spaHTML(s),ft:`${s.stain=='Yes'?'<div class="ring"></div>':''}`,
    extra:{cls:'t-loan',keys:[],hd:'',body:outsideHTML(s)},extra2:{cls:'t-loan wide',keys:[],hd:'',body:loanHTML(s)}}),
  wine:(sc,s)=>({cls:'t-label',hd:`<small>CHÂTEAU DAWN</small><b>Friday Night Reserve</b>`,ft:'BOTTLED AFTER A LONG WEEK · 750 ML'}),
