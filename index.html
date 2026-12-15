@@ -30,6 +30,11 @@ if(!Array.prototype.flatMap)Array.prototype.flatMap=function(f){return [].concat
 if(!Object.fromEntries)Object.fromEntries=function(e){var o={};e.forEach(function(x){o[x[0]]=x[1]});return o};
 window.onerror=function(m,u,l){var d=document.getElementById('oops');if(!d){d=document.createElement('div');d.id='oops';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b00020;color:#fff;font:14px sans-serif;padding:10px';d.onclick=function(){d.parentNode.removeChild(d)};(document.body||document.documentElement).appendChild(d)}d.innerHTML='';d.appendChild(document.createTextNode('Something broke on this device: '+m+' (line '+l+'). Tap to close.'))};
 </script>
+<style>
+body.tv .famcard b{font-size:28px}body.tv .famcard span{font-size:22px}body.tv .famcard .hhi{width:84px;height:88px}body.tv .famcard .hhi svg{height:82px;max-height:82px;max-width:76px}
+body.tv .famgrid.two .famcard b{font-size:23px}body.tv .famgrid.two .famcard span{font-size:17px}body.tv .famgrid.two .famcard .hhi{width:58px;height:80px}body.tv .famgrid.two .famcard .hhi svg{height:76px;max-height:76px;max-width:58px}
+body.tv .famgrid.three .famcard b{font-size:24px}body.tv .famgrid.three .famcard span{font-size:17px}body.tv .famgrid.three .famcard .hhi,body.tv .famgrid.three .jcard .hhi{width:76px;height:82px}body.tv .famgrid.three .famcard .hhi svg{height:78px;max-height:78px;max-width:74px}
+</style>
 </head>
 <body>
 
@@ -385,6 +390,10 @@ body.tv .road svg{height:150px;width:auto;shape-rendering:crispEdges;flex:none}
 body.tv .road p{margin:0;font-size:22px;font-weight:800;line-height:1.35}
 body.tv #dawnSays{font-size:20px;margin-top:14px}
 body.tv #game{max-width:none}
+/* TV pop-up screens: readable from the couch */
+body.tv .ovc{width:1180px;max-width:96vw;font-size:25px;line-height:1.35;max-height:none;padding:20px 32px}
+body.tv .ovc h2{font-size:42px;margin:0 0 4px}body.tv .ovc .codeShow{font-size:128px}body.tv .ovc button.big{font-size:28px}
+body.tv .ovc .tvchars{gap:12px;margin:14px 0;font-size:28px}body.tv .ovc .tvchars div{padding:12px 4px}body.tv .ovc .tvchars svg{max-width:104px;margin-bottom:8px}
 body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 #dawn{padding:10px 12px 120px;max-width:700px;margin:0 auto}
 .dbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:10px}
@@ -1360,12 +1369,12 @@ function playIntro(then){
 }
 // ---------- TV host ----------
 const newRoomCode=()=>Array.from({length:4},()=>LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('');
-const tvZoom=()=>{const z=Math.max(.6,Math.min(innerWidth/1280,innerHeight/720));$('#game').style.zoom=z;$('#ovc').style.zoom=z*.8};
+const tvZoom=()=>{const z=Math.max(.6,Math.min(innerWidth/1280,innerHeight/720));$('#game').style.zoom=z;$('#ovc').style.zoom=z};
 async function hostTV(){
   MUSIC.start('title');
   ROLE='tv';document.body.classList.add('tv');show('game');tvZoom();addEventListener('resize',tvZoom);$('#famWrap').after($('#dawnSays'));
   CODE=newRoomCode();if(await NET.get(room('meta')))CODE=newRoomCode();
-  G={code:CODE,i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip()};$('#codeBig').textContent=CODE;$('#scoreEl').textContent=0;
+  G={code:CODE,i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip(),game:newMatch()};$('#codeBig').textContent=CODE;$('#scoreEl').textContent=0;
   await NET.set(`rooms/${CODE}`,{meta:{created:Date.now()},view:{phase:'lobby'}});VIEW={phase:'lobby'};
   NET.on(room('players'),pl=>{G.players=pl||{};if(G.i<0&&!READERS)tvLobby()});
   NET.onChild(room('input'),(k,a)=>{NET.remove(room('input/'+k));tvInput(a)});
