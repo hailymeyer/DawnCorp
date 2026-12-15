@@ -262,6 +262,11 @@ body.tv .t-contract .sig{display:inline-block;margin-right:14px}
 .pass .tear{border-top:2px dashed #b9c6e4;margin:0 10px;position:relative}
 .pass .codes{display:flex;gap:10px;align-items:center;padding:10px 14px}
 .pass .gc{color:#c0261d}
+.airport{width:100%;max-width:640px;display:flex;flex-direction:column;gap:14px}body.tv .airport{width:640px}
+.deps{background:#05080f;border:3px solid #2a3a63;border-radius:12px;padding:10px 14px;color:#f4f1e8}.deps .dh{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;letter-spacing:.08em}.deps .dh b{font-family:"Bowlby One";font-weight:400;font-size:20px;color:#ffd23f}
+.deps table{width:100%;border-collapse:collapse;margin-top:6px}.deps th{text-align:left;font-size:10px;letter-spacing:.1em;color:#7d8db0;padding:2px 4px}.deps td{font-family:monospace;font-weight:700;font-size:16px;padding:5px 4px;border-top:1px solid #1d2a48;white-space:nowrap}
+.deps td.ok{color:#5ee08a}.deps td.late{color:#ffb020}.deps td.now{color:#5fd0ff}.deps td.chg{color:#ff5a4f}.deps .tsa{margin-top:6px;font-size:13px;font-weight:900;letter-spacing:.08em;color:#b9c6e4}.deps .tsa b{color:#fff}
+.pass.land .lb{display:flex}.pass.land .pb{flex:1;grid-template-columns:repeat(4,auto);align-content:start}.pass.land .w2{grid-column:span 2}.pass.land .codes{flex:0 0 130px;flex-direction:column;justify-content:center;border-left:2px dashed #b9c6e4;padding:10px}.pass.land .codes svg{max-width:100%}.pass.land .sn{font-size:10px;font-weight:900;letter-spacing:.15em}
 .bubble{margin-top:12px;background:var(--or);color:#fff;border-radius:14px;padding:10px 14px;font-weight:700}
 .bubble b{font-family:"Bowlby One";font-weight:400}
 #stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
@@ -546,8 +551,8 @@ const ST=[
     {k:'line',l:'Line',t:'seg',o:['PreCheck','Regular','CLEAR']},
     {k:'shoes',l:'Shoes',t:'seg',o:['Shoes on','Shoes off']}]},
   {n:'Gate',fin:'Run to the gate',c:[
-    {k:'conc',l:'Concourse',t:'seg',o:['A','B','C','D'],fixed:s=>s.oc,fixedT:'Go to the concourse on the board. <b>If the gate changes, use the NEW one.</b>'},
-    {k:'gnum',l:'Gate number',t:'num',fixed:s=>s.on,fixedT:'Go to the gate on the board. <b>If the gate changes, use the NEW one.</b>'}]},
+    {k:'conc',l:'Concourse',t:'seg',o:['A','B','C','D'],fixed:s=>s.oc,fixedT:'Find Dawn\'s flight number on the departure board and tap its concourse. <b>If the gate changes, use the NEW one.</b>'},
+    {k:'gnum',l:'Gate number',t:'num',fixed:s=>s.on,fixedT:'Enter the gate number beside Dawn\'s flight on the departure board. <b>If the gate changes, use the NEW one.</b>'}]},
   {n:'Board',fin:'Board the plane',c:[
     {k:'snack',l:'Grab on the way',t:'seg',o:['Starbucks','Dunkin\'','Hotel coffee','Airport bar Bloody Mary']},
     {k:'when',l:'Board at',t:'seg',o:['Pre-board','Group call','Last call']}]}]},
@@ -706,7 +711,7 @@ function table(seed,pool,opts,must){
 }
 const RC={};
 // What is on each day's screen, one pattern per extra document; anything unmatched is the first document
-const DOCS={pack:[/snows|rains|freezing|high is/],esop:[/bank|seller note/,/ESOP loan|shares are released/],hotel:[/door|room /,/ticket/],evan:[/golf|pars|nine/],bears:[/wearing|jersey/],bears2:[/wearing|jersey/]};
+const DOCS={gate:[/status|Delayed|PreCheck|concourse/],pack:[/snows|rains|freezing|high is/],esop:[/bank|seller note/,/ESOP loan|shares are released/],hotel:[/door|room /,/ticket/],evan:[/golf|pars|nine/],bears:[/wearing|jersey/],bears2:[/wearing|jersey/]};
 function groupsOf(st){const x=DOCS[st.id]||[];
   return [st.conds.filter(c=>!x.some(r=>r.test(c.t))),...x.map(r=>st.conds.filter(c=>r.test(c.t))),poolOf(st).filter(c=>!st.conds.includes(c))]}
 function rulesFor(code,st){
@@ -881,16 +886,24 @@ function barcode(seed){const r=rng(hash(seed));let x=0,h='';while(x<200){const w
 function qr(seed){const r=rng(hash(seed)),n=21;let h='';const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!f&&r()<.48)h+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
   return `<svg viewBox="-1 -1 23 23" style="width:76px;height:76px;flex:none;fill:#0b1a33;background:#fff">${fin(0,0)+fin(14,0)+fin(0,14)+h}</svg>`}
+// Dawn's flight hides among others; the decoys stay put when her gate changes
+function departures(sc,s){const r=rng(hash(G.code+'board'+s.fno)),pick=a=>a[Math.floor(r()*a.length)],num=()=>100+Math.floor(r()*2900),
+  codes={Southwest:'WN',Delta:'DL',American:'AA',United:'UA'},
+  to=shuf(['ORD','DFW','MSP','PHX','BOS','MCO','CLT','DEN'].filter(x=>x!=s.from),r).slice(0,4);
+  to[0]='STL';
+  const rows=to.map((d,i)=>({to:d,no:codes[i?pick(Object.keys(codes)):s.air]+' '+num(),gate:pick(['A','B','C','D'])+(1+Math.floor(r()*30)),st:pick(['On time','On time','Delayed','Boarding now']),min:s.min+[-35,-15,20,45][i]}));
+  rows.push({to:'STL',no:s.fno,gate:s.oc+s.on,st:s.fs,min:s.min});
+  rows.sort((a,b)=>a.min-b.min);
+  const cls={'On time':'ok','Delayed':'late','Boarding now':'now','Gate change':'chg'};
+  return `<div class="deps"><div class="dh"><b>✈ DEPARTURES</b><span>${s.from} AIRPORT</span></div>
+  <table><tr><th>TIME</th><th>TO</th><th>FLIGHT</th><th>GATE</th><th>STATUS</th></tr>${rows.map(x=>`<tr><td>${clock(x.min)}</td><td>${x.to}</td><td>${x.no}</td><td>${x.gate}</td><td class="${cls[x.st]}">${x.st.toUpperCase()}</td></tr>`).join('')}</table>
+  <div class="tsa">TSA LINE: <b>${s.tsa.toUpperCase()}</b></div></div>`}
 function boardingPass(sc,s){const seed=G.code+'pass';
-  return `<div class="pass"><div class="ph"><b>${s.air}</b><span>BOARDING PASS</span></div>
-  <div class="pb"><div style="grid-column:1/-1"><small>PASSENGER</small><span>DAWN</span></div>
-  <div><small>DATE OF BIRTH</small><span>12/24/1979</span></div><div><small>FLIGHT</small><span>${s.fno}</span></div>
-  <div class="route">${s.from}<i>✈</i>STL</div>
-  <div><small>DATE</small><span>${sc.day.slice(0,3).toUpperCase()} · ${clock(s.min)}</span></div><div><small>SEAT</small><span>${s.seat}</span></div>
-  <div class="big"><small>CONCOURSE</small><span>${s.oc}</span></div><div class="big"><small>GATE</small><span>${s.on}</span></div>
-  <div><small>GROUP</small><span>${s.grp}</span></div><div><small>STATUS</small><span class="${s.fs=='Gate change'?'gc':''}">${s.fs.toUpperCase()}</span></div>
-  <div style="grid-column:1/-1"><small>TSA LINE</small><span>${s.tsa}</span></div></div>
-  <div class="tear"></div><div class="codes">${qr(seed)}<div style="flex:1;min-width:0">${barcode(seed)}<div style="font-size:11px;font-weight:900;letter-spacing:.2em;text-align:center">${(hash(seed)%1e10+'').padStart(10,'0')}</div></div></div></div>`}
+  return `<div class="airport">${departures(sc,s)}<div class="pass land"><div class="ph"><b>${s.air}</b><span>BOARDING PASS</span></div>
+  <div class="lb"><div class="pb"><div class="route">${s.from}<i>✈</i>STL</div>
+  <div class="w2"><small>PASSENGER</small><span>DAWN</span></div><div class="w2"><small>DATE OF BIRTH</small><span>12/24/1979</span></div>
+  <div><small>FLIGHT</small><span>${s.fno}</span></div><div><small>DATE</small><span>${sc.day.slice(0,3).toUpperCase()} · ${clock(s.min)}</span></div><div><small>SEAT</small><span>${s.seat}</span></div><div><small>GROUP</small><span>${s.grp}</span></div></div>
+  <div class="codes">${qr(seed)}${barcode(seed)}<div class="sn">${(hash(seed)%1e10+'').padStart(10,'0')}</div></div></div></div></div>`}
 function golfHoles(s){const par=[4,4,3,5,4,4,3,4,5,4,3,4,5,4,4,3,5,4],r=rng(hash(G.code+'golf'+s.golf)),st=[...par];let extra=s.golf-72;
   while(extra>0){const i=Math.floor(r()*18);if(st[i]-par[i]<3){st[i]++;extra--}}return {par,st}}
 const golfPars=s=>{const {par,st}=golfHoles(s);return st.filter((v,i)=>v==par[i]).length};
