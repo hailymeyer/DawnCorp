@@ -119,6 +119,7 @@ input,select{width:100%;font-size:18px;padding:12px;border-radius:12px;border:2p
     <label for="codeIn">Room code</label>
     <input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD">
     <p class="err" id="joinErr"></p>
+    <p id="diag" style="font-size:12px;color:var(--dim);margin:0 0 8px"></p>
     <button class="big pri" style="width:100%" id="openManual">Next</button>
     </div>
     <div id="joinStep2" class="hide">
@@ -845,11 +846,14 @@ function renderManual(){
   const st=ST[SI[M.tab]];$('#mBody').innerHTML=manualStage(st)+manualIntFor(st);
 }
 $('#mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){M.tab=b.dataset.tab;renderManual();scrollTo(0,0)}});
-$('#joinBtn').onclick=()=>{show('join');$('#codeIn').focus()};
+$('#joinBtn').onclick=()=>{show('join');const v=(navigator.userAgent.match(/OS (\d+[_\d]*)/)||[])[1];
+  $('#diag').textContent='Version 12/14-B · '+(v?'iOS '+v.replace(/_/g,'.'):'this device')+' · game server: '+(window.dcOnline?'connected':LOCAL?'test mode':'not connected yet');$('#codeIn').focus()};
 const cleanCode=()=>$('#codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(0)$('#codeIn').addEventListener('input',()=>{const c=cleanCode(),n=/^[A-Z]{3}[3-7]$/.test(c)?+c[3]:0,cur=$('#meIn').value;
   if(n){$('#meIn').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">Reader ${i+1}</option>`).join('');$('#meIn').value=Math.min(+cur,n);$('#nInfo').textContent=`${n} readers in this game.`}else $('#nInfo').textContent=''});
 $('#openManual').onclick=()=>joinRoom();
+$('#codeIn').addEventListener('input',()=>{if(/^[A-Z]{4}$/.test(cleanCode())){$('#codeIn').blur();joinRoom()}});
+$('#openManual').addEventListener('touchend',e=>{e.preventDefault();$('#codeIn').blur();joinRoom()});
 // the keyboard's Return key works too, since it can cover the Next button on an iPad
 $('#codeIn').addEventListener('keydown',e=>{if(e.key=='Enter'||e.keyCode==13){e.preventDefault();e.target.blur();joinRoom()}});
 if(0)$('#openManual').onclick=()=>{
@@ -1272,7 +1276,7 @@ if(FIREBASE_CONFIG&&window.firebase){
     onChild:(p,cb)=>{db.ref(p).on('child_added',x=>cb(x.key,x.val()))},
     claim:(p,v)=>db.ref(p).transaction(c=>c&&c.dev!=v.dev?undefined:v).then(r=>r.committed)};
   let first=true;setTimeout(()=>first=false,4000);
-  db.ref('.info/connected').on('value',x=>{if(!first||x.val())netWarn(x.val()?'':'Reconnecting…')});
+  db.ref('.info/connected').on('value',x=>{window.dcOnline=!!x.val();const d=$('#diag');if(d)d.textContent=d.textContent.replace(/server: .*/,'server: '+(x.val()?'connected':'not connected yet'));if(!first||x.val())netWarn(x.val()?'':'Reconnecting…')});
 }else{
   // Local test mode: tabs on ONE device share state. Real play needs the Firebase config above.
   LOCAL=true;const LS='dcdb',bc=('BroadcastChannel' in window)?new BroadcastChannel('dcdb'):null;let DB={};const subs=[];
@@ -1406,7 +1410,12 @@ function tvInput(a){
 }
 
 // ---------- Phones: join + character select ----------
+let joining=false;
 async function joinRoom(){
+  if(joining||CODE)return;joining=true;
+  try{await joinNow()}finally{joining=false}
+}
+async function joinNow(){
   const code=cleanCode();
   if(!/^[A-Z]{4}$/.test(code)){$('#joinErr').textContent='Room codes are 4 letters, like ABCD.';return}
   $('#joinErr').textContent='Checking…';
