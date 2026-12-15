@@ -19,6 +19,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .t-door{background:#d8cdb6;padding:14px 14px 0;display:flex}.t-door .hd,.t-door dl,.t-key dl{display:none!important}.door{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 24px 26px;border:9px solid #4a3b2a;border-bottom:0}.door .plate{background:#f4e7b8;border:3px solid #8a6d1d;border-radius:6px;padding:4px 18px;font-family:"Bowlby One";font-size:44px;color:#2b1d00}.door .pane{display:block;align-self:stretch;flex:1;border:4px solid rgba(0,0,0,.25)}.door .handle{position:absolute;right:8px;top:54%;width:18px;height:18px;border-radius:50%;background:#e2c15a;box-shadow:0 -22px 0 -4px #222}body.tv.hotelonly #passWrap{align-items:stretch}body.tv #passWrap{min-width:0}body.tv.hotelonly #passWrap{flex-wrap:nowrap}body.tv #passWrap>.sb.t-door{flex:0 0 190px}body .t-key{background:none;box-shadow:none;overflow:visible;padding:0}.t-key .kcard{margin:0}.tix{display:flex;align-items:center;gap:10px;width:74%;margin-top:22px;padding:0 16px 0 0;position:relative;background:#f2b134;color:#3a1600;border-radius:6px;box-shadow:0 5px 10px rgba(0,0,0,.45)}.tix.a{transform:rotate(-5deg);margin-left:2%}.tix.b{transform:rotate(4deg);margin-left:24%;background:#e8604c;margin-bottom:12px}.tix::before,.tix::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#0b1a33}.tix::before{left:-9px}.tix::after{right:-9px}.tix .stub{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:10px 10px 10px 16px;border-right:3px dashed currentColor;font-size:10px;font-weight:900;text-align:center}.tix .main{flex:1;text-align:center;padding:8px 0}.tix .main b{display:block;font-family:"Bowlby One";font-weight:400;font-size:21px}.tix .main small{display:block;font-size:10px;font-weight:900;letter-spacing:.1em}.tix svg{width:32px;height:32px;flex:none}
+body.tv #famWrap h3{font-size:24px;margin:0 0 8px}body.tv #famWrap .famgrid+h3,body.tv #famWrap .road+h3{margin-top:12px}body.tv .road{padding:12px 14px;gap:14px}body.tv .road svg{height:110px}body.tv .road p{font-size:19px}body.tv .road p.todo{margin-top:8px;color:#ffd23f}body.tv .famgrid{gap:8px}body.tv .famcard{padding:8px 12px}body.tv .famgrid.two{grid-template-columns:1fr 1fr}body.tv .famgrid.two .famcard{flex-direction:column;text-align:center;gap:4px;padding:8px}body.tv .famgrid.two .famcard b{font-size:20px}body.tv .famgrid.two .famcard span{font-size:17px}body.tv .famgrid.two .hhi,body.tv .famgrid.two .jcard .hhi{width:64px;height:68px}body.tv .famgrid.two .hhi svg{height:64px;max-height:64px}
+body.tv .famgrid.three{grid-template-columns:1fr 1fr 1fr}body.tv .famgrid.three .famcard{flex-direction:column;text-align:center;gap:2px;padding:6px}body.tv .famgrid.three .famcard b{font-size:19px}body.tv .famgrid.three .famcard span{font-size:15px}body.tv .famgrid.three .hhi,body.tv .famgrid.three .jcard .hhi{width:56px;height:60px}body.tv .famgrid.three .hhi svg{height:56px;max-height:56px}body.tv .famgrid.two .famcard{flex-direction:row;text-align:left;gap:8px;padding:6px 8px}body.tv .famgrid.two .hhi{width:44px;height:58px;flex:none}body.tv .famgrid.two .hhi svg{height:54px;max-height:54px;max-width:44px}body.tv .famgrid.two .famcard span{font-size:15px;line-height:1.2}body.tv .famgrid.two .famcard b{font-size:18px}
 </style>
 </head>
 <body>
@@ -648,7 +650,7 @@ const HH={
   aubry:{l:'Aubry',v:s=>s.aubry,c:[c('Aubry is on her phone',s=>s.aubry=='On her phone'),c('Aubry is sneaking Kasha a cookie',s=>s.aubry=='Sneaking Kasha a cookie')]},
   luna:{l:'Luna',v:s=>s.luna,c:[c('Luna is carrying a slipper',s=>s.luna=='Carrying a slipper'),c('Luna is hiding',s=>s.luna=='Hiding')]}
 };
-const HHBY={pack:['ryan','kasha'],hotel:['ryan','kasha'],evan:['ryan','kasha'],wine:['ryan','luna','heidi','haily'],cookies:['tyler','kasha','eva'],karaoke:['ryan','heidiS','hailyS'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
+const HHBY={pack:['ryan','kasha'],hotel:['tyler','eva'],evan:['ryan','luna'],esop:['tyler','kasha'],gate:['ryan','eva'],wine:['ryan','luna','heidi','haily'],cookies:['tyler','kasha'],karaoke:['ryan','luna','heidiS','hailyS'],breakfast:['tyler','eva'],bears:['bears','luna'],bears2:['tyler','luna']};
 const sprSVG=sp=>{let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 ${sp.rows[0].length} ${sp.rows.length}">${h}</svg>`};
 const hhLook=(h,st,s)=>h=='ryan'?DC.looks[st.id=='karaoke'?'ryan_tub':'ryan_shirt']:h=='tyler'?(st.id=='bears2'&&s.tno?DC.jersey('tyler',s.tno):DC.looks.tyler_tee):h=='evan'?DC.looks.evan_golf:h=='heidi'?DC.looks.heidi_wine:h=='haily'?DC.looks.haily_wine:h=='heidiS'?DC.looks.heidi_tub:h=='hailyS'?DC.looks.haily_tub:h=='ella'?DC.looks.ella:h=='aubry'?DC.looks.aubry:DC.dogs[h]||null;
 const JCOL=['Navy','White','Orange'],JPAL={Navy:{T:'#0b1a33',O:'#f26a21'},White:{T:'#f2f2f2',O:'#0b1a33'},Orange:{T:'#f26a21',O:'#0b1a33'}};
@@ -676,7 +678,9 @@ function outsideHTML(s){const N=esopNums(s),L=(a,b)=>`<div class="dl2"><span>${a
 function loanHTML(s){const N=esopNums(s),n=v=>Math.round(v).toLocaleString('en-US'),k=v=>'$'+(v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1e3)+'K');
   const R=N.rows,show=[R[0],R[1],null,R[R.length-1]];
   return `<div class="loanhd"><small>ESOP LOAN AGREEMENT · EXHIBIT B</small><b>Amortization Schedule · ${usd(N.total)} · ${s.irate}% · ${s.iterm} yrs</b></div><table class="amort big"><tr><th>Year</th><th>Payment</th><th>Balance</th><th>Shares released (P+I)</th><th>Left in suspense</th></tr>${show.map(r=>r?`<tr><td>${r.y}</td><td>${k(N.pay)}</td><td>${r.bal?k(r.bal):'$0'}</td><td>${n(r.rel)}</td><td>${n(r.susp)}</td></tr>`:'<tr><td colspan="5">⋮</td></tr>').join('')}</table>`}
-const poolOf=st=>[...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)].filter(x=>!(st.id=='karaoke'&&/buying bourbon/.test(x.t)));
+const NOBOURBON=['wine','karaoke','bears','bears2'];
+const DRINKC=c('Ryan is drinking bourbon',s=>s.ryan=='drinking bourbon');
+const poolOf=st=>[...(['wine','bears','bears2'].includes(st.id)?[DRINKC]:[]),...st.conds,...(HHBY[st.id]||[]).flatMap(h=>HH[h].c)].filter(x=>!(NOBOURBON.includes(st.id)&&/buying bourbon/.test(x.t)));
 const JERSEY={4:'Swift',10:'Burden',15:'Odunze',18:'Williams',25:'Monangai',84:'Loveland',99:'Simmons'},JNUM=Object.keys(JERSEY).map(Number);
 const SI=Object.fromEntries(ST.map((s,i)=>[s.id,i]));
 const ctrls=st=>st.sts.flatMap(x=>x.c);
@@ -922,9 +926,22 @@ const THEME={
  breakfast:(sc,s)=>({cls:'t-ticket',hd:`<small>ORDER #024 · SUNDAY</small><b>TYLER'S BREAKFAST</b>`,ft:'½ LB BACON · BISCUITS · EGGS'}),
  bears:(sc,s)=>({cls:'t-score',keys:['wx'],hd:`<div class="bulbboard"><div class="bb-top">SOLDIER FIELD · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',}),
 };
-const FAMT={hotel:'Back at home',evan:'Back at home',pack:'Back at home',wine:"Who's around",cookies:'Around the house',karaoke:'While in the hot tub',breakfast:'Around the house',bears:'On the couch',bears2:'On the couch'};
+const FAMT={pack:'Around the House',hotel:'Back at Home',evan:'Back at Home',esop:'Back at Home',gate:'Back at Home',wine:'On the Couch',cookies:'In the Kitchen',breakfast:'In the Kitchen',karaoke:'In the Hot Tub',bears:'Watching the Game',bears2:'Watching the Game'};
+// Top of the right-hand panel on every event: what's going on, and what Dawn has to get done
+const SIT={pack:['Dawn flies out for work.','Pack her clothes, toiletries and extras.'],
+  hotel:['Dawn just got to her hotel.','Check in, get to her room and close out at the bar.'],
+  evan:['Dawn drove to Omaha to take Evan to dinner at The Drover.','Wrap up with the server and head out.'],
+  esop:['A retiring owner is selling to his employees.','Sign the docs, issue the shares and file it.'],
+  gate:['Dawn is flying home and the departures board has other plans.','Clear security, get to the gate and board.'],
+  wine:['Friday night. Dawn has earned this.','Open the wine and set the mood.'],
+  cookies:['Time for Dawn\'s famous monster cookies.','Mix the dough and scoop it.'],
+  karaoke:['Saturday night in the hot tub. It\'s Mariah time.','Fire up the tub and cue the music.'],
+  breakfast:['Half a pound of bacon, biscuits and eggs. Tyler is waiting.','Bake, cook and feed the dogs.'],
+  bears:['Sunday Bears game. Brandy is on her way.','Suit up, set out snacks and take her seat.'],
+  bears2:['The Bears are down at the half. Brandy is gone.','Lock in the luck, restock and watch the final drive.']};
+const sitHTML=st=>`<h3>The situation</h3><div class="road">${sprSVG(DC.looks.dawn_road)}<div><p>${SIT[st.id][0]}</p><p class="todo"><b>Dawn needs to:</b> ${SIT[st.id][1]}</p></div></div>`;
 function renderFam(st,s){const isB=st.id=='bears'||st.id=='bears2';const hs=(HHBY[st.id]||[]).filter(h=>h!='bears'&&!(isB&&h=='tyler'));
-  const jc=isB?[['Ryan',jerseySp('ryan',s.rno,s.rcol),s.rcol+' jersey'],['Tyler',jerseySp('tyler',s.tno,s.tcol),s.tcol+' jersey'+(st.id=='bears2'?' · '+s.mood:'')]].map(([n,sp,t])=>`<div class="famcard jcard"><span class="hhi">${sprSVG(sp)}</span><div><b>${n}</b><span>${t}</span></div></div>`).join(''):'';if(!hs.length){$('#famWrap').innerHTML=`<h3>On the road</h3><div class="road">${sprSVG(DC.looks.dawn_road)}<p>${st.blurb}</p></div>`;return}$('#famWrap').innerHTML=hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid">${jc}${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:''}
+  const jc=isB?[['Ryan',jerseySp('ryan',s.rno,s.rcol),s.rcol+' jersey'+(s.ryan=='drinking bourbon'?' · Drinking bourbon':'')],['Tyler',jerseySp('tyler',s.tno,s.tcol),s.tcol+' jersey'+(st.id=='bears2'?' · '+s.mood:'')]].map(([n,sp,t])=>`<div class="famcard jcard"><span class="hhi">${sprSVG(sp)}</span><div><b>${n}</b><span>${t}</span></div></div>`).join(''):'';$('#famWrap').innerHTML=sitHTML(st)+(hs.length?`<h3>${FAMT[st.id]||"What everyone's up to"}</h3><div class="famgrid${['',' ',' ',' three',' two'][hs.length+(isB?2:0)]||''}">${jc}${hs.map(h=>{const sp=hhLook(h,st,s);return `<div class="famcard"><span class="hhi">${sp?sprSVG(sp):''}</span><div><b>${HH[h].l}</b><span>${HH[h].v(s)}</span></div></div>`}).join('')}</div>`:'')}
 function fitBoard(){if(ROLE!='tv')return;const w=$('#passWrap');if(!w||w.classList.contains('hide'))return;
   let z=1.8;
   for(;z>.55;z-=.05){w.style.zoom=z;const r=w.getBoundingClientRect();if(r.bottom<=innerHeight-12&&r.right<=w.parentElement.getBoundingClientRect().right+2)break}
@@ -956,7 +973,7 @@ function startStage(){
   if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,4)*3;s.os=s.bs+P([3,4,7,8,10,11,14]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
   if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
   if(st.id=='evan')s.bet=s.golf<=85?'Won':s.golf<=95?'Push':'Lost';
-  if(st.id=='karaoke')while(s.ryan=='out buying bourbon')s.ryan=P(RYAN);
+  if(NOBOURBON.includes(st.id)){s.ryan=P([...RYAN.filter(a=>a!='out buying bourbon'),'drinking bourbon']);if(st.id=='karaoke'&&s.ryan=='drinking bourbon')s.rd='Bourbon';}
   if(st.id=='hotel'){s.dest=G.trip.dest;s.room=I(1,9)*100+I(1,20);s.door=P(Object.keys(DOORCOL));s.t1=P(Object.keys(TIXCOL));s.t2=P(Object.keys(TIXCOL));}if(st.id=='hotel'&&G.trip.arr)s.arr=G.trip.arr;if(st.id=='hotel')s.min={'On time':16*60+30,'Late':20*60+15,'Very late':23*60+45}[s.arr];
   const D=DIFF(G.i);
   Object.assign(G,{st,s,live:true,ev:null,time:D.time,mspd:100/(D.meter*10),barks:{ok:0,miss:0},bark:0,nextBark:G.i&&st.home&&!st.noDogs?Math.max(15,40-G.i*2.5)+Math.random()*10:1e9,p:{},fin:[],meter:null,evlog:[]});
