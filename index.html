@@ -548,6 +548,7 @@ const ST=[
     {k:'party',l:'Celebration',t:'seg',o:['Sheet cake','Monster cookies','Handshake only','Bourbon toast']}]},
   {n:'Filing',fin:'File it',c:[
     {k:'file',l:'Send the original to',t:'seg',o:['File cabinet','Shredder',"Owner's lawyer","Dawn's desk"]},
+    {k:'copyLoan',l:'Copy of the loan agreement goes to',t:'seg',o:['The bank','The seller','Brian',"Dawn's desk"]},
     {k:'copies',l:'Copies to print',t:'num',fx:[{t:'share blocks + 1',rel:'blocks',f:(s,A)=>A.blocks+1},{t:'share blocks × 2',rel:'blocks',f:(s,A)=>A.blocks*2},{t:'share blocks + 2',rel:'blocks',f:(s,A)=>A.blocks+2}]}]}]},
 {id:'hotel',name:'Hotel Points Check-In',blurb:'Dawn knows every hotel chain. Prove it.',
  vars:[['chain','Hotel chain',()=>P(CHAINS)],['status','Dawn\'s status',()=>P(['Silver','Gold','Platinum','Titanium'])],['nights','Nights',()=>I(1,4)],['arr','Arrival',()=>P(['On time','Late','Very late'])],['bar','Hotel bar',()=>P(['Open','Closed'])]],
