@@ -15,6 +15,7 @@
 <div id="start"><h1>Dawn<span>Corp</span></h1><p>Cut scene · Tuesday pass</p><button id="go">▶ Play</button><p>Sound on. About 24 seconds.</p></div>
 </div>
 <script src="../dc-cast.js"></script>
+<script src="talk.js"></script>
 <script src="engine.js"></script>
 <script>
 DCScene({
@@ -67,7 +68,7 @@ DCScene({
   R(iv,14,6,76,84,'#6b3f22');R(iv,20,12,64,32,'#7d4c2a');R(iv,20,50,64,34,'#7d4c2a');R(iv,74,46,4,4,'#e8c04a');R(iv,8,90,88,4,'#3d2614');
   const luna=G(iv);spr(luna,DG.luna,{pal:{e:'#33302e'}});U.mv(luna,18,76,2);
   const zz=G(iv);TX(zz,0,0,7,'#fff','Z');TX(zz,7,-8,6,'#fff','z');
-  return {bg,dawn,shoeL,shoeR,emote,emoji,glow,zz,luna}},
+  return {mouths:{dawn:DC.mouth(dawn,L.dawn_road)},bg,dawn,shoeL,shoeR,emote,emoji,glow,zz,luna}},
  render(t,c,U){const {mv,lerp,ease,seg}=U;
   // Dawn path: stands, kicks shoes, flops onto the bed
   const hop=seg(t,5.7,6.9);

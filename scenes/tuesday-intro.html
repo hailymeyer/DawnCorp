@@ -47,6 +47,7 @@ html,body{margin:0;background:#000;color:#fff;font-family:ps2p,monospace;height:
 <div id="start"><h1>Dawn<span>Corp</span></h1><p>Cut scene · Tuesday intro</p><button id="go">▶ Play</button><p>Sound on. About 44 seconds.</p></div>
 </div>
 <script src="../dc-cast.js"></script>
+<script src="talk.js"></script>
 <script>
 (function(){
 const NS='http://www.w3.org/2000/svg',DC=window.DC,L=DC.looks,DG=DC.dogs;
@@ -74,8 +75,8 @@ const LINES=[
 const CALL_A=16.6,CALL_B=32.2,END_A=38.6;
 
 const HEADPAL={dawn:L.dawn_road.pal,ryan:L.ryan_shirt.pal,tyler:L.tyler_tee.pal};
-function portrait(who){const s=$('#portsvg');s.innerHTML='';R(s,0,0,18,18,'#290f18');
- spr(s,{rows:DC.heads[who],pal:HEADPAL[who]});s.lastChild.setAttribute('transform','translate(0,4)');R(s,3,16,12,2,'#e8e8e8')}
+function portrait(who,open){const s=$('#portsvg');s.innerHTML='';R(s,0,0,18,18,'#290f18');
+ spr(s,{rows:open?DC.openRows(DC.heads[who]):DC.heads[who],pal:DC.openPal(HEADPAL[who])});s.lastChild.setAttribute('transform','translate(0,4)');R(s,3,16,12,2,'#e8e8e8')}
 let curP=null;
 
 /* lobby, drawn like the original hotel clips */
@@ -110,7 +111,7 @@ ding.setAttribute('opacity','0');
 const shadow=R(stage,0,0,20,2,'#00000055');
 const suit=G(stage);
 R(suit,0,2,9,11,'#e0661a');R(suit,4,2,1,11,'#102040');R(suit,1,5,2,3,'#f0d090');R(suit,1,13,2,1,'#222');R(suit,6,13,2,1,'#222');R(suit,8,6,4,1,'#aaa');
-const dawnG=spr(stage,L.dawn_road);
+const dawnG=spr(stage,L.dawn_road);const mDawn=DC.mouth(dawnG,L.dawn_road);
 const emote=G(stage);
 function emoji(kind){emote.innerHTML='';if(!kind)return;
  const p={'!':[[3,0,2,5],[3,7,2,2]],'?':[[1,0,4,1],[4,1,2,2],[3,3,2,1],[2,4,2,2],[2,7,2,2]],'.':[[0,6,2,2],[4,6,2,2],[8,6,2,2]],'h':[[1,0,2,1],[5,0,2,1],[0,1,8,2],[1,3,6,1],[2,4,4,1],[3,5,2,1]]}[kind];
@@ -148,12 +149,13 @@ function render(t){
  mv(emote,x+11,y-14);emoteAt(t);
  ding.setAttribute('opacity',(t>=6.5&&t<7.8)?'1':'0');
  mv(clerk,0,(Math.floor(t*1.5)%2)?0:.5);
+ mDawn(DC.talkOpen(LINES,'dawn',t));
  let li=-1;for(let i=0;i<LINES.length;i++)if(t>=LINES[i].a&&t<LINES[i].b)li=i;
  const dlg=$('#dlg');
  if(t<S0||t>=END_A)dlg.style.opacity='0';
  else{dlg.style.opacity='1';
   if(li>=0){const ln=LINES[li];
-   if(curP!==ln.p){curP=ln.p;portrait(ln.p)}
+   const op=DC.talkOpen(LINES,ln.p,t),key=ln.p+(op?'o':'c');if(curP!==key){curP=key;portrait(ln.p,op)}
    $('#port').style.visibility='visible';$('#who').textContent=ln.w;
    const dur=Math.min((ln.b-ln.a)*.7,ln.t.length*.045);
    $('#txt').textContent=ln.t.slice(0,Math.floor(ln.t.length*clamp((t-ln.a)/dur,0,1)))}

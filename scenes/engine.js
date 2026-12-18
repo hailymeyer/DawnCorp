@@ -16,20 +16,21 @@ const U={
  DC,L,DG,$,stage};
 const HEADPAL={dawn:L.dawn_road.pal,ryan:L.ryan_shirt.pal,tyler:L.tyler_tee.pal};
 const portraits=Object.assign({},cfg.portraits||{});
-function portrait(who){const s=$('#portsvg');s.innerHTML='';U.R(s,0,0,18,18,'#290f18');
+function portrait(who,open){const s=$('#portsvg');s.innerHTML='';U.R(s,0,0,18,18,'#290f18');
  if(portraits[who])portraits[who](s,U);
- else{U.spr(s,{rows:DC.heads[who],pal:HEADPAL[who]||(L[who]&&L[who].pal)});s.lastChild.setAttribute('transform','translate(0,4)');U.R(s,3,16,12,2,'#e8e8e8')}}
+ else{U.spr(s,{rows:open?DC.openRows(DC.heads[who]):DC.heads[who],pal:DC.openPal(HEADPAL[who]||(L[who]&&L[who].pal))});s.lastChild.setAttribute('transform','translate(0,4)');U.R(s,3,16,12,2,'#e8e8e8')}}
 const ctx=cfg.build(U);
 const LINES=cfg.lines,TOTAL=cfg.total;let curP=null;
 const dur=ln=>Math.min((ln.b-ln.a)*.7,ln.t.length*.045);
 function render(t){
  cfg.render(t,ctx,U);
+ if(ctx.mouths)for(const k in ctx.mouths)ctx.mouths[k](DC.talkOpen(LINES,k,t));
  let li=-1;for(let i=0;i<LINES.length;i++)if(t>=LINES[i].a&&t<LINES[i].b)li=i;
  const dlg=$('#dlg'),cb=cfg.caption;
  const capOn=cb&&t>=cb.a;
  if(capOn||t<cfg.boxFrom)dlg.style.opacity='0';
  else{dlg.style.opacity='1';
-  if(li>=0){const ln=LINES[li];if(curP!==ln.p){curP=ln.p;portrait(ln.p)}
+  if(li>=0){const ln=LINES[li];const op=DC.talkOpen(LINES,ln.p,t),key=ln.p+(op?'o':'c');if(curP!==key){curP=key;portrait(ln.p,op)}
    $('#port').style.visibility='visible';$('#who').textContent=ln.w;
    $('#txt').textContent=ln.t.slice(0,Math.floor(ln.t.length*U.clamp((t-ln.a)/dur(ln),0,1)))}
   else{$('#txt').textContent='';$('#who').textContent='';$('#port').style.visibility='hidden'}}

@@ -15,6 +15,7 @@
 <div id="start"><h1>Dawn<span>Corp</span></h1><p>Cut scene · Tuesday fail</p><button id="go">▶ Play</button><p>Sound on. About 25 seconds.</p></div>
 </div>
 <script src="../dc-cast.js"></script>
+<script src="talk.js"></script>
 <script src="engine.js"></script>
 <script>
 DCScene({
@@ -54,10 +55,10 @@ DCScene({
    R(emote,-1,-1,kind=='.'?14:9,11,'#ffffff');p.forEach(r=>R(emote,r[0]+1,r[1]+1,r[2],r[3],'#222'));R(emote,1,10,3,2,'#ffffff')}
   // housekeeper + cart
   const hk=G(stage);
-  spr(hk,L.housekeeper);hk.lastChild.setAttribute('transform','translate(20,52)');
+  const hkS=spr(hk,L.housekeeper);hk.lastChild.setAttribute('transform','translate(20,52)');
   R(hk,0,52,18,2,'#9aa0a8');R(hk,0,52,2,24,'#9aa0a8');R(hk,16,52,2,24,'#9aa0a8');R(hk,0,64,18,2,'#9aa0a8');R(hk,0,74,18,2,'#9aa0a8');
   R(hk,2,44,14,8,'#f4f0e8');R(hk,2,44,14,1,'#fff');R(hk,2,48,14,1,'#d8d2c0');R(hk,3,56,3,8,'#3a8a5a');R(hk,8,57,3,7,'#c9a24c');R(hk,12,58,3,6,'#3a6fb8');R(hk,2,76,3,3,'#222');R(hk,13,76,3,3,'#222');R(hk,16,62,6,2,'#9aa0a8');
-  return {bg,led,tag,suit,dawn,arm,emote,emoji,hk}},
+  return {mouths:{dawn:DC.mouth(dawn,L.dawn_road),housekeeper:DC.mouth(hkS,L.housekeeper)},bg,led,tag,suit,dawn,arm,emote,emoji,hk}},
  render(t,c,U){const {mv,lerp,ease,seg}=U;
   // Dawn: stands at door, taps card, slumps on punchline
   const slump=(t>15.2&&t<16)?1:0;
