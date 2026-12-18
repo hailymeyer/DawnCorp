@@ -840,10 +840,18 @@ function manualIntFor(st){
   if(!mine.length)return '';
   return `<div class="sect" style="background:#ffe48a;box-shadow:0 6px 0 #c9a400"><h3>If this interrupts Dawn…</h3><p class="memo">On this stage these interruptions are yours. Her screen freezes until she handles it. A right answer adds 20 seconds to the clock. A wrong answer gets no bonus time.</p>${mine.map(t=>intBlock(t,R)).join('')}</div>`;
 }
+// Gate change math: step i goes to reader (i mod readers), so each reader holds their own steps
+let GM=null;
+const gateStepBanner=()=>{
+  if(!GM||!READERS||!M.me)return '';
+  const n=READERS.length,mine=GM.steps.map((x,i)=>({x,i})).filter(({i})=>i%n==M.me-1);
+  if(!mine.length)return '';
+  return `<div class="sect"><h3>GATE CHANGE: your step</h3>${mine.map(({x,i})=>`<p><b>Step ${i+1}:</b> ${x.label}</p>`).join('')}<p class="memo">Start from gate ${GM.g0}. Work the steps in order: take the number from the reader before you, do your step, and read out your result.</p></div>`;
+};
 function renderManual(){
   const tabs=ST.map(s=>[s.id,s.name]);
   $('#mTabs').innerHTML=tabs.map(([id,n])=>`<button data-tab="${id}" class="${M.tab==id?'on':''}">${n}</button>`).join('');
-  const st=ST[SI[M.tab]];$('#mBody').innerHTML=manualStage(st)+manualIntFor(st);
+  const st=ST[SI[M.tab]];$('#mBody').innerHTML=gateStepBanner()+manualStage(st)+manualIntFor(st);
 }
 $('#mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){M.tab=b.dataset.tab;renderManual();scrollTo(0,0)}});
 $('#joinBtn').onclick=()=>{show('join');const v=(navigator.userAgent.match(/OS (\d+[_\d]*)/)||[])[1];
@@ -1204,15 +1212,13 @@ function gateChange(){
   s.on=final;s.oc=concFor(final);s.way=wayFor(final);s.fs='Gate change';
   G.gateDone=true;
   const gs=document.querySelector('#stations .st[data-si="1"]');if(gs)gs.classList.remove('hide');
-  const stepHTML=steps.map((x,i)=>`<li><b>Step ${i+1}:</b> ${opText(x.op,x.n)}</li>`).join('');
-  const sub=`PA: "...ttention passengers... ...light... gate... ...ssh...ange..." Dawn: "I need to find my gate." Start from gate ${g0} and apply these steps in order. Readers, work them out.`;
-  $('#evc').innerHTML=`<h2>GATE CHANGE!</h2><p>${sub}</p><ol style="text-align:left">${stepHTML}</ol><p>Concourse A is 1-20, B is 21-40, C is 41-60, D is 61-80.</p><div class="row"><button id="gcOk">Ugh. Fine.</button></div>`;
+  const sub=`PA: "...ttention passengers... ...light... gate... ...ssh...ange..." Dawn: "I need to find my gate." Readers, check your phone for your step. Start from gate ${g0}.`;
+  $('#evc').innerHTML=`<h2>GATE CHANGE!</h2><p>${sub}</p><p>Concourse A is 1-20, B is 21-40, C is 41-60, D is 61-80.</p><div class="row"><button id="gcOk">Ugh. Fine.</button></div>`;
   $('#evbox').classList.remove('hide');
   G.gen=(G.gen||0)+1;
   $('#gcOk').onclick=()=>{G.ev=null;G.evClose=null;$('#evbox').classList.add('hide');TVpub({ev:null});say('Of course it changed. Of course it did.')};
   G.evClose=()=>$('#gcOk').onclick();
-  const tvSub=`${sub} ${steps.map((x,i)=>`Step ${i+1}: ${opText(x.op,x.n)}.`).join(' ')} Concourse A is 1-20, B is 21-40, C is 41-60, D is 61-80.`;
-  TVpub({stageKey:G.i+'-'+G.gen,ev:{id:Date.now(),title:'GATE CHANGE!',sub:tvSub,opts:['Ugh. Fine.']}});
+  TVpub({stageKey:G.i+'-'+G.gen,gateMath:{id:G.i+'-'+G.gen,g0,steps:steps.map(x=>({label:opText(x.op,x.n)}))},ev:{id:Date.now(),title:'GATE CHANGE!',sub:`${sub} Concourse A is 1-20, B is 21-40, C is 41-60, D is 61-80.`,opts:['Ugh. Fine.']}});
 }
 // ---------- Scoring ----------
 function progress(){const cs=ctrls(G.st),set=cs.filter(x=>G.p[x.k]!=null).length;return (set+G.fin.length)/(cs.length+G.st.sts.length)}
@@ -1470,7 +1476,8 @@ function readerMode(){
   NET.on(room('meta/readers'),r=>{READERS=r;paint()});
   let lastStage=null;
   NET.on(room('view'),v=>{v=v||{};const i=v.stageKey?+v.stageKey.split('-')[0]:-1;
-    if(i>=0&&i!==lastStage&&READERS){lastStage=i;M.tab=schedule()[i].id;renderManual();scrollTo(0,0)}});
+    if(i>=0&&i!==lastStage&&READERS){lastStage=i;GM=null;M.tab=schedule()[i].id;renderManual();scrollTo(0,0)}
+    if(v.gateMath&&READERS&&(!GM||GM.id!=v.gateMath.id)){GM=v.gateMath;renderManual();scrollTo(0,0)}});
 }
 
 // ---------- Dawn's phone ----------
