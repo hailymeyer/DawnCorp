@@ -18,7 +18,7 @@ const HEADPAL={dawn:L.dawn_road.pal,ryan:L.ryan_shirt.pal,tyler:L.tyler_tee.pal}
 const portraits=Object.assign({},cfg.portraits||{});
 function portrait(who){const s=$('#portsvg');s.innerHTML='';U.R(s,0,0,18,18,'#290f18');
  if(portraits[who])portraits[who](s,U);
- else{U.spr(s,{rows:DC.heads[who],pal:HEADPAL[who]});s.lastChild.setAttribute('transform','translate(0,4)');U.R(s,3,16,12,2,'#e8e8e8')}}
+ else{U.spr(s,{rows:DC.heads[who],pal:HEADPAL[who]||(L[who]&&L[who].pal)});s.lastChild.setAttribute('transform','translate(0,4)');U.R(s,3,16,12,2,'#e8e8e8')}}
 const ctx=cfg.build(U);
 const LINES=cfg.lines,TOTAL=cfg.total;let curP=null;
 const dur=ln=>Math.min((ln.b-ln.a)*.7,ln.t.length*.045);

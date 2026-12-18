@@ -20,7 +20,6 @@
 DCScene({
  total:25,boxFrom:.2,previewT:8,
  voices:{},
- portraits:{housekeeper(s,U){const R=U.R;R(s,0,0,18,18,'#290f18');R(s,4,3,10,3,'#2b1912');R(s,3,5,12,3,'#2b1912');R(s,4,6,10,8,'#c98e64');R(s,6,9,2,2,'#111');R(s,11,9,2,2,'#111');R(s,7,12,4,1,'#8a3a3a');R(s,3,15,12,3,'#7fb4d8');R(s,8,15,2,2,'#fff')}},
  lines:[
   {a:.8,b:3.8,w:'DAWN:',t:'No. No no no.',v:'dawn',p:'dawn'},
   {a:4.1,b:8.1,w:'DAWN:',t:'Wrong card. Wrong room. Wrong... hotel?',v:'dawn',p:'dawn'},
@@ -55,7 +54,7 @@ DCScene({
    R(emote,-1,-1,kind=='.'?14:9,11,'#ffffff');p.forEach(r=>R(emote,r[0]+1,r[1]+1,r[2],r[3],'#222'));R(emote,1,10,3,2,'#ffffff')}
   // housekeeper + cart
   const hk=G(stage);
-  R(hk,22,40,12,4,'#2b1912');R(hk,22,43,12,10,'#c98e64');R(hk,25,46,2,2,'#111');R(hk,30,46,2,2,'#111');R(hk,26,50,4,1,'#8a3a3a');R(hk,20,53,16,16,'#7fb4d8');R(hk,25,55,6,12,'#fff');R(hk,22,69,5,8,'#2a2a40');R(hk,29,69,5,8,'#2a2a40');R(hk,22,77,5,2,'#111');R(hk,29,77,5,2,'#111');
+  spr(hk,L.housekeeper);hk.lastChild.setAttribute('transform','translate(20,52)');
   R(hk,0,52,18,2,'#9aa0a8');R(hk,0,52,2,24,'#9aa0a8');R(hk,16,52,2,24,'#9aa0a8');R(hk,0,64,18,2,'#9aa0a8');R(hk,0,74,18,2,'#9aa0a8');
   R(hk,2,44,14,8,'#f4f0e8');R(hk,2,44,14,1,'#fff');R(hk,2,48,14,1,'#d8d2c0');R(hk,3,56,3,8,'#3a8a5a');R(hk,8,57,3,7,'#c9a24c');R(hk,12,58,3,6,'#3a6fb8');R(hk,2,76,3,3,'#222');R(hk,13,76,3,3,'#222');R(hk,16,62,6,2,'#9aa0a8');
   return {bg,led,tag,suit,dawn,arm,emote,emoji,hk}},
