@@ -582,14 +582,13 @@ const ST=[
  conds:[c("Dawn is flying Southwest",s=>s.air=='Southwest'),c("Dawn is flying Delta",s=>s.air=='Delta'),c('the flight status is Gate change',s=>s.fs=='Gate change'),c('the flight is Delayed',s=>s.fs=='Delayed'),c("Dawn's boarding group is 1 or 2",s=>s.grp<=2),c('PreCheck is closed',s=>s.tsa=='PreCheck closed'),c('the concourse is C',s=>s.oc=='C')],
  sts:[
   {n:'Security',fin:'Clear security',c:[
-    {k:'line',l:'Line',t:'seg',o:['PreCheck','Regular','CLEAR']},
-    {k:'shoes',l:'Shoes',t:'seg',o:['Shoes on','Shoes off']}]},
+    {k:'food',l:'Food',t:'seg',o:['Banana nut muffin','Banana','Yogurt and granola','None']},
+    {k:'drink',l:'Drink',t:'seg',o:['Espresso','Americano','Cortado','Cappuccino']},
+    {k:'flavor',l:'Flavor',t:'seg',o:['Vanilla','Mocha','Pistachio','None']}]},
   {n:'Gate',fin:'Run to the gate',c:[
-    {k:'conc',l:'Concourse',t:'seg',o:['A','B','C','D'],fixed:s=>s.oc,fixedT:'Find Dawn\'s flight number on the departure board and tap its concourse. <b>If the gate changes, use the NEW one.</b>'},
-    {k:'gnum',l:'Gate number',t:'num',fixed:s=>s.on,fixedT:'Enter the gate number beside Dawn\'s flight on the departure board. <b>If the gate changes, use the NEW one.</b>'}]},
-  {n:'Board',fin:'Board the plane',c:[
-    {k:'snack',l:'Grab on the way',t:'seg',o:['Starbucks','Dunkin\'','Hotel coffee','Airport bar Bloody Mary']},
-    {k:'when',l:'Board at',t:'seg',o:['Pre-board','Group call','Last call']}]}]},
+    {k:'conc',l:'Concourse',t:'seg',o:['A','B','C','D'],fixed:s=>s.oc,fixedT:'Find Dawn\'s flight number on the departure board and tap its concourse. <b>Use the NEW gate from the PA.</b>'},
+    {k:'gnum',l:'Gate number',t:'num',fixed:s=>s.on,fixedT:'Enter the gate number beside Dawn\'s flight on the departure board. <b>Use the NEW gate from the PA.</b>'},
+    {k:'way',l:'Fastest way to the gate',t:'seg',o:['Walk fast','Moving walkway','Airport train'],fixed:s=>s.way,fixedT:'Gates 1-20: <b>Walk fast</b>. Gates 21-50: <b>Moving walkway</b>. Gates 51-80: <b>Airport train</b>. Use the NEW gate.'}]}]},
 {id:'wine',home:true,food:'Toss her some cheese',name:'Wine Night',blurb:'Friday night. Dawn has earned this.',
  vars:[['week','How the week went (1-10)',()=>I(1,10)],['bottles','Bottles in the rack',()=>I(2,6)],['region','Wine region',()=>P(REGIONS)],['show','On TV',()=>P(SHOWS)],['fire','Fireplace',()=>P(['Lit','Not lit'])]],
  conds:[...REGIONS.map(r=>({...c(`the wine label says ${r}`,s=>s.region==r),tag:'label'})),{...c("the label's score is 7 or higher",s=>s.week>=7),tag:'label'},{...c("the label's score is 4 or lower",s=>s.week<=4),tag:'label'},
@@ -1097,7 +1096,7 @@ function startStage(){
   const s={day:sc.day,half:sc.half,min:sc.min,mood:P(MOODS),bears:P(['Won','Lost']),ryan:P(RYAN),evan:Math.random()<.5,glasses:I(0,3),jar:Math.random()<.5,eva:P(['Barking','Napping','Demanding belly rubs']),kasha:P(['Staring at you','Raiding the trash','Asleep on the couch']),luna:P(['Carrying a slipper','Hiding','Following Dawn']),heidi:P(['Pouring the red','Already on the couch','Picking the cheese']),haily:P(['Bringing bourbon','Talking golf with Ryan','Raiding the snacks']),heidiS:P(['Picking the next song','Checking the water temp','Checking her emails from Brad']),hailyS:P(['Refilling drinks','Ordering crab rangoon','Inside eating a monster cookie']),ella:P(['Eating monster cookies','Playing with the dogs','Asking for one more cookie']),aubry:P(['Eating monster cookies','On her phone','Sneaking Kasha a cookie'])};
   for(const [k,,g] of st.vars)s[k]=g(s);
   if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.area=G.trip.area;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
-  if(st.id=='gate'){s.from=P(['OMA','DEN','ATL','SFO','SEA','DCA','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
+  if(st.id=='gate'){s.oc=concFor(s.on);s.way=wayFor(s.on);s.from=P(['OMA','DEN','ATL','SFO','SEA','DCA','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
   if(st.id=='bears'||st.id=='bears2'){s.rcol=P(JCOL);s.tcol=P(JCOL)}
   if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,4)*3;s.os=s.bs+P([3,4,7,8,10,11,14]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
   if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
@@ -1112,11 +1111,11 @@ function startStage(){
   if(st.id=='bears'&&!types.slice(0,nI).some(t=>t.startsWith('brandy'))){const j=types.findIndex(t=>t.startsWith('brandy'));[types[0],types[j]]=[types[j],types[0]]}
   $('#evaFood').textContent=st.food||'';$('#evaFood').classList.toggle('hide',!st.food);
   G.events=Array.from({length:nI},(_,j)=>({type:types[j],at:D.time-20-span*(j+Math.random()*.8)/nI,pt:.8*(j+1)/(nI+1)}));
-  if(st.id=='gate')G.events.unshift({type:'gatechange',at:D.time-30,pt:9});
   $('#stageName').innerHTML=`${st.name}`;
   $('#stNo').textContent=`${Math.min(G.i+1,10)}/10`;
   renderBoard();
   $('#stations').innerHTML=ROLE=='tv'?st.sts.map((x,si)=>`<div class="st"><h3>${x.n} <small id="fin${si}"></small></h3><ul class="tl">${x.c.map(c=>`<li>${c.l}</li>`).join('')}</ul>${x.fin?`<div class="tlfin">Then: ${x.fin}</div>`:''}</div>`).join(''):st.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="fin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');
+  if(st.id=='gate'){G.gateDone=false;const gs=document.querySelector('#stations .st[data-si="1"]');if(gs)gs.classList.add('hide')}
   MUSIC.stop();G.gen=0;TVpub({phase:'play',replay:false,stageKey:G.i+'-0',gen:0,ev:null,bark:null,t:Math.ceil(G.time),food:st.food||''});
   say(P(["Okay team. Tell me what to do and I'll do it.","Read me the rules. Slowly. No, fast.","I'm competitive. Don't make me lose this one.","If we get this wrong I'm blaming Ryan."]));
   clearInterval(tick);tick=setInterval(step,100);
@@ -1136,7 +1135,7 @@ $('#stations').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!live())return;
   const seg=b.closest('.seg[data-k]'),stp=b.closest('.stp');
   if(seg){G.p[seg.dataset.k]=b.dataset.v;seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));return}
-  if(stp){const k=stp.dataset.n;G.p[k]=Math.max(0,Math.min(60,(G.p[k]||0)+ +b.dataset.d));stp.querySelector('b').textContent=G.p[k];return}
+  if(stp){const k=stp.dataset.n;G.p[k]=Math.max(0,Math.min(80,(G.p[k]||0)+ +b.dataset.d));stp.querySelector('b').textContent=G.p[k];return}
   if(b.dataset.fin!=null){finish(+b.dataset.fin);return}
   if(b.dataset.mgo){const k=b.dataset.mgo;G.meter={k,p:0};G.p[k]=null;unfinish(stationOf(k));$('#mres-'+k).textContent='Going…';return}
   if(b.dataset.mstop){const k=b.dataset.mstop;if(!G.meter||G.meter.k!=k)return;stopMeter()}
@@ -1180,23 +1179,44 @@ function fire(type){
   }
   $('#evbox').classList.remove('hide');
 }
+// Gate change: the new gate comes from three random math steps on the old gate; answers are kept
+const concFor=n=>n<=20?'A':n<=40?'B':n<=60?'C':'D';
+const wayFor=n=>n<=20?'Walk fast':n<=50?'Moving walkway':'Airport train';
+const applyOp=(v,op,n)=>op=='add'?v+n:op=='subtract'?v-n:op=='multiply'?v*n:Math.ceil(v/n);
+const opText=(op,n)=>({add:`Add ${n}`,subtract:`Subtract ${n}`,multiply:`Multiply by ${n}`,divide:`Divide by ${n} (round up)`})[op];
+function randomGateMath(g0){
+  for(let tries=0;tries<1000;tries++){
+    let v=g0;const steps=[];let ok=true;
+    for(let i=0;i<3;i++){
+      const op=P(['add','subtract','multiply','divide']);
+      const n=op=='add'?I(2,25):op=='subtract'?I(1,15):op=='multiply'?I(2,3):I(2,4);
+      const nv=applyOp(v,op,n);
+      if(nv<1||nv>80){ok=false;break}
+      steps.push({op,n,from:v,to:nv});v=nv;
+    }
+    if(ok&&v!=g0)return {steps,final:v};
+  }
+  return {steps:[],final:g0};
+}
 function gateChange(){
-  G.ev='gatechange';const s=G.s;
-  s.oc=P(['A','B','C','D'].filter(x=>x!=s.oc));let g;do{g=I(1,30)}while(g==s.on);s.on=g;s.fs='Gate change';
-  G.p={};G.fin=[];G.meter=null;
-  document.querySelectorAll('#stations .seg button.on').forEach(b=>b.classList.remove('on'));
-  document.querySelectorAll('#stations .stp b').forEach(b=>b.textContent=0);
-  G.st.sts.forEach((x,si)=>{const f=$('#fin'+si);if(f)f.textContent=''});
-  renderBoard();
-  $('#evc').innerHTML=`<h2>GATE CHANGE!</h2><p>Your flight now departs from</p><div class="codeShow" style="font-size:64px;color:#0b1a33">${s.oc}${s.on}</div><p><b>Everything you did is gone. Start over.</b></p><div class="row"><button id="gcOk">Ugh. Fine.</button></div>`;
+  G.ev='gatechange';const s=G.s,g0=s.on;
+  const {steps,final}=randomGateMath(g0);
+  s.on=final;s.oc=concFor(final);s.way=wayFor(final);s.fs='Gate change';
+  G.gateDone=true;
+  const gs=document.querySelector('#stations .st[data-si="1"]');if(gs)gs.classList.remove('hide');
+  const stepHTML=steps.map((x,i)=>`<li><b>Step ${i+1}:</b> ${opText(x.op,x.n)}</li>`).join('');
+  const sub=`PA: "...ttention passengers... ...light... gate... ...ssh...ange..." Dawn: "I need to find my gate." Start from gate ${g0} and apply these steps in order. Readers, work them out.`;
+  $('#evc').innerHTML=`<h2>GATE CHANGE!</h2><p>${sub}</p><ol style="text-align:left">${stepHTML}</ol><p>Concourse A is 1-20, B is 21-40, C is 41-60, D is 61-80.</p><div class="row"><button id="gcOk">Ugh. Fine.</button></div>`;
   $('#evbox').classList.remove('hide');
   G.gen=(G.gen||0)+1;
   $('#gcOk').onclick=()=>{G.ev=null;G.evClose=null;$('#evbox').classList.add('hide');TVpub({ev:null});say('Of course it changed. Of course it did.')};
-  G.evClose=()=>$('#gcOk').onclick();TVpub({stageKey:G.i+'-'+G.gen,ev:{id:Date.now(),title:'GATE CHANGE!',sub:`Your flight now departs from ${s.oc}${s.on}. Everything you did is gone. Start over.`,opts:['Ugh. Fine.']}});
+  G.evClose=()=>$('#gcOk').onclick();
+  const tvSub=`${sub} ${steps.map((x,i)=>`Step ${i+1}: ${opText(x.op,x.n)}.`).join(' ')} Concourse A is 1-20, B is 21-40, C is 41-60, D is 61-80.`;
+  TVpub({stageKey:G.i+'-'+G.gen,ev:{id:Date.now(),title:'GATE CHANGE!',sub:tvSub,opts:['Ugh. Fine.']}});
 }
 // ---------- Scoring ----------
 function progress(){const cs=ctrls(G.st),set=cs.filter(x=>G.p[x.k]!=null).length;return (set+G.fin.length)/(cs.length+G.st.sts.length)}
-$('#submitBtn').onclick=()=>{if(!live())return;const e=G.events.find(e=>!e.done);if(e){e.done=true;say('Not so fast…');fire(e.type);return}submit(false)};
+$('#submitBtn').onclick=()=>{if(!live())return;if(G.st.id=='gate'&&!G.gateDone){gateChange();return}const e=G.events.find(e=>!e.done);if(e){e.done=true;say('Not so fast…');fire(e.type);return}submit(false)};
 const doBark=b=>{if(!b||!G||!G.live||!G.bark)return;G.bark=0;TVpub({bark:null});G.barks.ok++;$('#petEva').classList.add('hide');say(b.dataset.bark=='food'?P(['Fine. One bite. Now hush.','There. Happy? Kasha saw that.']):P(['Yes Eva, I see you.','Good girl. Now hush.','Belly rubs delivered. Back to work.']));G.nextBark=Math.max(15,40-G.i*2.5)+Math.random()*10};
 $('#petEva').onclick=e=>doBark(e.target.closest('[data-bark]'));
 function submit(late){
