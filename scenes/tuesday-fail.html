@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DawnCorp cut scene: Tuesday fail</title>
+<link rel="stylesheet" href="scene.css">
+</head><body>
+<div id="wrap">
+<svg id="stage" viewBox="0 0 160 90" preserveAspectRatio="none"></svg>
+<div id="inset"><div id="insetbar"><i></i><span id="insetlbl"></span></div><svg id="insetsvg" viewBox="0 0 104 118" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div id="shade"></div>
+<div id="dlg"><div id="port"><svg viewBox="0 0 18 18" id="portsvg"></svg></div><div id="dtx"><div id="who"></div><div id="txt"></div></div></div>
+<div id="capband"></div>
+<div id="crt"></div>
+<div id="ctl"><button id="rs">↻ Restart</button> <span id="tm"></span></div>
+<div id="start"><h1>Dawn<span>Corp</span></h1><p>Cut scene · Tuesday fail</p><button id="go">▶ Play</button><p>Sound on. About 25 seconds.</p></div>
+</div>
+<script src="../dc-cast.js"></script>
+<script src="engine.js"></script>
+<script>
+DCScene({
+ total:25,boxFrom:.2,previewT:8,
+ voices:{},
+ portraits:{housekeeper(s,U){const R=U.R;R(s,0,0,18,18,'#290f18');R(s,4,3,10,3,'#2b1912');R(s,3,5,12,3,'#2b1912');R(s,4,6,10,8,'#c98e64');R(s,6,9,2,2,'#111');R(s,11,9,2,2,'#111');R(s,7,12,4,1,'#8a3a3a');R(s,3,15,12,3,'#7fb4d8');R(s,8,15,2,2,'#fff')}},
+ lines:[
+  {a:.8,b:3.8,w:'DAWN:',t:'No. No no no.',v:'dawn',p:'dawn'},
+  {a:4.1,b:8.1,w:'DAWN:',t:'Wrong card. Wrong room. Wrong... hotel?',v:'dawn',p:'dawn'},
+  {a:10.6,b:13.6,w:'HOUSEKEEPER:',t:"Lost, ma'am?",v:'housekeeper',p:'housekeeper'},
+  {a:14.0,b:18.0,w:'DAWN:',t:'Professionally? Never. Tonight? Very.',v:'dawn',p:'dawn'}
+ ],
+ caption:{a:20,text:"ROUGH CHECK-IN. LET'S SEE WHAT WENT WRONG."},
+ sfx(note,T0){[.9,2.3,3.7,6.5].forEach(t=>{note(220,T0+t,.12,'square',.1);note(150,T0+t+.14,.2,'square',.1)});
+  [8.6,9.0,9.4,9.8].forEach(t=>note(120+((t*10)%2)*10,T0+t,.12,'triangle',.05))},
+ music:{chords:[[45,48,52],[41,45,48],[43,47,50],[45,48,52]],wave:'triangle',vol:.05,bpm:92},
+ build(U){const {R,G,spr,TX,L,stage}=U;
+  const bg=G(stage);
+  R(bg,0,0,160,72,'#4a2233');for(let x=0;x<160;x+=6)R(bg,x,0,1,54,'#3e1a2a');
+  R(bg,0,54,160,18,'#3a1626');R(bg,0,53,160,1,'#c9a24c');R(bg,0,54,160,1,'#8a6a28');
+  R(bg,0,72,160,18,'#5a1626');for(let y=72;y<90;y+=6)R(bg,0,y,160,1,'#7a2a3a');
+  R(bg,0,72,160,1,'#2a0a12');R(bg,0,78,160,4,'#c9a24c22');
+  [[10,24],[68,24],[126,24]].forEach((d,i)=>{const x=d[0];
+   R(bg,x-1,25,27,48,'#c9a24c');R(bg,x,26,25,47,'#6b3f22');R(bg,x+3,30,19,18,'#7d4c2a');R(bg,x+3,52,19,18,'#7d4c2a');R(bg,x+9,21,8,4,'#c9a24c');R(bg,x+10,22,6,2,'#2a0d17');
+   R(bg,x+26,58,5,9,'#555a62');R(bg,x+27,59,3,2,'#111')});
+  // sconces
+  [[44,40],[102,40]].forEach(a=>{R(bg,a[0],a[1],6,2,'#c9a24c');R(bg,a[0]+1,a[1]-6,4,6,'#f7e08a');R(bg,a[0]+2,a[1]-7,2,1,'#fff3b0')});
+  // target lock led (door B at x=68 => lock at 94..99)
+  const led=R(bg,95.5,59.5,2,2,'#38d060');
+  const tag=G(stage);R(tag,100,50,17,6,'#f7c948');R(tag,100,50,17,1,'#222');R(tag,100,55,17,1,'#222');R(tag,100,50,1,6,'#222');R(tag,116,50,1,6,'#222');TX(tag,108.5,54.8,3.2,'#111','BEEP!','middle');tag.setAttribute('opacity','0');
+  // suitcase + Dawn
+  const suit=G(stage);R(suit,0,2,9,11,'#e0661a');R(suit,4,2,1,11,'#102040');R(suit,1,5,2,3,'#f0d090');R(suit,1,13,2,1,'#222');R(suit,6,13,2,1,'#222');R(suit,8,6,4,1,'#aaa');
+  const dawn=spr(stage,L.dawn_road);
+  const arm=G(stage);R(arm,0,0,2,14,'#f1c7a3');R(arm,-1,-3,6,4,'#fff');R(arm,-1,-3,6,1,'#2a4a78');R(arm,3,-2,1,2,'#111');
+  const emote=G(stage);
+  function emoji(kind){emote.innerHTML='';if(!kind)return;
+   const p={'!':[[3,0,2,5],[3,7,2,2]],'?':[[1,0,4,1],[4,1,2,2],[3,3,2,1],[2,4,2,2],[2,7,2,2]],'.':[[0,6,2,2],[4,6,2,2],[8,6,2,2]]}[kind];
+   R(emote,-1,-1,kind=='.'?14:9,11,'#ffffff');p.forEach(r=>R(emote,r[0]+1,r[1]+1,r[2],r[3],'#222'));R(emote,1,10,3,2,'#ffffff')}
+  // housekeeper + cart
+  const hk=G(stage);
+  R(hk,22,40,12,4,'#2b1912');R(hk,22,43,12,10,'#c98e64');R(hk,25,46,2,2,'#111');R(hk,30,46,2,2,'#111');R(hk,26,50,4,1,'#8a3a3a');R(hk,20,53,16,16,'#7fb4d8');R(hk,25,55,6,12,'#fff');R(hk,22,69,5,8,'#2a2a40');R(hk,29,69,5,8,'#2a2a40');R(hk,22,77,5,2,'#111');R(hk,29,77,5,2,'#111');
+  R(hk,0,52,18,2,'#9aa0a8');R(hk,0,52,2,24,'#9aa0a8');R(hk,16,52,2,24,'#9aa0a8');R(hk,0,64,18,2,'#9aa0a8');R(hk,0,74,18,2,'#9aa0a8');
+  R(hk,2,44,14,8,'#f4f0e8');R(hk,2,44,14,1,'#fff');R(hk,2,48,14,1,'#d8d2c0');R(hk,3,56,3,8,'#3a8a5a');R(hk,8,57,3,7,'#c9a24c');R(hk,12,58,3,6,'#3a6fb8');R(hk,2,76,3,3,'#222');R(hk,13,76,3,3,'#222');R(hk,16,62,6,2,'#9aa0a8');
+  return {bg,led,tag,suit,dawn,arm,emote,emoji,hk}},
+ render(t,c,U){const {mv,lerp,ease,seg}=U;
+  // Dawn: stands at door, taps card, slumps on punchline
+  const slump=(t>15.2&&t<16)?1:0;
+  mv(c.dawn,74,56+(t>14.3&&t<14.9?0:slump));
+  mv(c.suit,62,70);
+  // card taps
+  const taps=[.6,2.0,3.4,6.2];let pa=0,lit=false;
+  taps.forEach(T=>{if(t>=T&&t<T+.5){pa=Math.sin((t-T)/.5*Math.PI)}if(t>=T+.25&&t<T+1.1)lit=true});
+  c.arm.setAttribute('opacity',pa>0?'1':'0');
+  if(pa>0){mv(c.arm,92,lerp(74,60,pa));}
+  c.led.setAttribute('fill',lit?'#e0302a':'#38d060');
+  const bp=taps.some(T=>t>=T+.25&&t<T+1.0);c.tag.setAttribute('opacity',bp?'1':'0');
+  // emotes
+  let e=null;if(t>=1&&t<2.6)e='!';else if(t>=4.6&&t<6.4)e='?';else if(t>=14.6&&t<17)e='.';
+  if(e!==c.e){c.e=e;c.emoji(e)}
+  if(e)mv(c.emote,80,40);
+  // housekeeper rolls in from the right, then stays
+  const hx=lerp(180,112,ease(seg(t,8.2,10.6)));
+  const bob=(t>8.2&&t<10.6)?(Math.floor(t*6)%2):0;
+  mv(c.hk,hx-2,-bob+0);
+  c.hk.setAttribute('opacity','1')
+ }});
+
+</script>
+</body></html>

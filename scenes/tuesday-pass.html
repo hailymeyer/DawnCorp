@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DawnCorp cut scene: Tuesday pass</title>
+<link rel="stylesheet" href="scene.css">
+</head><body>
+<div id="wrap">
+<svg id="stage" viewBox="0 0 160 90" preserveAspectRatio="none"></svg>
+<div id="inset"><div id="insetbar"><i></i><span id="insetlbl"></span></div><svg id="insetsvg" viewBox="0 0 104 118" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div id="shade"></div>
+<div id="dlg"><div id="port"><svg viewBox="0 0 18 18" id="portsvg"></svg></div><div id="dtx"><div id="who"></div><div id="txt"></div></div></div>
+<div id="capband"></div>
+<div id="crt"></div>
+<div id="ctl"><button id="rs">↻ Restart</button> <span id="tm"></span></div>
+<div id="start"><h1>Dawn<span>Corp</span></h1><p>Cut scene · Tuesday pass</p><button id="go">▶ Play</button><p>Sound on. About 24 seconds.</p></div>
+</div>
+<script src="../dc-cast.js"></script>
+<script src="engine.js"></script>
+<script>
+DCScene({
+ total:24,boxFrom:.2,previewT:8,
+ lines:[
+  {a:.6,b:4.6,w:'DAWN:',t:'Checked in. Right room. Drink in hand.',v:'dawn',p:'dawn'},
+  {a:4.9,b:7.9,w:'DAWN:',t:'THIS is what all those points are for.',v:'dawn',p:'dawn'},
+  {a:10.0,b:13.0,w:'TYLER (PHOTO):',t:'(Sent a photo)',v:'tyler',p:'tyler'},
+  {a:13.3,b:15.3,w:'DAWN:',t:'Goodnight, Luna.',v:'dawn',p:'dawn'}
+ ],
+ caption:{a:18,text:'CHECKED IN LIKE A PRO. CHEERS, DAWN!'},
+ sfx(note,T0){[9.7,9.85].forEach(t=>note(180,T0+t,.08,'square',.12));note(300,T0+5.9,.2,'triangle',.1);note(200,T0+6.3,.25,'triangle',.1);
+  [2.2,2.6].forEach(t=>note(150,T0+t,.1,'square',.07))},
+ build(U){const {R,G,spr,TX,L,DG,stage}=U;
+  const bg=G(stage);
+  R(bg,0,0,160,70,'#4a2a40');for(let x=0;x<160;x+=6)R(bg,x,0,1,52,'#412339');
+  R(bg,0,52,160,18,'#3a1d30');R(bg,0,51,160,1,'#c9a24c');R(bg,0,52,160,1,'#8a6a28');
+  R(bg,0,70,160,20,'#5a4638');for(let y=70,r=0;y<90;y+=5,r++)for(let x=(r%2)*10-10;x<160;x+=20)R(bg,x,y,10,5,'#64503f');
+  R(bg,0,70,160,1,'#2a1a14');
+  // window
+  R(bg,52,26,38,30,'#c9a24c');R(bg,54,28,34,26,'#0d1233');R(bg,70.5,28,1,26,'#c9a24c');R(bg,54,40,34,1,'#c9a24c');
+  [[56,46,4,8],[62,42,5,12],[75,44,4,10],[80,38,5,16],[85,45,3,9]].forEach(a=>R(bg,a[0],a[1],a[2],a[3],'#1a2050'));
+  [[58,32],[66,34],[76,31],[84,34],[60,36]].forEach(a=>R(bg,a[0],a[1],1,1,'#f4f0c0'));
+  [[63,45],[82,43],[77,47]].forEach(a=>R(bg,a[0],a[1],1,1,'#f7c948'));
+  // door with card lock
+  R(bg,4,28,22,44,'#c9a24c');R(bg,5,29,20,43,'#6b3f22');R(bg,8,32,14,16,'#7d4c2a');R(bg,8,52,14,16,'#7d4c2a');R(bg,22,48,3,3,'#e8c04a');R(bg,10,23,10,4,'#c9a24c');
+  // bed
+  R(bg,112,34,44,26,'#5a2f15');R(bg,113,35,42,3,'#7a4a24');
+  R(bg,110,60,46,16,'#6b3a1a');R(bg,111,56,44,6,'#e8e4dc');R(bg,112,62,43,13,'#8a2a3a');R(bg,112,62,43,2,'#a8404f');
+  R(bg,138,52,16,6,'#f4f0e8');R(bg,138,52,16,1,'#fff');
+  R(bg,110,76,4,3,'#3a1d10');R(bg,152,76,4,3,'#3a1d10');
+  // nightstand + lamp
+  R(bg,96,58,13,19,'#6b3a1a');R(bg,97,62,11,1,'#3a1d10');R(bg,97,68,11,1,'#3a1d10');R(bg,96,57,13,2,'#8a5a30');
+  R(bg,101,50,3,7,'#c9a24c');R(bg,98,42,9,8,'#f7e08a');R(bg,98,42,9,1,'#fff3b0');
+  const glow=R(bg,70,34,60,40,'#f7e08a');glow.setAttribute('opacity','.10');
+  R(bg,36,74,34,4,'#00000033');
+  // shoes
+  const shoeL=G(stage),shoeR=G(stage);
+  [shoeL,shoeR].forEach(s=>{R(s,0,2,6,3,'#111');R(s,0,0,3,2,'#111');R(s,0,5,6,1,'#555')});
+  // Dawn with wine glass
+  const dawn=G(stage);spr(dawn,L.dawn_road);
+  const glass=G(dawn);R(glass,16,13,5,4,'#8a1c3a');R(glass,16,12,5,1,'#e8e8e8');R(glass,18,17,1,3,'#e8e8e8');R(glass,17,20,3,1,'#e8e8e8');
+  const emote=G(stage);
+  function emoji(kind){emote.innerHTML='';if(!kind)return;
+   const p={'!':[[3,0,2,5],[3,7,2,2]],'h':[[1,0,2,1],[5,0,2,1],[0,1,8,2],[1,3,6,1],[2,4,4,1],[3,5,2,1]],'z':[[0,0,5,1],[3,1,1,1],[2,2,1,1],[1,3,1,1],[0,4,5,1]]}[kind];
+   U.R(emote,-1,-1,9,11,'#ffffff');p.forEach(r=>U.R(emote,r[0]+1,r[1]+1,r[2],r[3],kind=='h'?'#e8405a':'#222'));U.R(emote,1,10,3,2,'#ffffff')}
+  // photo inset: Luna asleep by the door
+  const iv=document.querySelector('#insetsvg');
+  R(iv,0,0,104,118,'#8c8a96');R(iv,0,92,104,26,'#5a4a3a');for(let x=0;x<104;x+=12)R(iv,x,92,1,26,'#4e4033');
+  R(iv,14,6,76,84,'#6b3f22');R(iv,20,12,64,32,'#7d4c2a');R(iv,20,50,64,34,'#7d4c2a');R(iv,74,46,4,4,'#e8c04a');R(iv,8,90,88,4,'#3d2614');
+  const luna=G(iv);spr(luna,DG.luna,{pal:{e:'#33302e'}});U.mv(luna,18,76,2);
+  const zz=G(iv);TX(zz,0,0,7,'#fff','Z');TX(zz,7,-8,6,'#fff','z');
+  return {bg,dawn,shoeL,shoeR,emote,emoji,glow,zz,luna}},
+ render(t,c,U){const {mv,lerp,ease,seg}=U;
+  // Dawn path: stands, kicks shoes, flops onto the bed
+  const hop=seg(t,5.7,6.9);
+  let x=lerp(30,118,ease(hop)),y=51-(hop>0&&hop<1?12*Math.sin(hop*Math.PI):0)+lerp(0,-13,ease(hop));
+  let rot=90*ease(seg(t,5.9,6.9));
+  let ytop=y;
+  if(t<5.7){const sip=(t>3.6&&t<4.4)?-1:0;ytop=51+sip*0}
+  U.mv(c.dawn,x,ytop,0,rot,9,14);
+  // glass lifts for a sip
+  c.dawn.lastChild.setAttribute('transform',(t>3.4&&t<4.4)?'translate(-1,-4)':'');
+  // shoes
+  const k=seg(t,2.2,3.2),kk=seg(t,2.4,3.4);
+  U.mv(c.shoeL,lerp(34,16,ease(k)),79-14*Math.sin(Math.min(1,k)*Math.PI)*(k<1?1:0));
+  U.mv(c.shoeR,lerp(40,6,ease(kk)),79-18*Math.sin(Math.min(1,kk)*Math.PI)*(kk<1?1:0));
+  if(t<2.2){U.mv(c.shoeL,34,-20);U.mv(c.shoeR,40,-20)}
+  // emotes
+  let e=null;if(t>=.8&&t<1.7)e='!';else if(t>=14&&t<16.5)e='h';
+  if(e!==c.e){c.e=e;c.emoji(e)}
+  if(e)U.mv(c.emote,t<7?x+12:122,t<7?ytop-12:34);
+  // photo inset
+  const on=t>=10&&t<13.4;const ie=document.querySelector('#inset');ie.style.display=on?'block':'none';ie.style.left='5.5%';ie.style.right='auto';
+  document.querySelector('#insetlbl').textContent='PHOTO';
+  if(on){U.mv(c.zz,52+(Math.floor(t*2)%2),70-((t*6)%12)*0.6,0)}
+  // lamp glow gets cozier
+  c.glow.setAttribute('opacity',String(.10+.05*Math.sin(t*2)))
+ }});
+
+</script>
+</body></html>
