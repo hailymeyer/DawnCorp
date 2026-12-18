@@ -410,6 +410,8 @@ body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 #dWait h2{font-size:30px;color:var(--or);margin:10px 0}
 .cutv{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;z-index:9;display:grid;place-items:center}
 .cutv video{width:100vw;height:100vh;object-fit:contain;background:#000}
+.cutv iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#000}
+.cutv iframe.hide,.cutv video.hide{display:none}
 .cutv small{position:fixed;bottom:12px;right:16px;color:#777;font-weight:700}
 .hhdt{display:flex;align-items:center;gap:8px}.hhdd{align-self:center}
 .hhi{display:inline-flex;align-items:flex-end;justify-content:center;width:44px;height:44px;flex:none;background:rgba(0,0,0,.06);border-radius:8px}
@@ -443,7 +445,7 @@ body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 </section>
 <button id="musicBtn" class="hide" style="position:fixed;right:10px;bottom:10px;z-index:21;background:#0b1a33;color:#9ab;border:2px solid #2a3f6a;border-radius:10px;padding:6px 10px;font-weight:800;min-height:0">♪ Music on</button>
 <div class="introv hide" id="introv"><div class="ilogo">Dawn<span>Corp</span></div><div class="istage"><div class="idawn" id="iDawn"></div><div class="ireaders" id="iReaders"></div></div><div class="ibox"><span class="who">DAWN:</span><span><span id="iText"></span><span class="cur"></span></span></div><div class="iskip">Dawn can skip on her phone</div></div>
-<div class="cutv hide" id="cutv"><video id="cutVid" muted playsinline preload="auto"></video><small>Dawn can skip on her phone</small></div>
+<div class="cutv hide" id="cutv"><video id="cutVid" muted playsinline preload="auto"></video><iframe id="cutf" class="hide" allow="autoplay" title="Cut scene"></iframe><small>Dawn can skip on her phone</small></div>
 <div class="evbox hide" id="evbox"><div class="evc" id="evc"></div></div>
 <div class="ov hide" id="ov"><div class="ovc" id="ovc"></div></div>
 
@@ -1247,10 +1249,14 @@ function submit(late){
     const res=q==2?'BEARS WIN!':q==1?'NAIL-BITER WIN!':'BEARS LOSE.',quip2=q==2?'Superstition works. Nobody is allowed to change anything ever again.':q==1?'Dawn is lying face down on the couch. They won. Barely.':'Ryan is pouring a bourbon. This is somehow Brandy\'s fault.';
     G.bears={res,bf,of,opp:h.opp,q};
     banner=`<div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">${venue()} · FINAL</div><div class="sc"><div>${bulbs(bf,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">FINAL</div><div>${bulbs(of,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>${res}</h2><p>${quip2} (${q} of 2 jersey answers right)</p><hr>`}
+  const showRes=()=>{
   const last=G.i>=G.sched.length-1;
   ov(`${banner}<h2>${head}</h2><p><b>Dawn:</b> ${quip}</p>${strike?'<p style="color:var(--bad);font-weight:900">This stage is a strike.</p>':''}<ul class="res">${rows.map(r=>`<li><span>${r.l}</span><span class="${r.ok?'y':'n'}">${r.ok?'✓ '+r.w:'✗ '+r.g+' → '+r.w}</span></li>`).join('')}${G.evlog.map(e=>`<li><span>${e.name}</span><span class="${e.ok?'y':'n'}">${e.ok?'✓ '+e.want:'✗ '+e.got+' → '+e.want}${e.type=='tyler'?` · ${e.secs}s${e.secs<=TEXTSECS?'':' (too slow)'}`:''}</span></li>`).join('')}${G.barks.ok+G.barks.miss?`<li><span>Eva's barks</span><span class="${G.barks.miss?'n':'y'}">${G.barks.ok} petted · ${G.barks.miss} ignored</span></li>`:''}</ul>${bonus?`<p>Perfect bonus +${bonus}</p>`:''}<div class="row"><button class="big pri" id="nextBtn">${last?'See the report cards':'Next stage'}</button></div>`);
   $('#nextBtn').onclick=()=>last?report():intro();
   MUSIC.start('results');TVpub({phase:'result',replay:false,ev:null,bark:null,msg:`${head} ${right} of ${rows.length} right. The results are on the TV.`,btn:last?'See the report cards':'Next stage'});
+  };
+  const clip=SCENE[st.id]&&'scene:'+SCENE[st.id]+'-'+(grade=='Late'||grade=='Rough'?'fail':'pass');
+  if(clip){const lc=G.lastCut;playCut(clip,()=>{G.lastCut=lc;showRes()})}else showRes();
 }
 const DOGK=['eva','kasha','luna'],TEXTSECS=10;
 function cardData(C){
@@ -1327,7 +1333,9 @@ const TVpub=patch=>{if(ROLE!='tv'||!CODE)return;Object.assign(VIEW,patch);NET.up
 const send=a=>NET.push(room('input'),{...a,at:Date.now()});
 
 // ---------- Cut scenes (TV only) ----------
-const CUT=id=>({pack:'01-pack',hotel:'02-hotel-'+({'On time':'ontime','Late':'late','Very late':'verylate'}[G.trip.arr]||'ontime'),evan:'03-drover',esop:'04-esop',gate:'05-gate',wine:'06-wine',cookies:'07-cookies',karaoke:'08-karaoke',breakfast:'09-breakfast',bears:'10-bears-pregame',bears2:'11-bears-halftime'})[id];
+let DCA=null;window.dcAudio=()=>{try{if(!DCA)DCA=new (window.AudioContext||window.webkitAudioContext)();if(DCA.state=='suspended')DCA.resume()}catch(e){}return DCA};
+const SCENE={hotel:'tuesday',evan:'wednesday',esop:'thursday',gate:'friday'};
+const CUT=id=>SCENE[id]?'scene:'+SCENE[id]+'-intro':({pack:'01-pack',hotel:'02-hotel-'+({'On time':'ontime','Late':'late','Very late':'verylate'}[G.trip.arr]||'ontime'),evan:'03-drover',esop:'04-esop',gate:'05-gate',wine:'06-wine',cookies:'07-cookies',karaoke:'08-karaoke',breakfast:'09-breakfast',bears:'10-bears-pregame',bears2:'11-bears-halftime'})[id];
 let cutDone=null;
 function replayCut(){
   if(!G||!G.lastCut||cutDone||G.live)return;
@@ -1337,11 +1345,14 @@ function replayCut(){
 }
 function playCut(name,then,isReplay){
   if(!isReplay)unov();if(!name)return then();G.lastCut=name;
-  const v=$('#cutVid');let over=false;
-  cutDone=()=>{if(over)return;over=true;cutDone=null;v.pause();v.removeAttribute('src');v.load();$('#cutv').classList.add('hide');then()};
+  const v=$('#cutVid'),f=$('#cutf'),scene=name.indexOf('scene:')==0;let over=false;
+  const onMsg=e=>{if(e.data&&e.data.dcDone&&cutDone)cutDone()};
+  cutDone=()=>{if(over)return;over=true;cutDone=null;window.removeEventListener('message',onMsg);v.pause();v.removeAttribute('src');v.load();f.removeAttribute('src');f.classList.add('hide');v.classList.remove('hide');$('#cutv').classList.add('hide');then()};
   MUSIC.stop();
   TVpub({phase:'cut',msg:'Watch the TV!',btn:'Skip cut scene',ev:null,bark:null,replay:false});
-  $('#cutv').classList.remove('hide');v.onended=()=>cutDone&&cutDone();v.onerror=()=>cutDone&&cutDone();
+  $('#cutv').classList.remove('hide');
+  if(scene){v.classList.add('hide');f.classList.remove('hide');window.addEventListener('message',onMsg);window.dcAudio();f.onerror=()=>cutDone&&cutDone();f.src='scenes/'+name.slice(6)+'.html?embed=1&v='+Date.now();return}
+  v.onended=()=>cutDone&&cutDone();v.onerror=()=>cutDone&&cutDone();
   v.src=`cut/${name}.mp4`;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});
 }
 

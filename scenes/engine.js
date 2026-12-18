@@ -41,7 +41,7 @@ let AC=null,gain=null,sched=[];
 function note(f,t0,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.005);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(gain);o.start(t0);o.stop(t0+d+.02);sched.push(o)}
 const VOICE=Object.assign({dawn:[520,'square'],ryan:[260,'square'],tyler:[390,'triangle'],housekeeper:[330,'sawtooth']},cfg.voices||{});
 function startAudio(){
- if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();gain=AC.createGain();gain.gain.value=.5;gain.connect(AC.destination)}
+ if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=(()=>{try{return window.parent!==window&&window.parent.dcAudio&&window.parent.dcAudio()}catch(e){return null}})()||new C();gain=AC.createGain();gain.gain.value=.5;gain.connect(AC.destination)}
  if(AC.state=='suspended')AC.resume();
  const T0=AC.currentTime+.15;
  const mu=cfg.music||{chords:[[48,52,55],[53,57,60],[55,59,62],[48,52,55]],wave:'triangle',vol:.06,bpm:108};
@@ -54,14 +54,16 @@ function startAudio(){
  if(cfg.caption){const c=T0+cfg.caption.a;note(660,c,.15,'square',.08);note(880,c+.15,.15,'square',.08);note(1320,c+.3,.35,'square',.08)}
 }
 function stopAudio(){sched.forEach(o=>{try{o.stop()}catch(e){}});sched=[]}
+const EMBED=location.search.indexOf('embed=1')>=0;if(EMBED)document.head.insertAdjacentHTML('beforeend','<style>#ctl,#start{display:none!important}</style>');
 let t0=null,raf=null;
 window.setT=function(t){render(t);$('#tm').textContent=t.toFixed(1)+' / '+TOTAL+'s'};
 function loop(now){if(t0==null)t0=now;const t=(now-t0)/1000;
- if(t>=TOTAL){window.setT(TOTAL-.01);$('#start').style.display='flex';$('#go').textContent='▶ Play again';stopAudio();return}
+ if(t>=TOTAL){if(EMBED){stopAudio();try{window.parent.postMessage({dcDone:1},'*')}catch(e){}return}window.setT(TOTAL-.01);$('#start').style.display='flex';$('#go').textContent='▶ Play again';stopAudio();return}
  window.setT(t);raf=requestAnimationFrame(loop)}
 function play(){$('#start').style.display='none';stopAudio();cancelAnimationFrame(raf);startAudio();t0=null;raf=requestAnimationFrame(loop)}
 $('#go').onclick=play;$('#rs').onclick=play;
 const q=new URLSearchParams(location.search);
 if(q.get('t')!=null){$('#start').style.display='none';document.fonts.ready.then(()=>window.setT(parseFloat(q.get('t'))))}
+else if(EMBED){document.fonts.ready.then(()=>setTimeout(play,150))}
 else window.setT(cfg.previewT||5);
 };
