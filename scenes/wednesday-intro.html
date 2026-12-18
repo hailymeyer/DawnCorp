@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DawnCorp cut scene: Wednesday intro</title>
+<style>
+@font-face{font-family:ps2p;src:url(../assets/ps2p.woff2) format('woff2')}
+html,body{margin:0;background:#000;color:#fff;font-family:ps2p,monospace;height:100%;overflow:hidden}
+#wrap{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;margin:0 auto;overflow:hidden;background:#000;top:50%;transform:translateY(-50%);font-size:min(1vw,1.78vh)}
+#stage{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;shape-rendering:crispEdges}
+#crt{position:absolute;inset:0;pointer-events:none;z-index:8;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.22) 1px,rgba(0,0,0,0) 1px,rgba(0,0,0,0) 3px);box-shadow:inset 0 0 12em rgba(0,0,0,.55)}
+#dlg{position:absolute;left:5.2%;right:5.5%;top:3.7%;height:21.3%;background:#000;border:.55em solid #e8e8e8;outline:.35em solid #000;box-sizing:border-box;opacity:0;z-index:5}
+#port{position:absolute;left:3%;top:50%;transform:translateY(-50%);height:76%;aspect-ratio:1;border:.3em solid #e8e8e8;background:#290f18;box-sizing:border-box}
+#port svg{width:100%;height:100%;display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+#dtx{position:absolute;left:15.5%;right:3%;top:50%;transform:translateY(-50%)}
+#who{font-size:2.3em;color:#f7c948;margin-bottom:.45em;min-height:1.2em}
+#txt{font-size:2.1em;line-height:1.45;text-transform:uppercase;min-height:2.9em}
+#title{position:absolute;inset:0;background:#000;z-index:7}
+#tt{position:absolute;left:13.6%;top:28%;font-size:5.2em;letter-spacing:.04em}
+#tl{position:absolute;left:13.6%;top:58%;font-size:1.7em;color:#aaa;opacity:0}
+#bar{position:absolute;left:13.6%;top:64.5%;width:42.5%;height:3.6%;border:.35em solid #e8e8e8;box-sizing:border-box}
+#fill{height:100%;width:0;background:#e8e8e8}
+#endc{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.5);opacity:0}
+#band{position:absolute;left:0;right:0;top:22%;height:22%;background:#000;border-top:.35em solid #fff;border-bottom:.35em solid #fff}
+#bsub{position:absolute;left:0;right:0;top:11%;text-align:center;color:#f7c948;font-size:2.1em}
+#bmain{position:absolute;left:0;right:0;top:40%;line-height:1;text-align:center;font-size:3.7em;white-space:nowrap;text-shadow:.07em .07em 0 #5a3a10}
+#press{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-size:2.4em;border:.25em solid #fff;background:#000;padding:.35em .7em;white-space:nowrap}
+#call{position:absolute;right:5.5%;top:29%;width:20%;aspect-ratio:104/134;border:.5em solid #e8e8e8;outline:.3em solid #000;background:#000;z-index:4;overflow:hidden;display:none}
+#callbar{position:absolute;left:0;right:0;top:0;height:12%;background:#000;color:#f7c948;font-size:1.5em;display:flex;align-items:center;justify-content:space-between;padding:0 4%;z-index:2}
+#callbar i{display:inline-block;width:.9em;height:.9em;background:#e0302a;margin-right:.5em}
+#feedwrap{position:absolute;left:0;right:0;top:12%;bottom:0;overflow:hidden}
+#feed{position:absolute;left:0;top:0;height:100%;width:200%;image-rendering:pixelated;shape-rendering:crispEdges}
+#start{position:absolute;inset:0;background:rgba(0,0,0,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5em;z-index:10;text-align:center}
+#start h1{font-size:4.2em;margin:0}#start h1 span{color:#f7c948}
+#start button{font:inherit;font-size:2.4em;padding:.7em 1.6em;border:.2em solid #fff;background:#2c6df0;color:#fff;cursor:pointer}
+#start p{font-size:1.6em;color:#9aa;margin:0}
+#ctl{position:absolute;left:1%;bottom:1%;font-size:1.2em;color:#9aa;z-index:9;opacity:.7}
+#ctl button{font:inherit;font-size:inherit;background:#111;color:#fff;border:2px solid #444;padding:.5em .8em;cursor:pointer}
+#later{position:absolute;inset:0;background:#000;z-index:6;display:none}#ltx{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:3em;color:#f7c948}#flash{position:absolute;inset:0;background:#000;z-index:6;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="wrap">
+<svg id="stage" viewBox="0 0 160 90" preserveAspectRatio="none"></svg>
+<div id="dlg"><div id="port"><svg viewBox="0 0 18 18" id="portsvg"></svg></div><div id="dtx"><div id="who"></div><div id="txt"></div></div></div>
+<div id="endc"><div id="band"><div id="bsub">STAGE 3 OF 10</div><div id="bmain">DINNER WITH EVAN</div></div><div id="press">PRESS START</div></div>
+<div id="later"><div id="ltx">AN HOUR AND A HALF LATER.</div></div>
+<div id="flash"></div>
+<div id="title"><div id="tt"></div><div id="tl">&gt; LOADING ...</div><div id="bar"><div id="fill"></div></div></div>
+<div id="crt"></div>
+<div id="ctl"><button id="rs">↻ Restart</button> <span id="tm"></span></div>
+<div id="start"><h1>Dawn<span>Corp</span></h1><p>Cut scene · Wednesday intro</p><button id="go">▶ Play</button><p>Sound on. About 75 seconds.</p></div>
+</div>
+<script src="../dc-cast.js"></script>
+<script src="talk.js"></script>
+<script src="drover.js"></script>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg',DC=window.DC,L=DC.looks;
+const $=s=>document.querySelector(s);
+const stage=$('#stage');
+function el(p,n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function R(p,x,y,w,h,f){return el(p,'rect',{x,y,width:w,height:h,fill:f})}
+function G(p){return el(p,'g',{})}
+function spr(p,s,o){return DC.sprite(p,s,o)}
+function mv(g,x,y,sc){g.setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+')'+(sc?' scale('+sc+')':''))}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,ease=k=>k*k*(3-2*k);
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const S0=3.4;
+
+/* script: [voice, label, text, extra pause, extra gap after] */
+const RAW=[
+ ['dawn','DAWN:','Is that a golf glove?',0,0],
+ ['evan','EVAN:','Maybe.',1,0],
+ ['dawn','DAWN:','Evan, do you play golf every day?',0,0],
+ ['evan','EVAN:','Not every day. Just the good days.',1.5,2.4],
+ ['dawn','DAWN:',"I'll take a Cab.",0,0],
+ ['evan','EVAN:','Just a Coke for me.',1,1.6],
+ ['dawn','DAWN:','So. How was your round?',0,0],
+ ['evan','EVAN:','Great, actually. I won twenty bucks on the front nine.',0,0],
+ ['dawn','DAWN:','Oh, so you can pay for dinner tonight.',0,0],
+ ['evan','EVAN:','Well... I lost forty on the back nine.',1,0],
+ ['dawn','DAWN:',"So you're down twenty.",0,0],
+ ['dawn','DAWN:','Evan, you go to college. Do the math.',0,0],
+ ['evan','EVAN:','The math was fine. My putting was the problem.',1.5,4.4],
+ ['dawn','DAWN:',"Well, Evan. Let's see who's paying.",1.5,0]
+];
+const LINES=[];(function(){let t=10.2;RAW.forEach(r=>{const d=1.6+r[2].split(' ').length/3.5+r[3];LINES.push({a:t,b:t+d,w:r[1],t:r[2],v:r[0],p:r[0]});t+=d+.25+r[4]})})();
+const T_CARUP=3.6,T_CARIN=6.2,T_EVOUT=6.0,T_EVAT=8.8,T_ENTER=9.9;
+const A_END=LINES[3].b,B0=A_END+1.0,WENT=B0+.2,WIN=B0+1.4;
+const WLEAVE=LINES[5].b+.1,LATER=LINES[12].b+.2,WBACK=LINES[12].b+2.9,CHECK=WBACK+1.2;
+const END_A=LINES[13].b+.4,TOTAL=Math.ceil(END_A+4.4);
+
+const HEADPAL={dawn:L.dawn_road.pal,evan:L.evan_golf.pal};
+function portrait(who,open){const s=$('#portsvg');s.innerHTML='';R(s,0,0,18,18,'#290f18');
+ spr(s,{rows:open?DC.openRows(DC.heads[who]):DC.heads[who],pal:DC.openPal(HEADPAL[who])});s.lastChild.setAttribute('transform','translate(0,4)');R(s,3,16,12,2,'#e8e8e8')}
+let curP=null;
+
+/* scene A: outside Evan's place, dusk */
+const A=G(stage);
+R(A,0,0,160,46,'#27315e');R(A,0,24,160,10,'#4a3f7a');R(A,0,34,160,8,'#a8587a');R(A,0,42,160,6,'#e0884a');
+[[12,6],[40,12],[70,5],[96,14],[130,8],[150,16],[110,4],[26,18]].forEach(a=>R(A,a[0],a[1],1,1,'#f4f0c0'));
+R(A,60,30,12,22,'#2a2040');R(A,76,34,10,18,'#2a2040');R(A,120,28,14,24,'#2a2040');R(A,138,33,22,19,'#2a2040');
+R(A,0,48,160,12,'#3a6a3a');for(let x=0;x<160;x+=5)R(A,x,50+(x%3),1,2,'#2f5a2f');
+R(A,0,60,160,8,'#9a968a');R(A,0,60,160,1,'#b8b4a8');R(A,0,67,160,1,'#6a665c');
+R(A,0,68,160,22,'#3a3a44');for(let x=0;x<160;x+=14)R(A,x,80,8,1,'#d8c84a');
+/* Evan's house */
+R(A,0,24,50,6,'#3a2a30');R(A,4,20,42,5,'#3a2a30');R(A,12,16,26,5,'#3a2a30');
+R(A,2,30,46,22,'#8a5a44');for(let y=32;y<52;y+=3)R(A,2,y,46,1,'#7a4a38');
+R(A,10,36,9,16,'#4a2a1a');R(A,11,37,7,14,'#5a3320');R(A,16,44,2,2,'#e8c04a');
+R(A,26,36,13,10,'#f7d88a');R(A,26,36,13,1,'#6a4a30');R(A,26,45,13,1,'#6a4a30');R(A,32,36,1,10,'#6a4a30');R(A,26,36,13,10,'#f7d88a').setAttribute('opacity','.0');
+R(A,6,34,3,3,'#f7e08a');
+R(A,8,52,16,8,'#9a968a');
+/* car, facing right */
+const carG=G(A);
+R(carG,15,3,38,13,'#14141c');
+const dawnCar=spr(carG,L.dawn_road);mv(dawnCar,34,1);
+const evCar=spr(carG,L.evan_golf);mv(evCar,14,2);
+R(carG,0,16,70,14,'#2a4a8a');R(carG,0,16,70,1,'#4a6aaa');R(carG,0,12,70,4,'#2a4a8a');
+R(carG,14,0,40,3,'#2a4a8a');R(carG,14,3,3,13,'#2a4a8a');R(carG,32,3,3,13,'#2a4a8a');R(carG,51,3,3,13,'#2a4a8a');
+R(carG,17,3,15,13,'#9ac8e8').setAttribute('opacity','.18');R(carG,35,3,16,13,'#9ac8e8').setAttribute('opacity','.18');
+R(carG,66,19,4,3,'#f7e08a');R(carG,0,19,2,3,'#c02a2a');R(carG,20,22,10,1,'#1a2a5a');
+[10,50].forEach(x=>{R(carG,x+2,24,8,12,'#111');R(carG,x,26,12,8,'#111');R(carG,x+4,28,4,4,'#888')});
+const evA=G(A);const evAS=spr(evA,L.evan_golf);R(evA,15,19,3,5,'#f4f4f4');R(evA,15,19,3,1,'#cfcfcf');R(evA,16,21,1,3,'#dcdcdc');
+
+/* scene B: The Drover */
+const B=G(stage);
+const bg=drover.back(R,G,B);
+const dawnB=spr(B,L.dawn_road);mv(dawnB,60,38);
+const evanB=spr(B,L.evan_golf);mv(evanB,88,38);
+const fr=drover.front(R,G,B);
+const wait=G(B);const wsp=spr(wait,L.waiter);
+const emote=G(stage);
+function emoji(kind){emote.innerHTML='';if(!kind)return;const p={'!':[[3,0,2,5],[3,7,2,2]],'.':[[0,6,2,2],[4,6,2,2],[8,6,2,2]],'?':[[1,0,4,1],[4,1,2,2],[3,3,2,1],[2,4,2,2],[2,7,2,2]]}[kind];
+ R(emote,-1,-1,kind=='.'?14:9,11,'#ffffff');p.forEach(r=>R(emote,r[0]+1,r[1]+1,r[2],r[3],'#222'));R(emote,1,10,3,2,'#ffffff')}
+function emoteAt(t,x,y){let k=null;
+ if(t>=T_EVAT&&t<T_ENTER)k='!';else if(t>=LINES[9].b-.2&&t<LINES[9].b+1.6)k='.';
+ if(k!==emoteAt.k){emoteAt.k=k;emoji(k)}
+ if(k=='!')mv(emote,x+14,y-8);else if(k)mv(emote,66,26)}
+const mouths=[[DC.mouth(dawnCar,L.dawn_road),'dawn'],[DC.mouth(dawnB,L.dawn_road),'dawn'],[DC.mouth(evCar,L.evan_golf),'evan'],[DC.mouth(evanB,L.evan_golf),'evan']];
+
+function render(t){
+ const title=$('#title');
+ if(t<S0){title.style.display='block';
+  const n=Math.floor(seg(t,.3,1.2)*9);$('#tt').textContent='WEDNESDAY'.slice(0,n)+((t*2%1<.5)&&n<9?'█':'');
+  $('#tl').style.opacity=t>1.4?'1':'0';$('#fill').style.width=(seg(t,1.4,3.0)*100)+'%'}
+ else title.style.display='none';
+ const inA=t<B0,inLater=t>=LATER&&t<LATER+2.4;
+ A.style.display=inA?'inline':'none';B.style.display=inA?'none':'inline';
+ /* scene A */
+ const cx=lerp(170,66,ease(seg(t,T_CARUP,T_CARIN)));
+ mv(carG,cx,48+((t>T_CARUP&&t<T_CARIN)?(Math.floor(t*10)%2)*.5:0));
+ const evx=lerp(14,cx+22,ease(seg(t,T_EVOUT,T_EVAT)));
+ const walking=t>=T_EVOUT&&t<T_EVAT,evy=46-(walking?Math.floor(t*7)%2:0);
+ evA.style.display=(t>=T_EVOUT&&t<T_ENTER)?'inline':'none';mv(evA,evx,evy);
+ evCar.style.display=t>=T_ENTER?'inline':'none';
+ /* scene B */
+ const wx=t<WLEAVE?lerp(170,120,ease(seg(t,WENT,WIN))):(t<LATER?lerp(120,170,ease(seg(t,WLEAVE,WLEAVE+1.3))):lerp(170,120,ease(seg(t,WBACK,WBACK+1.2))));
+ const wLeave2=LINES[13].a-.2;
+ let wxx=wx;if(t>=LINES[13].a-.2)wxx=lerp(120,170,ease(seg(t,LINES[13].a-.2,LINES[13].a+1.0)));
+ wait.style.display=(inA)?'none':'inline';mv(wait,wxx,44-((Math.floor(t*6)%2)&&((t>WENT&&t<WIN)||(t>WLEAVE&&t<WLEAVE+1.3)||(t>WBACK&&t<WBACK+1.2))?1:0));
+ fr.show(fr.wine,t>=WLEAVE+.7);fr.show(fr.coke,t>=WLEAVE+.7);fr.show(fr.check,t>=CHECK);
+ bg.fire.setAttribute('opacity',String(.3+.12*Math.sin(t*5)+.06*Math.sin(t*11)));
+ emoteAt(t,evx,evy);
+ mouths.forEach(m=>m[0](DC.talkOpen(LINES,m[1],t)));
+ /* cut effects */
+ const f=inA?seg(t,A_END+.1,A_END+.6):1-seg(t,B0,B0+.5);
+ $('#flash').style.opacity=(t>=A_END+.1&&t<B0+.5)?String(f):'0';
+ $('#later').style.display=inLater?'block':'none';
+ let li=-1;for(let i=0;i<LINES.length;i++)if(t>=LINES[i].a&&t<LINES[i].b)li=i;
+ const dlg=$('#dlg');
+ if(t<S0||t>=END_A||inLater)dlg.style.opacity='0';
+ else{dlg.style.opacity='1';
+  if(li>=0){const ln=LINES[li];
+   const op=DC.talkOpen(LINES,ln.p,t),key=ln.p+(op?'o':'c');if(curP!==key){curP=key;portrait(ln.p,op)}
+   $('#port').style.visibility='visible';$('#who').textContent=ln.w;
+   const dur=Math.min((ln.b-ln.a)*.7,ln.t.length*.045);
+   $('#txt').textContent=ln.t.slice(0,Math.floor(ln.t.length*clamp((t-ln.a)/dur,0,1)))}
+  else{$('#txt').textContent='';$('#who').textContent='';$('#port').style.visibility='hidden'}}
+ $('#endc').style.opacity=String(seg(t,END_A,END_A+.5));
+ $('#press').style.visibility=(t>END_A+1.2&&Math.floor(t*2)%2==0)?'hidden':'visible';
+}
+
+/* audio */
+let AC=null,gain=null,sched=[];
+function note(f,t0,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.005);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(gain);o.start(t0);o.stop(t0+d+.05);sched.push(o)}
+const VOICE={dawn:[520,'square'],evan:[300,'triangle']};
+function startAudio(){
+ if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();gain=AC.createGain();gain.gain.value=.5;gain.connect(AC.destination)}
+ if(AC.state=='suspended')AC.resume();
+ const T0=AC.currentTime+.15;
+ for(let i=0;i<7;i++)note(660,T0+.3+i*.13,.06,'square',.06);
+ for(let i=0;i<10;i++)note(440+i*60,T0+1.5+i*.15,.07,'square',.05);
+ note(880,T0+3.1,.15,'square',.07);
+ const bpm=108,sp=60/bpm/2,chords=[[48,52,55],[53,57,60],[55,59,62],[48,52,55]];
+ for(let b=0;b<Math.ceil((TOTAL-S0)/(sp*8));b++){const ch=chords[b%4];
+  for(let i=0;i<8;i++){const tt=T0+S0+(b*8+i)*sp;if(tt-T0>=TOTAL)break;note(440*Math.pow(2,(ch[i%3]-12-69)/12),tt,sp*.9,'triangle',.06)}}
+ LINES.forEach(ln=>{const [f0,ty]=VOICE[ln.v];const dur=Math.min((ln.b-ln.a)*.7,ln.t.length*.045),n=ln.t.length;
+  for(let i=0;i<n;i+=2){if(ln.t[i]==' ')continue;note(f0*Math.pow(2,[0,2,4,7,9,12,7,4][(i*7+n)%8]/12),T0+ln.a+dur*i/n,.05,ty,.1)}});
+ for(let i=0;i<8;i++)note(90+i*3,T0+T_CARUP+i*.3,.3,'sawtooth',.03);
+ [T_ENTER,T_ENTER+.12].forEach(tt=>note(160,T0+tt,.08,'square',.12));
+ [WIN,WBACK+1.0].forEach(tt=>{note(1568,T0+tt,.1,'square',.08)});
+ note(300,T0+CHECK,.12,'triangle',.1);
+ note(660,T0+END_A,.15,'square',.08);note(880,T0+END_A+.15,.15,'square',.08);note(1320,T0+END_A+.3,.35,'square',.08);
+}
+function stopAudio(){sched.forEach(o=>{try{o.stop()}catch(e){}});sched=[]}
+
+/* player */
+let t0=null,raf=null;
+window.setT=function(t){render(t);$('#tm').textContent=t.toFixed(1)+' / '+TOTAL+'s'};
+function loop(now){if(t0==null)t0=now;const t=(now-t0)/1000;
+ if(t>=TOTAL){window.setT(TOTAL-.01);$('#start').style.display='flex';$('#go').textContent='▶ Play again';stopAudio();return}
+ window.setT(t);raf=requestAnimationFrame(loop)}
+function play(){$('#start').style.display='none';stopAudio();cancelAnimationFrame(raf);startAudio();t0=null;raf=requestAnimationFrame(loop)}
+$('#go').onclick=play;$('#rs').onclick=play;
+const q=new URLSearchParams(location.search);
+if(q.get('t')!=null){$('#start').style.display='none';document.fonts.ready.then(()=>window.setT(parseFloat(q.get('t'))))}
+else window.setT(14);
+})();
+</script>
+</body></html>
