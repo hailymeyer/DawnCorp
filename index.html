@@ -875,7 +875,7 @@ if(0)$('#openManual').onclick=()=>{
 };
 
 // ---------- The TV ----------
-const DIFF=i=>{i=Math.min(i,10);const j=Math.min(i,9);return {time:[180,170,160,150,140,130,120,110,100,120,120][i],ints:[0,1,1,1,1,2,2,2,2,3,0][i],meter:14-j*.75,stars:Math.min(5,1+Math.floor(j/2))}};
+const DIFF=i=>{i=Math.min(i,10);const j=Math.min(i,9);return {time:Math.round([5,5,6,6,7,7,8,8,9,10,10][i]*(23-i*.6)/5)*5,ints:[0,1,1,1,1,2,2,2,2,3,0][i],meter:14-j*.75,stars:Math.min(5,1+Math.floor(j/2))}};
 const CARDS=[
   {grp:'Family',who:'Tyler',rel:'The son at home',col:'#f26a21',ids:['breakfast','cookies','bears','bears2'],ints:['tyler'],
    say:{A:'Best mom in the league. The bacon was elite.',B:"Pretty good week. I'd eat it again.",C:'It was fine. I ate cereal twice.',F:"I'm getting my own breakfast from now on. Bye."}},
