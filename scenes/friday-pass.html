@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DawnCorp cut scene: Friday pass</title>
+<link rel="stylesheet" href="scene.css">
+</head><body>
+<div id="wrap">
+<svg id="stage" viewBox="0 0 160 90" preserveAspectRatio="none"></svg>
+<div id="inset" style="display:none"><div id="insetbar"><i></i><span id="insetlbl"></span></div><svg id="insetsvg" viewBox="0 0 104 118" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div id="shade"></div>
+<div id="dlg"><div id="port"><svg viewBox="0 0 18 18" id="portsvg"></svg></div><div id="dtx"><div id="who"></div><div id="txt"></div></div></div>
+<div id="capband"></div>
+<div id="crt"></div>
+<div id="ctl"><button id="rs">↻ Restart</button> <span id="tm"></span></div>
+<div id="start"><h1>Dawn<span>Corp</span></h1><p>Cut scene · Friday pass</p><button id="go">▶ Play</button><p>Sound on. About 25 seconds.</p></div>
+</div>
+<script src="../dc-cast.js"></script>
+<script src="talk.js"></script>
+<script src="places.js"></script>
+<script src="engine.js"></script>
+<script>
+const EMO={'!':[[3,0,2,5],[3,7,2,2]],'?':[[1,0,4,1],[4,1,2,2],[3,3,2,1],[2,4,2,2],[2,7,2,2]],'.':[[0,6,2,2],[4,6,2,2],[8,6,2,2]],'h':[[1,0,2,1],[5,0,2,1],[0,1,8,2],[1,3,6,1],[2,4,4,1],[3,5,2,1]]};
+function emoji(emote,R,kind){emote.innerHTML='';if(!kind)return;const p=EMO[kind];R(emote,-1,-1,kind=='.'?14:9,11,'#ffffff');p.forEach(r=>R(emote,r[0]+1,r[1]+1,r[2],r[3],kind=='h'?'#e8405a':'#222'));R(emote,1,10,3,2,'#ffffff')}
+function phoneG(R,G,p){const g=G(p);R(g,0,0,5,8,'#1a1a1a');const s=R(g,1,1,3,6,'#444');g.scr=s;return g}
+function mk(raw,t0){let t=t0;return raw.map(r=>{const d=1.6+r[2].split(' ').length/3.5+(r[3]||0);const o={a:t,b:t+d,w:r[1],t:r[2],v:r[0],p:r[0]};t+=d+.25+(r[4]||0);return o})}
+const DC=window.DC;
+const LN=mk([['dawn','DAWN:','Made it.',1,.7],['heidi','HEIDI (TEXT):','Are you home yet?',0],['dawn','DAWN (TEXT):','Almost. Looking forward to seeing you.',0,.6],['dawn','DAWN:','Home tonight. I earned this.',1.5]],2.2);const CAP=LN[3].b+.5,TOT=Math.ceil(CAP+5);
+DCScene({
+ total:TOT,boxFrom:.2,previewT:8,voices:{heidi:[440,'triangle'],ryan:[260,'square']},
+ lines:LN,
+ caption:{a:CAP,text:'MADE IT. HOME TONIGHT.'},
+ sfx(note,T0){[LN[1].a-.7,LN[1].a-.55].forEach(t=>note(180,T0+t,.07,'square',.12));note(700,T0+1.2,.15,'triangle',.07);},
+ build(U){const {R,G,spr,L,stage}=U;
+  const bg=airport.back(R,G,stage);
+  const plane=airport.plane(R,G,bg.planeWin);U.mv(plane,92,38);
+  const seats=airport.seats(R,G,stage,70,54,2);
+  const dawn=spr(stage,L.dawn_road);
+  const cup=G(dawn);R(cup,16,14,4,5,'#f4f4f0');R(cup,16,16,4,2,'#1a7a4a');R(cup,16,13,4,1,'#c8c8c8');
+  R(stage,70,63,28,7,'#1a3a7a');R(stage,70,62,28,1,'#2a4a8a');
+  const phone=phoneG(R,G,stage);phone.style.display='none';
+  const emote=G(stage);
+  return {mouths:{dawn:DC.mouth(dawn,L.dawn_road)},bg,plane,seats,dawn,phone,emote,e:null}},
+ render(t,c,U){const {seg,ease,lerp,mv}=U;
+  const run=seg(t,.1,1.6),sit=seg(t,1.4,1.9);
+  const x=lerp(-26,74,ease(run)),y=45-(run>0&&run<1?Math.floor(t*9)%2*2:0)+3*ease(sit);
+  mv(c.dawn,x,y);
+  const tx0=LN[1].a-.7,tx1=LN[3].b+.3;
+  const ph=t>=tx0&&t<LN[2].b+.3;c.phone.style.display=ph?'inline':'none';
+  c.phone.scr.setAttribute('fill','#8ac0e8');mv(c.phone,x+16,56+((t<tx0+.5)?Math.floor(t*30)%2:0));
+  let e=null;if(t>=.1&&t<1.0&&false)e='!';else if(t>=tx0&&t<tx0+.9)e='!';else if(t>=LN[3].a&&t<LN[3].b+1.5)e='h';
+  if(e!==c.e){c.e=e;emoji(c.emote,U.R,e)}
+  if(e)mv(c.emote,x+14,28);
+ }});
+</script>
+</body></html>

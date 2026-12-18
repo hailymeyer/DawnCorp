@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DawnCorp cut scene: Friday fail</title>
+<link rel="stylesheet" href="scene.css">
+</head><body>
+<div id="wrap">
+<svg id="stage" viewBox="0 0 160 90" preserveAspectRatio="none"></svg>
+<div id="inset" style="display:none"><div id="insetbar"><i></i><span id="insetlbl"></span></div><svg id="insetsvg" viewBox="0 0 104 118" preserveAspectRatio="xMidYMid meet"></svg></div>
+<div id="shade"></div>
+<div id="dlg"><div id="port"><svg viewBox="0 0 18 18" id="portsvg"></svg></div><div id="dtx"><div id="who"></div><div id="txt"></div></div></div>
+<div id="capband"></div>
+<div id="crt"></div>
+<div id="ctl"><button id="rs">↻ Restart</button> <span id="tm"></span></div>
+<div id="start"><h1>Dawn<span>Corp</span></h1><p>Cut scene · Friday fail</p><button id="go">▶ Play</button><p>Sound on. About 25 seconds.</p></div>
+</div>
+<script src="../dc-cast.js"></script>
+<script src="talk.js"></script>
+<script src="places.js"></script>
+<script src="engine.js"></script>
+<script>
+const EMO={'!':[[3,0,2,5],[3,7,2,2]],'?':[[1,0,4,1],[4,1,2,2],[3,3,2,1],[2,4,2,2],[2,7,2,2]],'.':[[0,6,2,2],[4,6,2,2],[8,6,2,2]],'h':[[1,0,2,1],[5,0,2,1],[0,1,8,2],[1,3,6,1],[2,4,4,1],[3,5,2,1]]};
+function emoji(emote,R,kind){emote.innerHTML='';if(!kind)return;const p=EMO[kind];R(emote,-1,-1,kind=='.'?14:9,11,'#ffffff');p.forEach(r=>R(emote,r[0]+1,r[1]+1,r[2],r[3],kind=='h'?'#e8405a':'#222'));R(emote,1,10,3,2,'#ffffff')}
+function phoneG(R,G,p){const g=G(p);R(g,0,0,5,8,'#1a1a1a');const s=R(g,1,1,3,6,'#444');g.scr=s;return g}
+function mk(raw,t0){let t=t0;return raw.map(r=>{const d=1.6+r[2].split(' ').length/3.5+(r[3]||0);const o={a:t,b:t+d,w:r[1],t:r[2],v:r[0],p:r[0]};t+=d+.25+(r[4]||0);return o})}
+const DC=window.DC;
+const LN=mk([['dawn','DAWN:',"You've got to be kidding me.",.8,.8],['ryan','RYAN (TEXT):','Did you make it?',0],['dawn','DAWN (TEXT):',"No. I probably won't have time for a trip to Costco.",1.5]],1.0);const CAP=LN[2].b+.5,TOT=Math.ceil(CAP+5);
+DCScene({
+ total:TOT,boxFrom:.2,previewT:8,voices:{heidi:[440,'triangle'],ryan:[260,'square']},
+ lines:LN,
+ caption:{a:CAP,text:'MISSED THE FLIGHT. GATE CHANGE WINS.'},
+ sfx(note,T0){[LN[1].a-.7,LN[1].a-.55].forEach(t=>note(180,T0+t,.07,'square',.12));for(let i=0;i<10;i++)note(120+i*8,T0+.2+i*.3,.3,'sawtooth',.03);},
+ build(U){const {R,G,spr,L,stage}=U;
+  const bg=airport.back(R,G,stage);
+  const plane=airport.plane(R,G,bg.planeWin);U.mv(plane,92,38);
+  const seats=airport.seats(R,G,stage,76,54,1);
+  const dawn=spr(stage,L.dawn_road);
+  
+  const phone=phoneG(R,G,stage);phone.style.display='none';
+  const emote=G(stage);
+  return {mouths:{dawn:DC.mouth(dawn,L.dawn_road)},bg,plane,seats,dawn,phone,emote,e:null}},
+ render(t,c,U){const {seg,ease,lerp,mv}=U;
+  const x=lerp(40,34,ease(seg(t,0,1.2)));const sl=t>LN[0].a?2:0;
+  mv(c.dawn,x,44+sl);
+  mv(c.plane,92+Math.max(0,t-.2)*5.2,38);
+  const tx0=LN[1].a-.7,tx1=LN[2].b+.3;
+  const ph=t>=tx0&&t<LN[2].b+.3;c.phone.style.display=ph?'inline':'none';
+  c.phone.scr.setAttribute('fill','#8ac0e8');mv(c.phone,x+16,56+((t<tx0+.5)?Math.floor(t*30)%2:0));
+  let e=null;if(t>=.1&&t<1.0&&true)e='!';else if(t>=tx0&&t<tx0+.9)e='!';else if(t>=LN[2].b&&t<LN[2].b+1.5)e='.';
+  if(e!==c.e){c.e=e;emoji(c.emote,U.R,e)}
+  if(e)mv(c.emote,x+14,28);
+ }});
+</script>
+</body></html>

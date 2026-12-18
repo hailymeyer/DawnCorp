@@ -14,7 +14,7 @@ const U={
  clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),lerp:(a,b,k)=>a+(b-a)*k,ease:k=>k*k*(3-2*k),
  seg:(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),
  DC,L,DG,$,stage};
-const HEADPAL={evan:L.evan_golf.pal,dawn:L.dawn_road.pal,ryan:L.ryan_shirt.pal,tyler:L.tyler_tee.pal};
+const HEADPAL={heidi:L.heidi_wine.pal,owner:L.owner.pal,brian:L.brian.pal,evan:L.evan_golf.pal,dawn:L.dawn_road.pal,ryan:L.ryan_shirt.pal,tyler:L.tyler_tee.pal};
 const portraits=Object.assign({},cfg.portraits||{});
 function portrait(who,open){const s=$('#portsvg');s.innerHTML='';U.R(s,0,0,18,18,'#290f18');
  if(portraits[who])portraits[who](s,U);
