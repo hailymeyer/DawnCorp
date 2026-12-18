@@ -572,7 +572,8 @@ const ST=[
  sts:[
   {n:'At the table',fin:'Flag down the server',c:[
     {k:'tell',l:'What to tell the server',t:'seg',o:['Everything was perfect','The steak was a little overdone','Can we get boxes?','Just the check, please']},
-    {k:'left',l:'Leftovers',t:'seg',o:['Box it for Evan','Box it for Dawn','Leave it']}]},
+    {k:'left',l:'Leftovers',t:'seg',o:['Box it for Evan','Box it for Dawn','Leave it']},
+    {k:'tipw',l:'Tip on the check',t:'seg',o:['15%','18%','20%','25%']}]},
   {n:'Heading out',fin:'Head to the car',c:[
     {k:'stars',l:'Review stars',t:'seg',o:['3 stars','4 stars','5 stars']},
     {k:'textr',l:'Text Ryan',t:'seg',o:['Photo of my steak','Photo of Evan and I','Nothing']},
@@ -605,10 +606,10 @@ const ST=[
   {n:'Vibe',fin:'Set the mood',c:[
     {k:'snack',l:'Snack',t:'seg',o:['Cheese board','Popcorn','Nothing']},
     {k:'music',l:"What's on TV",t:'seg',o:SHOWS,fixed:s=>s.show,fixedT:'Ask Dawn what is showing on the TV. Tap that <b>show</b>.'}]}]},
-{id:'breakfast',home:true,food:'Toss her a bacon bit',name:"Tyler's Breakfast",blurb:'Bacon, sausage, biscuits and eggs. Tyler is waiting.',
- vars:[['pkg','Bacon package',()=>P(['Regular','Thick-cut','Turkey'])],['can','Biscuit can',()=>P(['Blue','Red','Gold'])],['carton','Eggs in carton',()=>I(2,12)],['saus','Sausage',()=>P(['Links','Patties'])],['milk','Milk',()=>P(['Full','Half','Almost empty'])],['juice','Juice',()=>P(['Full','Half','Almost empty'])],['opp','Bears play',()=>G.game.opp],['home','Where',()=>G.game.home?'Home':'Away'],['brec','Bears record',()=>G.game.w+'–'+(13-G.game.w)],['orec','Their record',()=>G.game.o+'–'+(13-G.game.o)],['better','Better record',()=>G.game.w>G.game.o?'Bears':'Them']],
+{id:'breakfast',home:true,food:'Toss her a bacon bit',name:"Tyler's Breakfast",blurb:'Bacon, biscuits and eggs. Tyler is waiting.',
+ vars:[['pkg','Bacon package',()=>P(['Regular','Thick-cut','Turkey'])],['can','Biscuit can',()=>P(['Blue','Red','Gold'])],['carton','Eggs in carton',()=>I(2,12)],['milk','Milk',()=>P(['Full','Half','Almost empty'])],['juice','Juice',()=>P(['Full','Half','Almost empty'])],['opp','Bears play',()=>G.game.opp],['home','Where',()=>G.game.home?'Home':'Away'],['brec','Bears record',()=>G.game.w+'–'+(13-G.game.w)],['orec','Their record',()=>G.game.o+'–'+(13-G.game.o)],['better','Better record',()=>G.game.w>G.game.o?'Bears':'Them']],
  conds:[c('the bacon is Thick-cut',s=>s.pkg=='Thick-cut'),c('the biscuit can is Blue',s=>s.can=='Blue'),c('there are 10 or more eggs in the carton',s=>s.carton>=10),c('the bacon is Turkey',s=>s.pkg=='Turkey'),c('the biscuit can is Gold',s=>s.can=='Gold'),c('there are 6 or fewer eggs in the carton',s=>s.carton<=6),
-  c('the sausage is Links',s=>s.saus=='Links'),c('the sausage is Patties',s=>s.saus=='Patties'),c('the milk is Almost empty',s=>s.milk=='Almost empty'),c('the juice is Almost empty',s=>s.juice=='Almost empty'),
+  c('the milk is Almost empty',s=>s.milk=='Almost empty'),c('the juice is Almost empty',s=>s.juice=='Almost empty'),
   c('the Bears are playing at home',s=>s.home=='Home'),c('the Bears are playing away',s=>s.home=='Away'),c('the Bears have the better record',s=>s.better=='Bears'),c("they're playing the Packers",s=>s.opp=='Packers')],
  sts:[
   {n:'Bacon',c:[
@@ -619,11 +620,7 @@ const ST=[
     {k:'temp',l:'Oven',t:'seg',o:['350°','375°','400°','425°']}]},
   {n:'Eggs',fin:'Cook eggs',c:[
     {k:'eggs',l:'Eggs',t:'num',fx:[{t:'biscuits − 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(Math.max(1,A.biscuits-1),s.carton)},{t:'the same as the biscuits (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits,s.carton)},{t:'biscuits + 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits+1,s.carton)}]},
-    {k:'style',l:'Style',t:'seg',o:['Scrambled','Over easy','Sunny side up','Fried hard']},
     {k:'drink',l:'Pour Tyler',t:'seg',o:['Milk','Orange juice','Water']}]},
-  {n:'Sausage',fin:'Cook sausage',c:[
-    {k:'saus2',l:'Sausages',t:'num',fx:[{t:'4 if Links, 3 if Patties',f:s=>s.saus=='Links'?4:3},{t:'eggs + 1',rel:'eggs',f:(s,A)=>A.eggs+1},{t:'biscuits − 1 (at least 1)',rel:'biscuits',f:(s,A)=>Math.max(1,A.biscuits-1)}]},
-    {k:'brown',l:'Cook them',t:'seg',o:['Light','Golden','Extra brown']}]},
   {n:'The Dogs',fin:'Feed the dogs',c:[
     {k:'eva',l:'Eva gets',t:'seg',o:['A bacon bit','A biscuit crumb','Belly rubs instead','Nothing']},
     {k:'kasha',l:'Kasha gets',t:'seg',o:['A bacon bit','Scrambled egg','A stern look','Nothing']},
@@ -634,7 +631,8 @@ const ST=[
  sts:[
   {n:'Mix',fin:'Mix the dough',c:[
     {k:'oats',l:'Cups of oats',t:'num',fx:[{t:'blue M&Ms ÷ 2 (rounded up), plus 2',f:s=>up(s.blue/2)+2},{t:'blue M&Ms + 1',f:s=>s.blue+1},{t:'4 if the neighbors are eating, otherwise 3',f:s=>s.eat=='The neighbors'?4:3}]},
-    {k:'pb2',l:'Peanut butter',t:'seg',o:['Creamy','Crunchy','Half and half']}]},
+    {k:'pb2',l:'Peanut butter',t:'seg',o:['Creamy','Crunchy','Half and half']},
+    {k:'sugar',l:'Sugar',t:'seg',o:['White sugar','Brown sugar','Half and half']}]},
   {n:'Scoop',fin:'Scoop the dough',c:[
     {k:'addin',l:'Add-in',t:'seg',o:['Extra M&Ms','Chocolate chips','Butterscotch','Nothing extra']},
     {k:'dozen',l:'Dozens of cookies',t:'num',fx:[{t:'cups of oats × 2',rel:'oats',f:(s,A)=>A.oats*2},{t:'cups of oats + 2',rel:'oats',f:(s,A)=>A.oats+2},{t:'cups of oats − 1 (at least 1)',rel:'oats',f:(s,A)=>Math.max(1,A.oats-1)}]}]},
@@ -648,6 +646,7 @@ const ST=[
   ...['Mariah Carey','Old Dominion','Dan + Shay'].map(x=>c(`the phone is playing ${x}`,s=>s.artist==x)),c('the station is Snow Day Radio',s=>s.station=='Snow Day Radio')],
  sts:[
   {n:'Tub',fin:'Fire up the jets',c:[
+    {k:'mcook',l:'Who ate the most monster cookies?',t:'seg',o:['Kasha','Eva','Luna']},
     {k:'jets',l:'Jets to run',t:'num',fx:[{t:'water temp − 100 (at least 1)',f:s=>Math.max(1,s.temp-100)},{t:'4 if it is snowing, otherwise 2',f:s=>s.precip=='Snow'?4:2},{t:'water temp − 98',f:s=>s.temp-98}]},
     {k:'towel',l:'Towel',t:'seg',o:['Bears towel','Beach towel','No towel']},
     {k:'lights',l:'Change the tub lights to',t:'seg',o:['Blue','Purple','Red','Green']}]},
@@ -663,12 +662,14 @@ const ST=[
     {k:'rname',l:"Whose jersey is Ryan wearing?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.rno]},
     {k:'tname',l:"Whose jersey is Tyler wearing?",t:'seg',o:['Swift','Burden','Odunze','Williams','Monangai','Loveland','Simmons'],solo:1,fixed:s=>JERSEY[s.tno]},
     {k:'jersey',l:'Jersey',t:'seg',o:['Navy home','White away','Orange alternate','Sweater vest']},
-    {k:'socks',l:'Socks',t:'seg',o:['Lucky socks','Regular socks',"Ryan's socks"]}]},
+    {k:'socks',l:'Socks',t:'seg',o:['Lucky socks','Regular socks',"Ryan's socks"]},
+    {k:'blanket',l:'Blanket',t:'seg',o:['Bears blanket','Throw blanket','No blanket']}]},
   {n:'Snacks',fin:'Set out snacks',c:[
     {k:'food',l:'Snack',t:'seg',o:['Wings','Chili','Monster cookies','Brats']},
     {k:'beers',l:'Beers on ice',t:'num',fx:[{t:'Bears halftime score ÷ 3 (rounded up), plus 1',f:s=>up(s.bs/3)+1},{t:"opponent's halftime score ÷ 3 (rounded up), plus 2",f:s=>up(s.os/3)+2},{t:'6 if playing the Packers, otherwise 4',f:s=>s.opp=='Packers'?6:4}]}]},
   {n:'Seat',fin:'Take your seat',c:[
     {k:'seat',l:'Seat',t:'seg',o:['Couch left','Couch right','Standing',"Hallway (can't watch)"]},
+    {k:'remote',l:'The remote',t:'seg',o:['Ryan holds it','Dawn holds it','Hide it']},
     {k:'yell',l:'Times to yell at the TV',t:'num',fx:[{t:'beers on ice − 1',rel:'beers',f:(s,A)=>Math.max(0,A.beers-1)},{t:'beers on ice + 2',rel:'beers',f:(s,A)=>A.beers+2},{t:'beers on ice × 2',rel:'beers',f:(s,A)=>A.beers*2}]}]}]},
 {id:'bears2',home:true,food:'Toss her a bite of brat',name:'Bears Game: 2nd Half',blurb:'Down at the half. Brandy is gone. New jerseys. Do NOT jinx this.',
  vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>G.game.opp],['bs','Bears halftime score',()=>0],['os','Opponent halftime score',()=>3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
@@ -682,9 +683,11 @@ const ST=[
     {k:'bseat',l:"Who sits in Brandy's empty seat",t:'seg',o:['Nobody (it\'s cursed)','Luna','Kasha','The lucky blanket']}]},
   {n:'Restock',fin:'Restock',c:[
     {k:'snack2',l:'2nd-half snack',t:'seg',o:['Leftover wings','More chili','Monster cookies','Nothing (bad luck)']},
+    {k:'drink2',l:'Dawn drinks',t:'seg',o:['Water','Coffee','Beer']},
     {k:'refill',l:'Beers to restock',t:'num',fx:[{t:'points the Bears are down ÷ 3, rounded up',f:s=>up((s.os-s.bs)/3)},{t:"opponent's halftime score ÷ 7 (rounded up), plus 2",f:s=>up(s.os/7)+2},{t:'5 if playing the Packers, otherwise 3',f:s=>s.opp=='Packers'?5:3}]}]},
   {n:'Final drive',fin:'Watch the final drive',c:[
-    {k:'chant',l:'Chant',t:'seg',o:['Bear Down!','Da Bears!','Silent prayer','Everybody hold hands']}]}]}
+    {k:'chant',l:'Chant',t:'seg',o:['Bear Down!','Da Bears!','Silent prayer','Everybody hold hands']},
+    {k:'hands',l:'Hands',t:'seg',o:['Crossed fingers','Hands on head','Sitting on hands']}]}]}
 ];
 // Household goings-on: a couple per home stage, shown on the board and used in that stage's rules.
 const HH={
@@ -1026,7 +1029,6 @@ function tubHTML(s){const r=rng(hash(G.code+'jets'+s.jon)),on=shuf([1,2,3,4,5,6,
 function fridgeHTML(s){const T=(x,y,t,z=13,f='#1b2333')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="900" fill="${f}">${t}</text>`;
   const eggs=Array.from({length:12},(_,i)=>{const x=52+(i%6)*36,y=58+Math.floor(i/6)*32;return `<circle cx="${x}" cy="${y}" r="13" fill="#b7a98c"/>`+(i<s.carton?`<ellipse cx="${x}" cy="${y-3}" rx="11" ry="14" fill="#fff8e8" stroke="#c9b896"/>`:'')}).join('');
   const can={Blue:'#2f6fd0',Red:'#c8392f',Gold:'#d9a520'}[s.can];
-  const saus=s.saus=='Links'?[0,1,2,3].map(i=>`<rect x="${68+i*44}" y="388" width="30" height="62" rx="15" fill="#a9543a" stroke="#7a3522" stroke-width="3"/>`).join(''):[0,1,2].map(i=>`<circle cx="${90+i*66}" cy="420" r="30" fill="#a9543a" stroke="#7a3522" stroke-width="4"/>`).join('');
   const jug=(y,label,lvl,col)=>{const h={Full:96,Half:54,'Almost empty':12}[lvl];return `<rect x="330" y="${y}" width="66" height="120" rx="12" fill="#dfe9f5" stroke="#7d8db0" stroke-width="3"/><rect x="334" y="${y+116-h}" width="58" height="${h}" rx="6" fill="${col}"/><rect x="348" y="${y-12}" width="30" height="14" rx="4" fill="#5c6a88"/><rect x="330" y="${y+46}" width="66" height="24" fill="#1b2333"/>${T(363,y+63,label,13,'#fff')}`};
   return `<div class="kit"><svg class="fridge" viewBox="0 0 420 500">
     <rect width="290" height="500" rx="18" fill="#c3cddc"/><rect x="14" y="14" width="262" height="472" rx="8" fill="#eef6ff"/>
@@ -1034,11 +1036,10 @@ function fridgeHTML(s){const T=(x,y,t,z=13,f='#1b2333')=>`<text x="${x}" y="${y}
     <rect x="28" y="36" width="234" height="92" rx="8" fill="#cbbd9f"/>${eggs}
     <rect x="50" y="152" width="190" height="98" rx="8" fill="#b9333f"/>${[0,1,2,3].map(i=>`<rect x="62" y="${196+i*12}" width="166" height="6" rx="3" fill="${s.pkg=='Turkey'?'#e6b8a2':'#f3d3c4'}" height="${s.pkg=='Thick-cut'?9:6}"/>`).join('')}<rect x="62" y="160" width="166" height="28" rx="4" fill="#fff"/>${T(145,180,s.pkg.toUpperCase()+' BACON',14)}
     <rect x="82" y="276" width="126" height="86" rx="14" fill="${can}"/><ellipse cx="88" cy="319" rx="6" ry="43" fill="#d5dbe6"/><ellipse cx="202" cy="319" rx="6" ry="43" fill="#d5dbe6"/><rect x="104" y="304" width="82" height="30" rx="4" fill="#fff"/>${T(145,324,'BISCUITS')}
-    ${saus}<rect x="96" y="454" width="98" height="24" rx="4" fill="#1b2333"/>${T(145,471,'SAUSAGE',13,'#fff')}
     <path d="M296 14 L420 0 L420 500 L296 486 Z" fill="#d7e0ee" stroke="#8b9ab8" stroke-width="4"/>
     ${jug(80,'MILK',s.milk,'#fff')}<rect x="312" y="204" width="102" height="14" rx="5" fill="#8b9ab8"/>${jug(290,'JUICE',s.juice,'#ffa51f')}<rect x="312" y="414" width="102" height="14" rx="5" fill="#8b9ab8"/></svg>
   <div class="kside"><div class="pre"><div class="ph1">BEARS PREGAME</div><div class="tm"><b>BEARS</b><span>${s.brec}</span></div><div class="vs">${s.home=='Home'?'vs':'at'}</div><div class="tm"><b>${s.opp.toUpperCase()}</b><span>${s.orec}</span></div><div class="wh1">${s.home.toUpperCase()} GAME</div></div>
-    <div class="ord"><small>ORDER #024 · SUNDAY</small><b>TYLER'S BREAKFAST</b><span>Bacon · sausage · biscuits · eggs</span></div></div></div>`}
+    <div class="ord"><small>ORDER #024 · SUNDAY</small><b>TYLER'S BREAKFAST</b><span>Bacon · biscuits · eggs</span></div></div></div>`}
 const DOORCOL={Red:'#c8392f',Blue:'#2f6fd0',Green:'#2f8f4e',Purple:'#7a45b5'};
 const roomDoor=(door,room)=>`<div class="door" style="background:${DOORCOL[door]}"><div class="plate">${room}</div><i class="pane"></i><i class="pane"></i><span class="handle"></span></div>`;
 const TIXCOL={Yellow:'#f2b134',Red:'#e8604c',Blue:'#6fb1e8'};
@@ -1078,7 +1079,7 @@ const SIT={pack:['Dawn flies out for work.','Pack her clothes, toiletries and ex
   wine:['Friday night. Dawn has earned this.','Open the wine and set the mood.'],
   cookies:['Time for Dawn\'s famous monster cookies.','Mix the dough and scoop it.'],
   karaoke:['Saturday night in the hot tub. It\'s Mariah time.','Fire up the tub and cue the music.'],
-  breakfast:['Bacon, sausage, biscuits and eggs. Tyler is waiting.','Bake, cook and feed the dogs.'],
+  breakfast:['Bacon, biscuits and eggs. Tyler is waiting.','Bake, cook and feed the dogs.'],
   bears:['Sunday Bears game. Brandy is on her way.','Suit up, set out snacks and take her seat.'],
   bears2:['The Bears are down at the half. Brandy is gone.','Lock in the luck, restock and watch the final drive.']};
 const sitHTML=st=>`<h3>The situation</h3><div class="road">${sprSVG(DC.looks.dawn_road)}<div><p>${SIT[st.id][0]}</p><p class="todo"><b>Dawn needs to:</b> ${SIT[st.id][1]}</p></div></div>`;
