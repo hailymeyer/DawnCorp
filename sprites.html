@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DawnCorp sprites</title>
+<style>
+@font-face{font-family:ps2p;src:url(assets/ps2p.woff2) format('woff2')}
+body{margin:0;background:#0b1a33;color:#fff;font-family:ps2p,monospace;padding:20px}
+h1{font-size:20px;margin:0 0 6px}h1 span{color:#f7c948}h2{font-size:13px;color:#f7c948;margin:26px 0 10px}
+p{font-size:9px;color:#9ab;margin:0 0 6px;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.c{background:#142a52;border:3px solid #2a3f6a;padding:10px 10px 8px;text-align:center;min-width:130px}
+.c svg{display:block;margin:0 auto 8px;image-rendering:pixelated;shape-rendering:crispEdges}
+.c b{display:block;font-size:9px;color:#fff}.c i{display:block;font-size:8px;color:#9ab;font-style:normal;margin-top:4px}
+</style></head><body>
+<h1>Dawn<span>Corp</span> sprites</h1><p>Every character look in the shared cast (dc-cast.js), drawn at 6x.</p>
+<div id="app"></div>
+<script src="dc-cast.js"></script>
+<script>
+const DC=window.DC,NS='http://www.w3.org/2000/svg';
+const GROUPS=[
+ ['Dawn',[['dawn_road','Road (travel)'],['dawn_home','Home'],['dawn_tub','Hot tub']]],
+ ['Ryan',[['ryan_shirt','Shirt'],['ryan_bears','Bears jersey'],['ryan_tub','Hot tub']]],
+ ['Tyler',[['tyler_tee','T-shirt'],['tyler_bears','Bears jersey']]],
+ ['Evan',[['evan_golf','Golf']]],
+ ['Heidi',[['heidi_wine','Wine night'],['heidi_tub','Hot tub']]],
+ ['Haily',[['haily_wine','Wine night'],['haily_tub','Hot tub']]],
+ ['Ella and Aubry',[['ella','Ella'],['aubry','Aubry']]],
+ ['Others',[['owner','Retiring owner'],['brandy','Brandy']]]
+];
+const S=6,app=document.getElementById('app');
+function card(spr,name,sub){const w=spr.rows[0].length,h=spr.rows.length;const c=document.createElement('div');c.className='c';
+ const s=document.createElementNS(NS,'svg');s.setAttribute('width',w*S);s.setAttribute('height',h*S);s.setAttribute('viewBox','0 0 '+w+' '+h);c.appendChild(s);DC.sprite(s,spr);
+ c.insertAdjacentHTML('beforeend','<b>'+name+'</b><i>'+sub+'</i>');return c}
+GROUPS.forEach(([g,items])=>{const h=document.createElement('h2');h.textContent=g;app.appendChild(h);const r=document.createElement('div');r.className='row';
+ items.forEach(([k,n])=>r.appendChild(card(DC.looks[k],n,k)));app.appendChild(r)});
+const h=document.createElement('h2');h.textContent='Dogs';app.appendChild(h);const r=document.createElement('div');r.className='row';
+[['eva','Eva'],['kasha','Kasha'],['luna','Luna']].forEach(([k,n])=>r.appendChild(card(DC.dogs[k],n,k)));app.appendChild(r);
+</script></body></html>
