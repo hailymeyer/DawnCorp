@@ -1107,7 +1107,7 @@ function startStage(){
   if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.area=G.trip.area;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
   if(st.id=='gate'){s.oc=concFor(s.on);s.way=wayFor(s.on);s.from=P(['OMA','DEN','ATL','SFO','SEA','DCA','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
   if(st.id=='bears'||st.id=='bears2'){s.rcol=P(JCOL);s.tcol=P(JCOL)}
-  if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,4)*3;s.os=s.bs+P([3,4,7,8,10,11,14]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
+  if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,2)*3;s.os=s.bs+14;G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
   if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
   if(st.id=='evan')s.bet=s.golf<=85?'Won':s.golf<=95?'Push':'Lost';
   // no dog sleeps while someone is in the kitchen
@@ -1240,6 +1240,7 @@ function submit(late){
   else if(wrong<=2){head='Close enough… almost.';quip="I'll take it. But I'm not happy about it.";grade='Passable'}
   else{head='That was a mess.';quip="I'm calling Evan. HE appreciates me.";grade='Rough'}
   const strike=false;
+  if(st.id=='bears'&&G.h1&&(grade=='Perfect'||grade=='Passable'))G.h1.bs+=7;
   const bonus=!wrong&&!late?300+Math.round(G.time)*5:0;
   G.score+=right*50+bonus;$('#scoreEl').textContent=G.score;
   const sc=G.sched[G.i];G.log.push({id:st.id,name:st.name,when:`${sc.day} ${sc.half}`,grade,right,total:rows.length,rows,ev:G.evlog,barks:G.barks,s:G.s});
