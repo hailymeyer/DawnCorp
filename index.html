@@ -580,10 +580,10 @@ const ST=[
     {k:'textr',l:'Text Ryan',t:'seg',o:['Photo of my steak','Photo of Evan and I','Nothing']},
     {k:'dogs',l:'Bring home for the dogs',t:'seg',o:['Bone for Kasha','Tomato from the salad for Eva','Nothing']}]}]},
 {id:'gate',name:'Gate Change Panic',blurb:'Dawn is flying home. The departures board has other plans.',
- vars:[['air','Airline',()=>P(['Southwest','Delta','American','United'])],['oc','Concourse',()=>P(['A','B','C','D'])],['on','Gate',()=>I(1,30)],['fs','Flight status',()=>P(['On time','Delayed','Boarding now'])],['grp','Boarding group',()=>I(1,5)],['tsa','TSA line',()=>P(['Short','Long','PreCheck closed'])]],
- conds:[c("Dawn is flying Southwest",s=>s.air=='Southwest'),c("Dawn is flying Delta",s=>s.air=='Delta'),c('the flight status is Gate change',s=>s.fs=='Gate change'),c('the flight is Delayed',s=>s.fs=='Delayed'),c("Dawn's boarding group is 1 or 2",s=>s.grp<=2),c('PreCheck is closed',s=>s.tsa=='PreCheck closed'),c('the concourse is C',s=>s.oc=='C')],
+ vars:[['air','Airline',()=>P(['Southwest','Delta','American','United'])],['oc','Concourse',()=>P(['A','B','C','D'])],['on','Gate',()=>I(1,30)],['fs','Flight status',()=>P(['On time','Delayed','Boarding now'])],['grp','Boarding group',()=>I(1,5)]],
+ conds:[c("Dawn is flying Southwest",s=>s.air=='Southwest'),c("Dawn is flying Delta",s=>s.air=='Delta'),c('the flight status is Gate change',s=>s.fs=='Gate change'),c('the flight is Delayed',s=>s.fs=='Delayed'),c("Dawn's boarding group is 1 or 2",s=>s.grp<=2),c('the concourse is C',s=>s.oc=='C')],
  sts:[
-  {n:'Security',fin:'Clear security',c:[
+  {n:'Starbucks',fin:'Place the order',c:[
     {k:'food',l:'Food',t:'seg',o:['Banana nut muffin','Banana','Yogurt and granola','None']},
     {k:'drink',l:'Drink',t:'seg',o:['Espresso','Americano','Cortado','Cappuccino']},
     {k:'flavor',l:'Flavor',t:'seg',o:['Vanilla','Mocha','Pistachio','None']}]},
@@ -754,7 +754,7 @@ function table(seed,pool,opts,must){
 }
 const RC={};
 // What is on each day's screen, one pattern per extra document; anything unmatched is the first document
-const DOCS={breakfast:[/Bears|they're playing/],karaoke:[/phone is playing|station/,/snowing|raining|outside|sky/],gate:[/status|Delayed|PreCheck|concourse/],pack:[/snows|rains|freezing|high is/],esop:[/bank|seller note/,/ESOP loan|shares are released/],hotel:[/door|room /,/ticket/],evan:[/golf|pars|nine/],bears:[/wearing|jersey/],bears2:[/wearing|jersey/]};
+const DOCS={breakfast:[/Bears|they're playing/],karaoke:[/phone is playing|station/,/snowing|raining|outside|sky/],gate:[/status|Delayed|concourse/],pack:[/snows|rains|freezing|high is/],esop:[/bank|seller note/,/ESOP loan|shares are released/],hotel:[/door|room /,/ticket/],evan:[/golf|pars|nine/],bears:[/wearing|jersey/],bears2:[/wearing|jersey/]};
 function groupsOf(st){const x=DOCS[st.id]||[];
   return [st.conds.filter(c=>!x.some(r=>r.test(c.t))),...x.map(r=>st.conds.filter(c=>r.test(c.t))),poolOf(st).filter(c=>!st.conds.includes(c))]}
 function rulesFor(code,st){
@@ -954,8 +954,7 @@ function departures(sc,s){const r=rng(hash(G.code+'board'+s.fno)),pick=a=>a[Math
   rows.sort((a,b)=>a.min-b.min);
   const cls={'On time':'ok','Delayed':'late','Boarding now':'now','Gate change':'chg'};
   return `<div class="deps"><div class="dh"><b>✈ DEPARTURES</b><span>${s.from} AIRPORT</span></div>
-  <table><tr><th>TIME</th><th>TO</th><th>FLIGHT</th><th>GATE</th><th>STATUS</th></tr>${rows.map(x=>`<tr><td>${clock(x.min)}</td><td>${x.to}</td><td>${x.no}</td><td>${x.gate}</td><td class="${cls[x.st]}">${x.st.toUpperCase()}</td></tr>`).join('')}</table>
-  <div class="tsa">TSA LINE: <b>${s.tsa.toUpperCase()}</b></div></div>`}
+  <table><tr><th>TIME</th><th>TO</th><th>FLIGHT</th><th>GATE</th><th>STATUS</th></tr>${rows.map(x=>`<tr><td>${clock(x.min)}</td><td>${x.to}</td><td>${x.no}</td><td>${x.gate}</td><td class="${cls[x.st]}">${x.st.toUpperCase()}</td></tr>`).join('')}</table></div>`}
 function boardingPass(sc,s){const seed=G.code+'pass';
   return `<div class="airport">${departures(sc,s)}<div class="pass land"><div class="ph"><b>${s.air}</b><span>BOARDING PASS</span></div>
   <div class="lb"><div class="pb"><div class="route">${s.from}<i>✈</i>STL</div>
@@ -1070,7 +1069,7 @@ const SIT={pack:['Dawn flies out for work.','Pack her clothes, toiletries and ex
   hotel:['Dawn just got to her hotel.','Check in, get to her room and close out at the bar.'],
   evan:['Dawn drove to Omaha to take Evan to dinner at The Drover.','Wrap up with the server and head out.'],
   esop:['A retiring owner is selling to his employees.','Sign the docs, issue the shares and file it.'],
-  gate:['Dawn is flying home and the departures board has other plans.','Clear security, get to the gate and board.'],
+  gate:['Dawn is flying home and the departures board has other plans.','Grab a bite on the way, then get to the gate and board.'],
   wine:['Friday night. Dawn has earned this.','Open the wine and set the mood.'],
   cookies:['Time for Dawn\'s famous monster cookies.','Mix the dough and scoop it.'],
   karaoke:['Saturday night in the hot tub. It\'s Mariah time.','Fire up the tub and cue the music.'],
