@@ -537,7 +537,7 @@ const ST=[
     {k:'liquids',l:'Travel-size bottles',t:'num',fx:[{t:'outfits − 1',rel:'outfits',f:(s,A)=>Math.max(1,A.outfits-1)},{t:'the same as the outfits',rel:'outfits',f:(s,A)=>A.outfits},{t:'outfits + 1',rel:'outfits',f:(s,A)=>A.outfits+1}]}]},
   {n:'Extras',fin:'Close the suitcase',c:[
     {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener']},
-    {k:'laptop',l:'Laptops',t:'seg',o:['Work laptop','Both laptops','Just the iPad']}]}]},
+    {k:'laptop',l:'Laptops',t:'seg',o:['Work laptop','Just the iPad','Both']}]}]},
 {id:'esop',name:'ESOP Closing Day',blurb:'A retiring owner is selling to his employees. Close the deal.',
  vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain',()=>P(['Yes','No'])],['pct','ESOP buys (%)',()=>P([30,51,100])],['bank','Lender',()=>P(['First Bank of Omaha','Midwest Commerce Bank','Prairie State Bank','Heartland Trust Bank'])],['bpct','Bank lends (%)',()=>P([40,50,60,70])],['rate','Bank rate',()=>P([6.5,7,7.5,8])],['term','Bank term (years)',()=>P([5,7])],['nrate','Seller note rate',s=>s.rate+P([3,4])],['nterm','Seller note term (years)',()=>P([7,10])],['irate','Inside loan rate',()=>P([4,4.5,5,5.5])],['iterm','Inside loan term (years)',()=>P([15,20,25])]],
  conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the appraised value is over $50M',s=>s.val>50),c("there's a coffee stain on the purchase agreement",s=>s.stain=='Yes'),c('the ESOP is buying 100% of the company',s=>s.pct==100),c('the bank lends 60% or more of the price',s=>s.bpct>=60),c('the bank rate is 7% or higher',s=>s.rate>=7),c('the seller note rate is 11% or higher',s=>s.nrate>=11),c('the ESOP loan term is 20 years or more',s=>s.iterm>=20),c('the annual ESOP loan payment is over $1M',s=>esopNums(s).pay>1e6),c('more than 5,000 shares are released each year',s=>esopNums(s).rel>5000)],
@@ -562,11 +562,9 @@ const ST=[
     {k:'room',l:'Room',t:'seg',o:['King','Two queens','Suite','Whatever is left']}]},
   {n:'Room',fin:'Get the keys',c:[
     {k:'floor',l:'Floor',t:'num',fixed:s=>Math.floor(s.room/100),fixedT:'Press the floor for the room on the door. The <b>first digit</b> of the room number is the floor.'}]},
-  {n:'Settle in',fin:'Settle in',c:[
-    {k:'wake',l:'Wake-up call',t:'seg',o:['5:00 AM','6:00 AM','7:00 AM','No call']}]},
+  {n:'Settle in',fin:'Settle in',c:[]},
   {n:'Hotel bar',fin:'Close the tab',c:[
     {k:'tix',l:'Drink tickets to use',t:'seg',o:['Just one','Both','Save them']},
-    {k:'drink',l:'Nightcap',t:'seg',o:['Red wine','Bourbon','Skip it']},
     {k:'bartip',l:'Tip the bartender',t:'seg',o:['$1','$2','$5','No tip']}]}]},
 {id:'evan',name:'Dinner with Evan',blurb:'Dawn drove to Omaha to take Evan to dinner at The Drover. The check is on the TV. Now wrap it up.',
  vars:[['golf','Evan\'s golf score today',()=>I(84,101)],['bet','Evan\'s golf bet',()=>P(['Won','Lost','Push'])],['tbl','Table',()=>I(3,28)],['server','Server',()=>P(['Brenda','Marco','Shelby','Kyle'])],['es',"Evan's steak",()=>P(['Ribeye','Filet','New York Strip','Prime Rib'])],['et',"Evan's steak temp",()=>P(['Rare','Medium rare','Medium','Well done'])],['ds',"Dawn's order",()=>P(['Filet','Sirloin','Wedge salad'])],['apps','Appetizers',()=>shuf(APPS.map(a=>a[0]),Math.random).slice(0,I(1,2)).join(' + ')],['wine',"Dawn's glasses of red",()=>I(2,4)],['tipp','Tip %',()=>P([15,18,20,25])],['mm','Minute',()=>I(5,58)]],
@@ -757,9 +755,13 @@ const RC={};
 const DOCS={breakfast:[/Bears|they're playing/],karaoke:[/phone is playing|station/,/snowing|raining|outside|sky/],gate:[/status|Delayed|concourse/],pack:[/snows|rains|freezing|high is/],esop:[/bank|seller note/,/ESOP loan|shares are released/],hotel:[/door|room /,/ticket/],evan:[/golf|pars|nine/],bears:[/wearing|jersey/],bears2:[/wearing|jersey/]};
 function groupsOf(st){const x=DOCS[st.id]||[];
   return [st.conds.filter(c=>!x.some(r=>r.test(c.t))),...x.map(r=>st.conds.filter(c=>r.test(c.t))),poolOf(st).filter(c=>!st.conds.includes(c))]}
+// Order rules: one per stage early in the week, two on Wine/Cookies/Karaoke, three on Breakfast and both Bears halves.
+// Each rule says which station Dawn finishes FIRST, SECOND or LAST. Two-station stages only use first and last.
+const ORDN={wine:2,cookies:2,karaoke:2,breakfast:3,bears:3,bears2:3},POSN={first:0,second:1,last:2};
+const ordKeys=st=>Array.from({length:ORDN[st.id]||1},(_,i)=>'_o'+i);
 function rulesFor(code,st){
   const key=code+st.id;if(RC[key])return RC[key];
-  const pool=poolOf(st),R={},tabs=[...ctrls(st).filter(x=>!x.fixed&&x.t!='num').map(x=>x.k),'_order'],
+  const pool=poolOf(st),R={},tabs=[...ctrls(st).filter(x=>!x.fixed&&x.t!='num').map(x=>x.k),...ordKeys(st)],
     // wine night: two cards open with the label, one each with the fireplace, TV and rack; every other line is about who is home
     deal=st.id=='wine'?shuf(['label','label','fire','tv','rack'].concat(Array(tabs.length).fill('')).slice(0,tabs.length),rng(hash(`deal|${code}`))):[],
     home=st.id=='wine'?pool.filter(x=>!x.tag):pool,
@@ -773,14 +775,17 @@ function rulesFor(code,st){
     else if(x.t=='num')R[x.k]=x.fx[hash(seed)%x.fx.length];
     else R[x.k]=table(seed,home,x.t=='meter'?x.z.slice(0,4):x.o,must(x.k));
   }
-  R._order=table(`v4|${code}|${st.id}|order`,home,st.sts.map(x=>x.n),must('_order'));
+  const ok=ordKeys(st),pool2=st.sts.length==2?['first','last']:['first','second','last'],ps=shuf(pool2,rng(hash(`ordpos|${code}|${st.id}`))).slice(0,ok.length);
+  R._orders=ok.map((k,i)=>({k,pos:ps[i],T:table(`v4|${code}|${st.id}|order|${k}`,home,st.sts.map(x=>x.n),must(k))}));
   return RC[key]=R;
 }
 const pick1=(T,s)=>{const h=T.list.find(x=>x.c.f(s));return h?h.o:T.def};
 function solve(code,st,s){
   const R=rulesFor(code,st),A={};
   for(const x of ctrls(st))A[x.k]=x.fixed?x.fixed(s):x.t=='num'?R[x.k].f(s,A):pick1(R[x.k],s);
-  A._order=pick1(R._order,s);
+  // apply the order rules first, second, last; if a station is already taken, move on to the next one in the list
+  const names=st.sts.map(x=>x.n),taken=new Set();A._orders={};
+  for(const r of [...R._orders].sort((a,b)=>POSN[a.pos]-POSN[b.pos])){let a=pick1(r.T,s),g=0;while(taken.has(a)&&g++<names.length)a=names[(names.indexOf(a)+1)%names.length];taken.add(a);A._orders[r.pos]=a}
   return A;
 }
 const INT={
@@ -814,7 +819,7 @@ const tblH=(h,T)=>`<div class="tbl"><h4>${h}</h4><p class="order">First true rul
 let M={code:'',me:1,tab:'pack'};
 function manualStage(st){
   const R=rulesFor(M.code,st),me=M.me,all=ctrls(st),O=owners(M.code,st);let h='';
-  if(O._order==me)h+=tblH(`Order: finish this station FIRST (${st.sts.map(x=>x.n).join(', ')})`,R._order);
+  for(const r of R._orders)if(O[r.k]==me)h+=tblH(`Order: which station does Dawn finish ${r.pos.toUpperCase()}? (${st.sts.map(x=>x.n).join(', ')})`,r.T)+(R._orders.length>1?'<p class="memo">If another order rule already took that station, use the next station in the list.</p>':'');
   for(const x of all.filter(x=>O[x.k]==me)){
     if(x.t=='num'){
       const f=R[x.k],src=f.rel&&all.find(y=>y.k==f.rel),need=all.filter(y=>y.t=='num'&&R[y.k].rel==x.k&&O[y.k]!=me);
@@ -831,7 +836,7 @@ const intTypes=st=>FIXED[st.id]||[];
 let rn=k=>'Reader '+k;let nOf;const nOf0=code=>Math.min(7,Math.max(3,+code[3]||3));
 // Every rule card on a stage (each control, the finish-first rule, each interruption) is dealt round-robin to the readers.
 function owners(code,st){const N=nOf(code),r=rng(hash(`own|${code}|${st.id}`)),o={},off=Math.floor(r()*N);
-  shuf([...ctrls(st).filter(x=>!x.solo).map(x=>x.k),'_order',...intTypes(st).map(t=>'int:'+t)],r).forEach((k,i)=>o[k]=(i+off)%N+1);return o}
+  shuf([...ctrls(st).filter(x=>!x.solo).map(x=>x.k),...ordKeys(st),...intTypes(st).map(t=>'int:'+t)],r).forEach((k,i)=>o[k]=(i+off)%N+1);return o}
 function intBlock(t,R){
   if(t=='starter')return `<div class="tbl"><h4>Ryan's sourdough starter overflowed</h4><p>Wipe it <b>${R.wipe.t}</b>, then tap Back to work.</p></div>`;
   if(t=='kasha')return `<div class="tbl"><h4>Kasha got into something</h4><p>If she has <b>a sock</b> → <b>Trade for a treat</b>, always. Otherwise use the table below.</p></div>`+tblH('Kasha got into something (no sock)',R.kasha);
@@ -875,7 +880,7 @@ if(0)$('#openManual').onclick=()=>{
 };
 
 // ---------- The TV ----------
-const DIFF=i=>{i=Math.min(i,10);const j=Math.min(i,9);return {time:Math.round([5,5,6,6,7,7,8,8,9,10,10][i]*(23-i*.6)/5)*5,ints:[0,1,1,1,1,2,2,2,2,3,0][i],meter:14-j*.75,stars:Math.min(5,1+Math.floor(j/2))}};
+const DIFF=i=>{i=Math.min(i,10);const j=Math.min(i,9);return {time:(()=>{const sc=typeof G!='undefined'&&G&&G.sched&&G.sched[i],st=sc&&ST[SI[sc.id]],n=st?ctrls(st).filter(x=>!x.solo).length+ordKeys(st).length:[5,5,6,6,7,7,8,8,9,10,10][i];return Math.round(n*(23-i*.6)/5)*5})(),ints:[0,1,1,1,1,2,2,2,2,3,0][i],meter:14-j*.75,stars:Math.min(5,1+Math.floor(j/2))}};
 const CARDS=[
   {grp:'Family',who:'Tyler',rel:'The son at home',col:'#f26a21',ids:['breakfast','cookies','bears','bears2'],ints:['tyler'],
    say:{A:'Best mom in the league. The bacon was elite.',B:"Pretty good week. I'd eat it again.",C:'It was fine. I ate cereal twice.',F:"I'm getting my own breakfast from now on. Bye."}},
@@ -1231,7 +1236,7 @@ function submit(late){
   G.live=false;clearInterval(tick);G.ev=null;G.evClose=null;$('#evbox').classList.add('hide');$('#petEva').classList.add('hide');G.bark=0;
   const st=G.st,A=solve(G.code,st,G.s);
   const rows=ctrls(st).map(x=>({k:x.k,l:x.l,g:G.p[x.k]==null?'nothing':String(G.p[x.k]),w:String(A[x.k])}));
-  rows.push({l:'Finished first',g:G.fin[0]||'nothing',w:A._order});
+  {const nS=st.sts.length;for(const r of [...rulesFor(G.code,st)._orders].sort((a,b)=>POSN[a.pos]-POSN[b.pos]))rows.push({l:'Finished '+r.pos,g:(r.pos=='first'?G.fin[0]:r.pos=='second'?G.fin[1]:G.fin.length>=nS?G.fin[nS-1]:null)||'nothing',w:A._orders[r.pos]})}
   rows.forEach(r=>r.ok=r.g==r.w);
   const right=rows.filter(r=>r.ok).length,wrong=rows.length-right;
   let head,quip,grade;
