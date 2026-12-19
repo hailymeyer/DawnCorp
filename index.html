@@ -1229,7 +1229,16 @@ function gateChange(){
 }
 // ---------- Scoring ----------
 function progress(){const cs=ctrls(G.st),set=cs.filter(x=>G.p[x.k]!=null).length;return (set+G.fin.length)/(cs.length+G.st.sts.length)}
-$('#submitBtn').onclick=()=>{if(!live())return;if(G.st.id=='gate'&&!G.gateDone){gateChange();return}const e=G.events.find(e=>!e.done);if(e){e.done=true;say('Not so fast…');fire(e.type);return}submit(false)};
+// Done: the gate change and "Not so fast…" interruptions come first, as before. Only when a tap would really submit,
+// and some answer or finish button is still missing, Dawn's phone asks first. Time's up never asks (step() calls submit directly).
+const allDone=()=>ctrls(G.st).every(x=>G.p[x.k]!=null)&&G.st.sts.every(x=>G.fin.includes(x.n));
+function askSubmit(){
+  G.ev='confirm';
+  G.evClose=a=>{G.ev=null;G.evClose=null;TVpub({ev:null});if(a=='Submit')submit(false);else say('Okay. Back to work.')};
+  TVpub({ev:{who:'confirm',id:Date.now(),title:'Not all tasks have been completed.',sub:'Are you sure you want to submit?',opts:['Keep working','Submit']}});
+  say('Wait. Are we actually done?');
+}
+$('#submitBtn').onclick=()=>{if(!live())return;if(G.st.id=='gate'&&!G.gateDone){gateChange();return}const e=G.events.find(e=>!e.done);if(e){e.done=true;say('Not so fast…');fire(e.type);return}if(!allDone()){if(!G.ev)askSubmit();return}submit(false)};
 const doBark=b=>{if(!b||!G||!G.live||!G.bark)return;G.bark=0;TVpub({bark:null});G.barks.ok++;$('#petEva').classList.add('hide');say(b.dataset.bark=='food'?P(['Fine. One bite. Now hush.','There. Happy? Kasha saw that.']):P(['Yes Eva, I see you.','Good girl. Now hush.','Belly rubs delivered. Back to work.']));G.nextBark=Math.max(15,40-G.i*2.5)+Math.random()*10};
 $('#petEva').onclick=e=>doBark(e.target.closest('[data-bark]'));
 function submit(late){
@@ -1516,7 +1525,7 @@ function dawnPaint(){
     $('#dStage').textContent=DST.name;
     $('#dStations').innerHTML=DST.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="dfin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');scrollTo(0,0)}
   $('#dTimer').textContent=nz(v.t,'');$('#dTimer').classList.toggle('low',nz(v.t,99)<=20);
-  if(v.ev){if(PV.evShown!==v.ev.id){PV.evShown=v.ev.id;const sn=EVSFX[v.ev.who]||'chime';if(sn=='ring')SFX.loop('ring',2000);else if(sn=='bark')SFX.loop('bark',1400);else SFX.play(sn);if(navigator.vibrate)navigator.vibrate([200,100,200]);$('#evc').innerHTML=`${evSprite(v.ev.who)}<h2>${v.ev.title}</h2><p>${v.ev.sub||''}</p><div class="row">${v.ev.opts.map(o=>`<button data-pa="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;$('#evbox').classList.remove('hide')}}else{$('#evbox').classList.add('hide');if(PV.evShown!=null&&!v.bark)SFX.stopLoop()}
+  if(v.ev){if(PV.evShown!==v.ev.id){PV.evShown=v.ev.id;const sn=v.ev.who in EVSFX?EVSFX[v.ev.who]:'chime';if(sn=='ring')SFX.loop('ring',2000);else if(sn=='bark')SFX.loop('bark',1400);else if(sn)SFX.play(sn);if(sn&&navigator.vibrate)navigator.vibrate([200,100,200]);$('#evc').innerHTML=`${evSprite(v.ev.who)}<h2>${v.ev.title}</h2><p>${v.ev.sub||''}</p><div class="row">${v.ev.opts.map(o=>`<button data-pa="${String(o).replace(/"/g,'&quot;')}">${o}</button>`).join('')}</div>`;$('#evbox').classList.remove('hide')}}else{$('#evbox').classList.add('hide');if(PV.evShown!=null&&!v.bark)SFX.stopLoop()}
   $('#dBark').classList.toggle('hide',!v.bark||!!v.ev);if(v.bark&&!v.ev&&PV.barkShown!==v.bark.id){PV.barkShown=v.bark.id;SFX.loop('bark',1400);if(navigator.vibrate)navigator.vibrate(150)}if(!v.bark&&!v.ev&&PV.barkShown!=null){PV.barkShown=null;SFX.stopLoop()}$('#dEvaFood').textContent=(v.bark&&v.bark.food)||'';$('#dEvaFood').classList.toggle('hide',!(v.bark&&v.bark.food));
 }
 const SFX=(()=>{let ac=null,loop=null;
@@ -1535,7 +1544,7 @@ const SFX=(()=>{let ac=null,loop=null;
     ching(){const t=now();tone('sine',2093,t,.6,.22);tone('sine',2637,t+.06,.7,.18);tone('triangle',4186,t,.25,.06)}};
   return {unlock(){try{ctx()}catch(e){}},play(n){try{S[n]&&S[n]()}catch(e){}},
     loop(n,every){this.stopLoop();this.play(n);loop=setInterval(()=>this.play(n),every)},stopLoop(){clearInterval(loop);loop=null}}})();
-const EVSFX={client:'ring',brian:'ring',evanBroke:'ring',evanWon:'ring',brandyCall:'ring',tyler:'text',brandyText:'text',brandyDoor:'door',eva:'bark',kasha:'crash',luna:'squeak',gatechange:'chime'};
+const EVSFX={client:'ring',brian:'ring',evanBroke:'ring',evanWon:'ring',brandyCall:'ring',tyler:'text',brandyText:'text',brandyDoor:'door',eva:'bark',kasha:'crash',luna:'squeak',gatechange:'chime',confirm:null};
 const EVWHO={brian:'brian',tyler:'tyler_tee',client:'owner',evanBroke:'evan_golf',evanWon:'evan_golf',brandyCall:'brandy',brandyText:'brandy',brandyDoor:'brandy',luna:'dog:luna',eva:'dog:eva',kasha:'dog:kasha'};
 const evSprite=w=>{const k=EVWHO[w];if(!k)return '';const sp=k.startsWith('dog:')?DC.dogs[k.slice(4)]:DC.looks[k];return `<div class="evspr">${sprSVG(sp)}</div>`};
 const dsend=a=>send({...a,key:DKEY});
