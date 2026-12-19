@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DawnCorp: A Week in the Life</title>
-<meta name="claude:search" content="A cooperative party game in the style of a bomb-defusal manual game, played over a ten-stage week. One player works each task on the TV while three readers hold linked rulebooks on their phones and call out instructions: packing, airport gates, paperwork, hotel check-in, dinner, wine night, breakfast, cookies, hot tub karaoke and game day. Navy and orange styling with a room code to join.">
+<meta name="claude:search" content="A cooperative party game in the style of a bomb-defusal manual game, played over an eleven-stage week. One player works each task on the TV while three readers hold linked rulebooks on their phones and call out instructions: packing, airport gates, paperwork, hotel check-in, dinner, wine night, breakfast, cookies, hot tub karaoke and game day. Navy and orange styling with a room code to join.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -655,7 +655,7 @@ const ST=[
     {k:'hat',l:'Hat',t:'seg',o:['Beanie','Bears stocking cap','No hat']},
     {k:'supp',l:'Supplements',t:'seg',o:['Gummies','Cones','Small cardboard tubes']}]}]},
 {id:'bears',home:true,food:'Toss her a bite of brat',name:'Bears Game: 1st Half',blurb:'Sunday. Bears. Every superstition matters. Brandy is on her way.',
- vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>G.game.opp],['bs','Bears halftime score',()=>I(0,8)*3],['os','Opponent halftime score',()=>I(0,8)*3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
+ vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>G.game.opp],['bs','Bears score',()=>0],['os','Opponent score',()=>P([3,7,10])],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
  conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Ryan is wearing a White jersey",s=>s.rcol=='White'),c("Tyler is wearing an Orange jersey",s=>s.tcol=='Orange'),c("Ryan and Tyler are wearing the same color",s=>s.rcol==s.tcol),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at the game",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at the game",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
  sts:[
   {n:'Gear',fin:'Suit up',c:[
@@ -666,13 +666,13 @@ const ST=[
     {k:'blanket',l:'Blanket',t:'seg',o:['Bears blanket','Throw blanket','No blanket']}]},
   {n:'Snacks',fin:'Set out snacks',c:[
     {k:'food',l:'Snack',t:'seg',o:['Wings','Chili','Monster cookies','Brats']},
-    {k:'beers',l:'Beers on ice',t:'num',fx:[{t:'Bears halftime score ÷ 3 (rounded up), plus 1',f:s=>up(s.bs/3)+1},{t:"opponent's halftime score ÷ 3 (rounded up), plus 2",f:s=>up(s.os/3)+2},{t:'6 if playing the Packers, otherwise 4',f:s=>s.opp=='Packers'?6:4}]}]},
+    {k:'beers',l:'Beers on ice',t:'num',fx:[{t:'points the Bears are down ÷ 3 (rounded up), plus 1',f:s=>up((s.os-s.bs)/3)+1},{t:"opponent's score ÷ 3 (rounded up), plus 2",f:s=>up(s.os/3)+2},{t:'6 if playing the Packers, otherwise 4',f:s=>s.opp=='Packers'?6:4}]}]},
   {n:'Seat',fin:'Take your seat',c:[
     {k:'seat',l:'Seat',t:'seg',o:['Couch left','Couch right','Standing',"Hallway (can't watch)"]},
     {k:'remote',l:'The remote',t:'seg',o:['Ryan holds it','Dawn holds it','Hide it']},
     {k:'yell',l:'Times to yell at the TV',t:'num',fx:[{t:'beers on ice − 1',rel:'beers',f:(s,A)=>Math.max(0,A.beers-1)},{t:'beers on ice + 2',rel:'beers',f:(s,A)=>A.beers+2},{t:'beers on ice × 2',rel:'beers',f:(s,A)=>A.beers*2}]}]}]},
 {id:'bears2',home:true,food:'Toss her a bite of brat',name:'Bears Game: 2nd Half',blurb:'Down at the half. Brandy is gone. New jerseys. Do NOT jinx this.',
- vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>G.game.opp],['bs','Bears halftime score',()=>0],['os','Opponent halftime score',()=>3],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
+ vars:[['rno',"Ryan's jersey #",()=>P(JNUM)],['tno',"Tyler's jersey #",()=>P(JNUM)],['opp','Opponent',()=>G.game.opp],['bs','Bears halftime score',()=>7],['os','Opponent halftime score',()=>10],['wx','Weather',()=>P(['Snow','Wind','Clear'])]],
  conds:[c("Ryan's jersey number is higher than Tyler's",s=>s.rno>s.tno),c("Ryan is wearing a White jersey",s=>s.rcol=='White'),c("Tyler is wearing an Orange jersey",s=>s.tcol=='Orange'),c("Ryan and Tyler are wearing the same color",s=>s.rcol==s.tcol),c("Tyler is wearing an odd number",s=>s.tno%2==1),c("it's windy at the game",s=>s.wx=='Wind'),c("they're playing the Packers",s=>s.opp=='Packers'),c('the Bears are down by more than 7',s=>s.os-s.bs>7),c("it's snowing at the game",s=>s.wx=='Snow'),c("they're playing the Vikings",s=>s.opp=='Vikings')],
  sts:[
   {n:'Superstition',fin:'Lock in the luck',c:[
@@ -933,7 +933,7 @@ function pickN(){ov(`<h2>How many readers?</h2><p>Everyone except Dawn. Rule car
   $('#ovc').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{newGame(+b.dataset.n);lobby()})}
 $('#hostBtn').onclick=()=>hostTV();
 function lobby(){
-  ov(`<h2>Room code</h2><div class="codeShow">${G.code}</div><p>Readers: open this page on your phone, tap <b>Reader: join on phone</b>, enter the code and pick a reader number from 1 to ${nOf(G.code)}.</p><p style="color:var(--dim)">Dawn works this screen. Ten stages, Monday to Sunday, and every stage gets played. It gets harder as the week goes on: less time, faster meters and more interruptions. At the end of the week, Tyler, Evan and Ryan each hand Dawn a report card.</p><div class="row"><button class="big pri" id="goWeek">Start the week</button></div>`);
+  ov(`<h2>Room code</h2><div class="codeShow">${G.code}</div><p>Readers: open this page on your phone, tap <b>Reader: join on phone</b>, enter the code and pick a reader number from 1 to ${nOf(G.code)}.</p><p style="color:var(--dim)">Dawn works this screen. Eleven stages, Monday to Sunday, and every stage gets played. It gets harder as the week goes on: more rules, less time for each rule, faster meters and more interruptions. At the end of the week, Tyler, Evan and Ryan each hand Dawn a report card.</p><div class="row"><button class="big pri" id="goWeek">Start the week</button></div>`);
   $('#goWeek').onclick=intro;
 }
 function intro(){
@@ -942,9 +942,9 @@ function intro(){
   if(sc.id=='bears2'&&!G.halftimeShown){G.halftimeShown=true;G.i--;const h=G.h1;
     ov(`<p style="color:var(--but);font-weight:900;margin:0">Halftime</p><div class="t-score" style="max-width:420px;margin:10px auto"><div class="bulbboard"><div class="bb-top">${venue()} · HALFTIME</div><div class="sc"><div>${bulbs(h.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF</div><div>${bulbs(h.os,'#ff3b2f')}<span>${h.opp.toUpperCase()}</span></div></div></div></div><h2>The Bears are losing.</h2><p><b>Dawn:</b> Brandy. You're bad luck. OUT.</p><p>Brandy has been kicked out. Ryan and Tyler are changing into different jerseys for luck. Check the couch before you answer the jersey questions.</p><p style="font-weight:900">The 2nd half decides the game. Dawn's two jersey answers decide if the Bears win.</p><div class="row"><button class="big pri" id="goHalf">Second half</button></div>`);
     $('#goHalf').onclick=intro;TVpub({phase:'intro',replay:!!G.lastCut,msg:'Halftime. Check the couch: new jerseys!',btn:'Second half'});return}
-  ov(`<p style="color:var(--but);font-weight:900;margin:0">Stage ${Math.min(G.i+1,10)} of 10</p><h2>${sc.day} ${sc.half}</h2><div class="codeShow" style="font-size:clamp(34px,6vw,54px);letter-spacing:0">${st.name}</div><p>${st.blurb}</p><p style="font-weight:900">Difficulty ${'★'.repeat(DIFF(G.i).stars)}${'☆'.repeat(5-DIFF(G.i).stars)} · ${DIFF(G.i).time} seconds · ${intTypes(st).length||'no'} interruption${intTypes(st).length==1?'':'s'}</p><p style="color:var(--dim)">Readers: tap <b>${st.name}</b> in your manual.</p><div class="row"><button class="big pri" id="goStage">Go!</button></div>`);
+  ov(`<p style="color:var(--but);font-weight:900;margin:0">Stage ${G.i+1} of ${G.sched.length}</p><h2>${sc.day} ${sc.half}</h2><div class="codeShow" style="font-size:clamp(34px,6vw,54px);letter-spacing:0">${st.name}</div><p>${st.blurb}</p><p style="font-weight:900">Difficulty ${'★'.repeat(DIFF(G.i).stars)}${'☆'.repeat(5-DIFF(G.i).stars)} · ${DIFF(G.i).time} seconds · ${intTypes(st).length||'no'} interruption${intTypes(st).length==1?'':'s'}</p><p style="color:var(--dim)">Readers: tap <b>${st.name}</b> in your manual.</p><div class="row"><button class="big pri" id="goStage">Go!</button></div>`);
   $('#goStage').onclick=()=>{unov();startStage()};
-  TVpub({phase:'intro',replay:!!G.lastCut,stageName:st.name,msg:`Stage ${Math.min(G.i+1,10)} of 10: ${st.name}. Tap Go when the readers have their manuals open.`,btn:'Go!'});
+  TVpub({phase:'intro',replay:!!G.lastCut,stageName:st.name,msg:`Stage ${G.i+1} of ${G.sched.length}: ${st.name}. Tap Go when the readers have their manuals open.`,btn:'Go!'});
 }
 function minsFor(half){return half=='AM'?I(72,138)*5:I(156,264)*5}
 const clock=m=>{const h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return `${(h+11)%12+1}:${mm} ${h<12?'AM':'PM'}`};
@@ -1054,7 +1054,7 @@ const KEYART={
   DCA:'<path d="M14 90l4-78 4-8 4 8 4 78Z"/><path d="M91 6h2v10h-2ZM86 24q6-12 12 0ZM84 24h16v5H84ZM74 48q0-20 18-20t18 20ZM72 48h40v5H72Z"/><path d="M76 53h4v11h-4Z"/><path d="M85 53h4v11h-4Z"/><path d="M95 53h4v11h-4Z"/><path d="M104 53h4v11h-4Z"/><path d="M56 64h72v5H56Z"/><path d="M59 69h4v21h-4Z"/><path d="M68 69h4v21h-4Z"/><path d="M77 69h4v21h-4Z"/><path d="M86 69h4v21h-4Z"/><path d="M95 69h4v21h-4Z"/><path d="M104 69h4v21h-4Z"/><path d="M113 69h4v21h-4Z"/><path d="M122 69h4v21h-4Z"/><path fill-rule="evenodd" d="M134 90V62h44v28ZM139 68v6h4v-6ZM148 68v6h4v-6ZM160 68v6h4v-6ZM169 68v6h4v-6ZM153 78v12h6V78ZM139 79v6h4v-6ZM169 79v6h4v-6Z"/><path d="M142 62l14-10 14 10ZM155 40h2v12h-2ZM157 40h10v6h-10Z"/><circle cx="42" cy="74" r="11"/><path d="M41 83h2v7h-2Z"/><circle cx="49" cy="78" r="7"/><path d="M48 83h2v7h-2Z"/><circle cx="183" cy="81" r="4"/><path d="M182 83h2v7h-2Z"/><path d="M2 90h184v4H2Z"/><path d="M14 97q8-5 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="currentColor" stroke-width="2"/>'};
 const keyCard=(status,chain,dest)=>{const [a,b,ink]=KEYCOL[status];return `<div class="kcard" style="background:linear-gradient(135deg,${a},${b});color:${ink}"><svg class="wide" viewBox="0 0 188 100" fill="currentColor">${KEYART[dest]}</svg><b>${chain}</b></div>`};
 const THEME={
- bears2:(sc,s)=>{const t=THEME.bears(sc,s);t.hd=t.hd.replace('· HALFTIME','· HALFTIME SCORE');return t},
+ bears2:(sc,s)=>THEME.bears(sc,s),
  pack:(sc,s)=>({cls:'t-phone',keys:[],hd:'',body:phoneHTML(s)}),
  hotel:(sc,s)=>({cls:'t-key',hd:'',keys:[],body:keyCard(s.status,s.chain,s.dest)+drinkTicket(1,'a',s.t1)+drinkTicket(2,'b',s.t2),extra2:{cls:'t-door',hd:'',body:roomDoor(s.door,s.room)}}),
  evan:(sc,s)=>({cls:'t-check',keys:[],hd:`<b>THE DROVER</b><small>STEAKHOUSE · OMAHA</small>`,ft:receiptHTML(s),
@@ -1067,7 +1067,7 @@ const THEME={
     <div><h4>Instructions</h4><ol>${['Heat the oven to <b>350°F</b>.','Mix it all together.','Scoop 2 inches apart.','Bake <b>10–12 minutes</b>.'].map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`,ft:'BAKE WITH LOVE. HIDE FROM KASHA.'}),
  karaoke:(sc,s)=>({cls:'t-tub wide',hd:'',keys:[],body:tubHTML(s)}),
  breakfast:(sc,s)=>({cls:'t-tub wide',hd:'',keys:[],body:fridgeHTML(s)}),
- bears:(sc,s)=>({cls:'t-score',keys:['wx'],hd:`<div class="bulbboard"><div class="bb-top">${venue()} · HALFTIME</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',}),
+ bears:(sc,s)=>({cls:'t-score',keys:['wx'],hd:`<div class="bulbboard"><div class="bb-top">${venue()} · ${sc.id=='bears2'?'HALFTIME SCORE':'2ND QUARTER'}</div><div class="sc"><div>${bulbs(s.bs,'#ff3b2f')}<span>BEARS</span></div><div class="bb-mid">HALF<br>${bulbs(2,'#ffd23f').replace('84px','34px').replace('54px','22px')}</div><div>${bulbs(s.os,'#ff3b2f')}<span>${s.opp.toUpperCase()}</span></div></div></div>`,ft:'',}),
 };
 const FAMT={pack:'Around the House',hotel:'Back at Home',evan:'Back at Home',esop:'Back at Home',gate:'Back at Home',wine:'On the Couch',cookies:'In the Kitchen',breakfast:'In the Kitchen',karaoke:'In the Hot Tub',bears:'Watching the Game',bears2:'Watching the Game'};
 // Top of the right-hand panel on every event: what's going on, and what Dawn has to get done
@@ -1113,8 +1113,8 @@ function startStage(){
   if(st.id=='pack'||st.id=='hotel'){s.chain=G.trip.chain;s.nights=G.trip.nights;if(st.id=='pack'){s.dest=G.trip.dest;s.area=G.trip.area;s.days=['Tue','Wed','Thu'].slice(0,s.nights+1).map(d=>{const c=P(['Sunny','Cloudy','Rain','Snow']),hi={Sunny:I(55,82),Cloudy:I(40,65),Rain:I(42,60),Snow:I(22,33)}[c];return {d,c,hi,lo:hi-I(8,15)}})}}
   if(st.id=='gate'){s.oc=concFor(s.on);s.way=wayFor(s.on);s.from=P(['OMA','DEN','ATL','SFO','SEA','DCA','LAS']);s.fno=({Southwest:'WN',Delta:'DL',American:'AA',United:'UA'})[s.air]+' '+I(100,2999);s.seat=I(3,34)+P(['A','B','C','D','E','F'])}
   if(st.id=='bears'||st.id=='bears2'){s.rcol=P(JCOL);s.tcol=P(JCOL)}
-  if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=I(0,2)*3;s.os=s.bs+14;G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
-  if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:3,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
+  if(st.id=='bears'){while(s.tno==s.rno)s.tno=P(JNUM);s.bs=0;s.os=P([3,7,10]);G.h1={opp:s.opp,wx:s.wx,bs:s.bs,os:s.os,bears:s.bears,rno:s.rno,tno:s.tno}}
+  if(st.id=='bears2'){const h=G.h1||{opp:s.opp,wx:s.wx,bs:7,os:10,bears:s.bears,rno:0,tno:0};Object.assign(s,{opp:h.opp,wx:h.wx,bs:h.bs,os:h.os,bears:h.bears});const left=JNUM.filter(n=>n!=h.rno&&n!=h.tno);s.rno=P(left);s.tno=P(left.filter(n=>n!=s.rno))}
   if(st.id=='evan')s.bet=s.golf<=85?'Won':s.golf<=95?'Push':'Lost';
   // no dog sleeps while someone is in the kitchen
   if(st.id=='breakfast'||st.id=='cookies'){s.eva=P(['Barking','Demanding belly rubs','Begging for a bite']);s.kasha=P(['Staring at you','Raiding the trash','Sniffing the counter']);}
@@ -1127,7 +1127,7 @@ function startStage(){
   $('#evaFood').textContent=st.food||'';$('#evaFood').classList.toggle('hide',!st.food);
   G.events=Array.from({length:nI},(_,j)=>({type:types[j],at:D.time-20-span*(j+Math.random()*.8)/nI,pt:.8*(j+1)/(nI+1)}));
   $('#stageName').innerHTML=`${st.name}`;
-  $('#stNo').textContent=`${Math.min(G.i+1,10)}/10`;
+  $('#stNo').textContent=`${G.i+1}/${G.sched.length}`;
   renderBoard();
   $('#stations').innerHTML=ROLE=='tv'?st.sts.map((x,si)=>`<div class="st"><h3>${x.n} <small id="fin${si}"></small></h3><ul class="tl">${x.c.map(c=>`<li>${c.l}</li>`).join('')}</ul>${x.fin?`<div class="tlfin">Then: ${x.fin}</div>`:''}</div>`).join(''):st.sts.map((x,si)=>`<div class="st" data-si="${si}"><h3>${x.n} <small id="fin${si}"></small></h3>${x.c.map(ctl).join('')}${x.fin?`<button class="fin" data-fin="${si}">${x.fin}</button>`:''}</div>`).join('');
   if(st.id=='gate'){G.gateDone=false;const gs=document.querySelector('#stations .st[data-si="1"]');if(gs)gs.classList.add('hide')}
@@ -1246,7 +1246,8 @@ function submit(late){
   else if(wrong<=2){head='Close enough… almost.';quip="I'll take it. But I'm not happy about it.";grade='Passable'}
   else{head='That was a mess.';quip="I'm calling Evan. HE appreciates me.";grade='Rough'}
   const strike=false;
-  if(st.id=='bears'&&G.h1&&(grade=='Perfect'||grade=='Passable'))G.h1.bs+=7;
+  // halftime: a pass ends the first half Bears 7, opponent 10 (late TD); a fail ends it Bears 0, opponent 14. The second half starts from this score.
+  if(st.id=='bears'&&G.h1){const ok=grade=='Perfect'||grade=='Passable';G.h1.bs=ok?7:0;G.h1.os=ok?10:14}
   const bonus=!wrong&&!late?300+Math.round(G.time)*5:0;
   G.score+=right*50+bonus;$('#scoreEl').textContent=G.score;
   const sc=G.sched[G.i];G.log.push({id:st.id,name:st.name,when:`${sc.day} ${sc.half}`,grade,right,total:rows.length,rows,ev:G.evlog,barks:G.barks,s:G.s});
