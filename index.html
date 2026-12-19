@@ -22,6 +22,22 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 body.tv #famWrap h3{font-size:24px;margin:0 0 8px}body.tv #famWrap .famgrid+h3,body.tv #famWrap .road+h3{margin-top:12px}body.tv .road{padding:12px 14px;gap:14px}body.tv .road svg{height:110px}body.tv .road p{font-size:19px}body.tv .road p.todo{margin-top:8px;color:#ffd23f}body.tv .famgrid{gap:8px}body.tv .famcard{padding:8px 12px}body.tv .famgrid.two{grid-template-columns:1fr 1fr}body.tv .famgrid.two .famcard{flex-direction:column;text-align:center;gap:4px;padding:8px}body.tv .famgrid.two .famcard b{font-size:20px}body.tv .famgrid.two .famcard span{font-size:17px}body.tv .famgrid.two .hhi,body.tv .famgrid.two .jcard .hhi{width:64px;height:68px}body.tv .famgrid.two .hhi svg{height:64px;max-height:64px}
 body.tv .famgrid.three{grid-template-columns:1fr 1fr 1fr}body.tv .famgrid.three .famcard{flex-direction:column;text-align:center;gap:2px;padding:6px}body.tv .famgrid.three .famcard b{font-size:19px}body.tv .famgrid.three .famcard span{font-size:15px}body.tv .famgrid.three .hhi,body.tv .famgrid.three .jcard .hhi{width:56px;height:60px}body.tv .famgrid.three .hhi svg{height:56px;max-height:56px}body.tv .famgrid.two .famcard{flex-direction:row;text-align:left;gap:8px;padding:6px 8px}body.tv .famgrid.two .hhi{width:44px;height:58px;flex:none}body.tv .famgrid.two .hhi svg{height:54px;max-height:54px;max-width:44px}body.tv .famgrid.two .famcard span{font-size:15px;line-height:1.2}body.tv .famgrid.two .famcard b{font-size:18px}
 .t-wl,.t-room{background:none;box-shadow:none!important}.t-wl .hd,.t-wl dl,.t-room .hd,.t-room dl{display:none!important}.t-wl svg,.t-room svg{display:block;width:100%}body.tv #passWrap>.sb.t-wl{flex:0 0 250px}body.tv #passWrap>.sb.t-room{flex:0 0 275px}body.tv .board #passWrap .t-wl{overflow:visible}
+
+/* ---------- Test mode (?test=1 on the TV) ---------- */
+.testbadge{position:fixed;top:8px;left:8px;background:#ff2e2e;color:#fff;font-weight:900;font-size:15px;padding:4px 10px;border-radius:8px;z-index:200;pointer-events:none}
+body.tv.botpanel{padding-right:30vw;box-sizing:border-box}
+#botPanel{position:fixed;top:0;right:0;bottom:0;width:30vw;overflow:auto;background:#081429;border-left:4px solid var(--or);padding:12px 14px 30px;z-index:150;font-size:15px;line-height:1.35;box-sizing:border-box}
+#botPanel .sect{padding:10px 12px;margin:8px 0;border-radius:10px;box-shadow:0 3px 0 #c9b99a}
+#botPanel .sect h3{font-size:17px;margin:0 0 4px}#botPanel .tbl h4{font-size:14px}#botPanel .tbl{margin-top:8px;padding-top:6px}#botPanel .memo{font-size:13px}
+.bpH{font-family:"Bowlby One";font-size:22px;color:var(--but);display:flex;align-items:center;gap:8px}.bpI svg{height:42px;display:block}
+.bpN{color:var(--dim);font-size:13px;margin:4px 0 8px}.bpWho{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:18px}.bpWho svg{height:44px;width:auto}
+.bpWait{background:var(--but);color:#1b1300;font-weight:900;border-radius:8px;padding:6px 10px}
+.bpF{list-style:none;padding:0;margin:8px 0}.bpF li{padding:5px 0;border-bottom:1px solid var(--line)}.bpF li.hd{color:var(--but);font-weight:900}.bpF li.ev{color:#ffb38a;font-weight:800}.bpF li.miss{color:var(--bad)}
+.tellbar{background:#ff2e2e;color:#fff;border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700}.tellbar button{margin-left:6px;min-height:36px}
+.sect.tell{background:#e8fff0;box-shadow:0 6px 0 #7cc79a}.tellrow{border-top:2px dashed #9fd4b2;padding-top:8px;margin-top:8px}.tellrow b{color:#0b1a33}
+.tellopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tellopts button{background:#fff;color:#0b1a33;border:2px solid #0b1a33;min-height:40px;padding:6px 10px}.tellopts button.on{background:#0b1a33;color:#fff}
+.tellnum{display:flex;gap:8px;margin-top:6px}.tellnum input{width:110px;font-size:20px;padding:6px;border-radius:8px;border:2px solid #0b1a33}
+.tellev{background:#ffe48a;border-radius:10px;padding:8px 10px;margin:6px 0}.tellev.other{background:#f3ead8}.tellsay{background:#fff;border-radius:8px;padding:6px 8px;margin:6px 0;color:#0b1a33}
 </style>
 <script>
 // Written the old way on purpose so any iPad can run it: missing helpers, and an on-screen note if something breaks
@@ -900,6 +916,7 @@ function renderManual(){
   const tabs=ST.map(s=>[s.id,s.name]);
   $('#mTabs').innerHTML=tabs.map(([id,n])=>`<button data-tab="${id}" class="${M.tab==id?'on':''}">${n}</button>`).join('');
   const st=ST[SI[M.tab]];$('#mBody').innerHTML=gateStepBanner()+manualStage(st)+manualIntFor(st);
+  if(ROLE=='reader')tellPaint(true);
 }
 $('#mTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){M.tab=b.dataset.tab;renderManual();scrollTo(0,0)}});
 $('#joinBtn').onclick=()=>{show('join');const v=(navigator.userAgent.match(/OS (\d+[_\d]*)/)||[])[1];
@@ -1162,7 +1179,7 @@ function startStage(){
   if(st.id=='breakfast'||st.id=='cookies'){s.eva=P(['Barking','Demanding belly rubs','Begging for a bite']);s.kasha=P(['Staring at you','Raiding the trash','Sniffing the counter']);}
   if(NOBOURBON.includes(st.id)){s.ryan=P([...RYAN.filter(a=>a!='out buying bourbon'),'drinking bourbon']);if(st.id=='karaoke'&&s.ryan=='drinking bourbon')s.rd='Bourbon';}
   if(st.id=='hotel'){s.dest=G.trip.dest;s.room=I(1,9)*100+I(1,20);s.door=P(Object.keys(DOORCOL));s.t1=P(Object.keys(TIXCOL));s.t2=P(Object.keys(TIXCOL));}if(st.id=='hotel'&&G.trip.arr)s.arr=G.trip.arr;if(st.id=='hotel')s.min={'On time':16*60+30,'Late':20*60+15,'Very late':23*60+45}[s.arr];
-  const D=DIFF(G.i);
+  const D=DIFF(G.i);G.gateSteps=null;
   Object.assign(G,{st,s,live:true,ev:null,time:D.time,mspd:100/(D.meter*10),barks:{ok:0,miss:0},bark:0,nextBark:G.i&&st.home&&!st.noDogs?Math.max(15,40-G.i*2.5)+Math.random()*10:1e9,p:{},fin:[],meter:null,evlog:[]});
   const types=st.id=='karaoke'?[...intTypes(st)]:shuf(intTypes(st),Math.random),span=D.time-40,nI=types.length;
   if(st.id=='bears'&&!types.slice(0,nI).some(t=>t.startsWith('brandy'))){const j=types.findIndex(t=>t.startsWith('brandy'));[types[0],types[j]]=[types[j],types[0]]}
@@ -1257,7 +1274,7 @@ function randomGateMath(g0){
 }
 function gateChange(){
   G.ev='gatechange';const s=G.s,g0=s.on;
-  const {steps,final}=randomGateMath(g0);
+  const {steps,final}=randomGateMath(g0);G.gateSteps=steps;
   s.on=final;s.oc=concFor(final);s.way=wayFor(final);s.fs='Gate change';
   G.gateDone=true;
   const gs=document.querySelector('#stations .st[data-si="1"]');if(gs)gs.classList.remove('hide');
@@ -1267,6 +1284,7 @@ function gateChange(){
   G.gen=(G.gen||0)+1;
   $('#gcOk').onclick=()=>{G.ev=null;G.evClose=null;$('#evbox').classList.add('hide');TVpub({ev:null});say('Of course it changed. Of course it did.')};
   G.evClose=()=>$('#gcOk').onclick();
+  if(TEST)setTimeout(botGateChanged,0);
   TVpub({stageKey:G.i+'-'+G.gen,gateMath:{id:G.i+'-'+G.gen,g0,steps:steps.map(x=>({label:opText(x.op,x.n)}))},ev:{id:Date.now(),title:'GATE CHANGE!',sub:`${sub} Concourse A is 1-20, B is 21-40, C is 41-60, D is 61-80.`,opts:['Ugh. Fine.']}});
 }
 // ---------- Scoring ----------
@@ -1352,6 +1370,9 @@ if(location.hash=='#join')show('join');
 // Paste your Firebase web config here (from Firebase console → Project settings → Your apps).
 const FIREBASE_CONFIG={apiKey:"AIzaSyAWk-dWO41vVkE-Kste7Y0OgkcAImC0QcE",authDomain:"dawncorp-3adc7.firebaseapp.com",databaseURL:"https://dawncorp-3adc7-default-rtdb.firebaseio.com",projectId:"dawncorp-3adc7",storageBucket:"dawncorp-3adc7.firebasestorage.app",messagingSenderId:"33927289828",appId:"1:33927289828:web:798b0c267ab86eb691c5f1"};
 let ROLE=null,CODE=null,ME=null,READERS=null,VIEW={},PV={},NET,LOCAL=false;
+// Test mode (?test=1 on the TV): see TEST MODE further down
+const TEST=new URLSearchParams(location.search).get('test')=='1';
+let BOT={added:false},botPanelLast='';const TPH={on:false,pl:{},v:{},told:{},sig:''};
 const CH=[['dawn','Dawn','dawn_home'],['ryan','Ryan','ryan_shirt'],['tyler','Tyler','tyler_tee'],['evan','Evan','evan_golf'],['heidi','Heidi','heidi_wine'],['haily','Haily','haily_wine'],['ella','Ella','ella'],['aubry','Aubry','aubry']];
 const CHN=Object.fromEntries(CH.map(([k,n])=>[k,n]));
 const spriteSVG=key=>{const sp=DC.looks[key];let h='';sp.rows.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];let w=1;while(x+w<row.length&&row[x+w]==c)w++;if(sp.pal[c])h+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${sp.pal[c]}"/>`;x+=w}});return `<svg viewBox="0 0 18 ${sp.rows.length}">${h}</svg>`};
@@ -1472,21 +1493,24 @@ const newRoomCode=()=>Array.from({length:4},()=>LETTERS[Math.floor(Math.random()
 function qrSvg(url){if(typeof qrcode!='function')return '';try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({scalable:true,margin:1})}catch(e){return ''}}
 // Fit the TV like Grocery Guesser: a 1280x720 (16:9) design scaled to the screen. If a screen's content is taller
 // than 720, it scales down a little more so nothing runs off the bottom of the TV.
-const tvZoom=()=>{if(ROLE!='tv')return;const W=innerWidth,H=innerHeight,base=Math.max(.5,Math.min(W/1280,H/720)),g=$('#game'),o=$('#ovc');
+const tvZoom=()=>{if(ROLE!='tv')return;const W=innerWidth*(document.body.classList.contains('botpanel')?.7:1),H=innerHeight,base=Math.max(.5,Math.min(W/1280,H/720)),g=$('#game'),o=$('#ovc');
   const gh=g.offsetHeight||720,gz=gh>720?Math.max(base*.6,Math.min(W/1280,H/gh)):base;g.style.zoom=gz;g.style.marginTop=Math.max(0,Math.floor((H/gz-gh)/2))+'px';
   const oh=o.offsetHeight||0,oz=oh>(H*.94)/base?Math.max(base*.6,(H*.94)/oh):base;o.style.zoom=oz};
 const tvFitWatch=()=>{if(window.ResizeObserver){const ro=new ResizeObserver(()=>tvZoom());ro.observe($('#game'));ro.observe($('#ovc'))}else setInterval(tvZoom,1000)};
 async function hostTV(){
   MUSIC.start('title');
-  ROLE='tv';document.body.classList.add('tv');show('game');tvZoom();addEventListener('resize',tvZoom);tvFitWatch();$('#famWrap').after($('#dawnSays'));
+  ROLE='tv';document.body.classList.add('tv');show('game');
+  if(TEST){const b=document.createElement('div');b.className='testbadge';b.textContent='TEST MODE · 3 bots';document.body.appendChild(b)}
+  tvZoom();addEventListener('resize',tvZoom);tvFitWatch();$('#famWrap').after($('#dawnSays'));
   await openRoom();
 }
 // Make a room with a new code and listen to it. Callbacks check the code, so a room that was replaced goes quiet.
 async function openRoom(){
   CODE=newRoomCode();if(await NET.get(room('meta')))CODE=newRoomCode();const mine=CODE;
   READERS=null;G={code:CODE,i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip(),game:newMatch()};$('#codeBig').textContent=CODE;$('#scoreEl').textContent=0;
-  await NET.set(`rooms/${CODE}`,{meta:{created:Date.now()},view:{phase:'lobby'}});VIEW={phase:'lobby'};
-  if(TVunsub)TVunsub();TVunsub=NET.on(room('players'),pl=>{if(CODE!==mine)return;G.players=pl||{};if(G.i<0&&!READERS)tvLobby()});
+  botReset();
+  await NET.set(`rooms/${CODE}`,{meta:{created:Date.now(),test:TEST||null},view:{phase:'lobby'}});VIEW={phase:'lobby'};
+  if(TVunsub)TVunsub();TVunsub=NET.on(room('players'),pl=>{if(CODE!==mine)return;G.players=pl||{};if(G.i<0&&!READERS){tvLobby();botLobby()}});
   NET.onChild(room('input'),(k,a)=>{if(CODE!==mine)return;NET.remove(`rooms/${mine}/input/${k}`);tvInput(a)});
   tvLobby();
 }
@@ -1502,7 +1526,7 @@ function tvLobby(){
   const pl=G.players||{},rd=CH.filter(([k])=>k!='dawn'&&pl[k]).length,ready=pl.dawn&&rd>=1;
   const url=location.href.split('#')[0].split('?')[0];
   const qr=qrSvg(url+'?code='+CODE);
-  ov(`<div class="lobbyqr"><div><div class="logo">Dawn<span>Corp</span></div><p>Scan the QR code with your phone camera, then pick who you are. Whoever picks <b>Dawn</b> gets the controls.</p></div>${qr?`<div class="qrstep"><p class="qrlbl">Scan QR Code to Join</p><div class="qrbox">${qr}</div></div>`:''}</div><div class="tvchars">${CH.map(([k,n,look])=>`<div class="${pl[k]?'in':''}">${spriteSVG(look)}${n}</div>`).join('')}</div><p style="color:var(--dim)">${pl.dawn?'Dawn is in.':'Waiting for Dawn.'} ${rd} reader${rd==1?'':'s'} in${rd<3?' (3 to 7 is best)':''}.${LOCAL?' <b style="color:var(--bad)">Local test mode: phones can\'t connect until Firebase is set up.</b>':''}</p><div class="row"><button class="big pri" id="goWeek" ${ready?'':'disabled'}>Start the week</button><button class="big btn-refresh" id="refreshCode">Refresh QR Code</button></div>`);
+  ov(`<div class="lobbyqr"><div><div class="logo">Dawn<span>Corp</span></div><p>Scan the QR code with your phone camera, then pick who you are. Whoever picks <b>Dawn</b> gets the controls.</p></div>${qr?`<div class="qrstep"><p class="qrlbl">Scan QR Code to Join</p><div class="qrbox">${qr}</div></div>`:''}</div><div class="tvchars">${CH.map(([k,n,look])=>`<div class="${pl[k]?'in':''}">${spriteSVG(look)}${n}</div>`).join('')}</div><p style="color:var(--dim)">${pl.dawn?'Dawn is in.':'Waiting for Dawn.'} ${rd} reader${rd==1?'':'s'} in${rd<3?' (3 to 7 is best)':''}.${TEST?' <b style="color:var(--but)">Test mode: pick Dawn on your phone to play as Dawn, or anyone else to play as a reader. Three bots join after you.</b>':''}${LOCAL?' <b style="color:var(--bad)">Local test mode: phones can\'t connect until Firebase is set up.</b>':''}</p><div class="row"><button class="big pri" id="goWeek" ${ready?'':'disabled'}>Start the week</button><button class="big btn-refresh" id="refreshCode">Refresh QR Code</button></div>`);
   $('#goWeek').onclick=startWeek;$('#refreshCode').onclick=refreshRoom;
   TVpub({phase:'lobby',canStart:!!ready,msg:ready?'Everyone in? Start the week.':'Waiting for readers to join.',btn:ready?'Start the week':null});
 }
@@ -1516,6 +1540,7 @@ function tvInput(a){
   if(a.t=='next'){if(cutDone)return cutDone();for(const id of ['#goWeek','#goStage','#goHalf','#nextBtn','#again']){const b=$(id);if(b&&!$('#ov').classList.contains('hide')&&!b.disabled){b.click();return}}return}
   if(a.t=='replay'){replayCut();return}
   if(a.t=='ans'){if(G.evClose)G.evClose(a.a);return}
+  if(a.t=='tell'){botTell(a);return}
   if(!G.live||a.key!=G.i+'-'+(G.gen||0))return;
   if(a.t=='bark'){doBark({dataset:{bark:a.kind}});return}
   if(a.t=='done'){$('#submitBtn').onclick();return}
@@ -1567,9 +1592,13 @@ function readerMode(){
     if(!READERS){$('#mWho').textContent=CHN[ME];$('#mTabs').innerHTML='';$('#mBody').innerHTML=`<div class="sect"><h3>Hi ${CHN[ME]}!</h3><p class="memo">Waiting for Dawn to start the week. Your rules show up here when the game starts.</p></div>`;return}
     M.me=READERS.indexOf(ME)+1;if(!M.me){$('#mBody').innerHTML='<div class="sect"><h3>This game already started</h3><p class="memo">You can watch the TV and cheer.</p></div>';return}
     $('#mWho').textContent=`${CHN[ME]} · reader ${M.me} of ${READERS.length}`;renderManual()};
-  NET.on(room('meta/readers'),r=>{READERS=r;paint()});
+  const paintT=()=>{paint();tellPaint(true)};
+  NET.on(room('meta/readers'),r=>{READERS=r;paintT()});
+  // test mode: when a bot is Dawn, this phone gets a "Tell Dawn" box
+  NET.on(room('meta/test'),t=>{TPH.on=!!t;tellPaint()});
+  NET.on(room('players'),pl=>{TPH.pl=pl||{};tellPaint()});
   let lastStage=null;
-  NET.on(room('view'),v=>{v=v||{};const i=v.stageKey?+v.stageKey.split('-')[0]:-1;
+  NET.on(room('view'),v=>{v=v||{};TPH.v=v;setTimeout(()=>tellPaint(),0);const i=v.stageKey?+v.stageKey.split('-')[0]:-1;
     if(i>=0&&i!==lastStage&&READERS){lastStage=i;GM=null;M.tab=schedule()[i].id;renderManual();scrollTo(0,0)}
     if(v.gateMath&&READERS&&(!GM||GM.id!=v.gateMath.id)){GM=v.gateMath;renderManual();scrollTo(0,0)}});
 }
@@ -1634,7 +1663,238 @@ $('#dStations').addEventListener('click',e=>{
 });
 function dStop(){const m=DM;if(!m)return;stopDM();const x=ctrls(DST).find(y=>y.k==m.k),z=zoneOf(x,m.p),si=dStation(m.k);$('#mres-'+m.k).textContent=`Stopped at: ${z}`;SFX.play('ching');$('#dfin'+si).textContent='Done ✓';dsend({t:'pick',k:m.k,v:z});dsend({t:'fin',si})}
 if(LOCAL)setTimeout(()=>netWarn('Local test mode (no Firebase yet)'),300);
-window.__dc={poolOf,rulesFor,intRules,jump:i=>{G.cutFor=i;G.i=i-1;G.halftimeShown=true;intro()},G:()=>G,solve,ctrls,ST,SI,owners,schedule,VIEW:()=>VIEW,PV:()=>PV,READERS:()=>READERS};
+// ================= TEST MODE: play alone with three bots =================
+// Open the TV page with ?test=1 (for example https://hailymeyer.github.io/DawnCorp/?test=1). Three bots join a
+// moment after the first phone picks a sprite, so one person can play every screen. Which side you play depends on
+// the sprite you pick:
+//  - Pick Dawn: the bots are three readers. Readers normally read their rule cards aloud, so the TV shows each bot's
+//    cards for the stage in a panel on the right (plus their gate-change math results).
+//  - Pick anyone else: one bot is Dawn and two are readers. Bot Dawn plays her phone on her own. She already knows what
+//    the bot readers would tell her (and slips now and then, like people do). For the cards on YOUR phone she waits for
+//    you: your phone gets a "Tell Dawn" box where you tap what you'd say out loud, and a Next button to move things on.
+// Bots are written into the room like phones, so they're deleted with the room (Refresh QR Code, Play again).
+// The plain TV page never adds bots, and nothing here runs outside test mode.
+const BOTN=3,BACC=.92;
+const isBotK=k=>!!(G&&G.players&&G.players[k]&&G.players[k].bot);
+const botDawn=()=>TEST&&ROLE=='tv'&&isBotK('dawn');
+function botReset(){BOT={added:false,plan:null}}
+// Bots join 1.5 seconds after the first person picks a sprite. If that person leaves the lobby, the bots go too,
+// so they can pick again (for example switch between Dawn and a reader).
+function botLobby(){
+  if(!TEST||ROLE!='tv'||READERS||!G||G.i>=0)return;
+  const pl=G.players||{},hum=Object.keys(pl).filter(k=>!pl[k].bot),bots=Object.keys(pl).filter(k=>pl[k].bot);
+  if(!hum.length){if(bots.length)bots.forEach(k=>NET.remove(room('players/'+k)));BOT.added=false;return}
+  if(BOT.added)return;
+  BOT.added=true;const mine=CODE;
+  setTimeout(()=>{if(CODE!==mine||READERS)return;const p=G.players||{};if(!Object.keys(p).some(k=>!p[k].bot)){BOT.added=false;return}
+    const free=shuf(CH.map(([k])=>k).filter(k=>k!='dawn'&&!p[k]),Math.random);
+    const want=(p.dawn?free:['dawn',...free]).slice(0,BOTN);
+    want.forEach((k,j)=>NET.set(room('players/'+k),{dev:'bot-'+k,at:Date.now()+j,bot:true}))},1500);
+}
+const botName=k=>CHN[k]+(isBotK(k)?' (bot)':'');
+// ---------- Panel on the TV (test mode only) ----------
+function botPanel(){
+  if(!TEST||ROLE!='tv')return;
+  let el=$('#botPanel');if(!el){el=document.createElement('div');el.id='botPanel';el.className='hide';document.body.appendChild(el)}
+  const on=!!(READERS&&G&&G.live&&G.st);
+  if(document.body.classList.contains('botpanel')!==on){document.body.classList.toggle('botpanel',on);el.classList.toggle('hide',!on);setTimeout(tvZoom,30)}
+  if(!on){botPanelLast='';return}
+  const h=botDawn()?botDawnHTML():botReadersHTML();
+  if(h!==botPanelLast){botPanelLast=h;el.innerHTML=h}
+}
+// Gate change math said out loud by a bot reader: its step and the number it gets
+function botGateSay(me){
+  const S=G.gateSteps;if(!S||!S.length||!READERS)return '';const n=READERS.length,mine=S.map((x,i)=>({x,i})).filter(({i})=>i%n==me-1);
+  if(!mine.length)return '';
+  return `<div class="sect"><h3>GATE CHANGE: my step</h3>${mine.map(({x,i})=>`<p><b>Step ${i+1}:</b> ${opText(x.op,x.n)}. I get <b>${x.to}</b>.</p>`).join('')}<p class="memo">We started from gate ${S[0].from}.</p></div>`;
+}
+// Playing as Dawn: every bot reader's cards for this stage, the way their phones show them
+function botReadersHTML(){
+  const st=G.st,keep=M;let h=`<div class="bpH">Bot readers' cards</div><p class="bpN">In a real game the readers read these out loud. Use the status card on the TV to find the rule that's true.</p>`;
+  try{READERS.forEach((k,j)=>{if(!isBotK(k))return;M={code:CODE,me:j+1,tab:st.id};
+    h+=`<div class="bpR"><div class="bpWho">${spriteSVG(CH.find(c=>c[0]==k)[2])}<b>${CHN[k]} (bot)</b></div>${botGateSay(j+1)}${manualStage(st)}${manualIntFor(st)}</div>`})}
+  finally{M=keep}
+  return h;
+}
+// Playing as a reader: what Bot Dawn has done, and what she's still waiting to hear from you
+function botDawnHTML(){
+  if(!BOT.plan)return '';
+  const wait=botWaiting();
+  return `<div class="bpH"><span class="bpI">${spriteSVG('dawn_home')}</span>Bot Dawn</div><p class="bpN">Bot Dawn plays on her own. For the cards on your phone, tap what you'd tell her in the "Tell Dawn" box on your phone.</p>${wait.length?`<p class="bpWait">Waiting on you: ${wait.join(', ')}</p>`:''}<ul class="bpF">${BOT.feed.slice(-16).reverse().map(x=>`<li class="${x.c||''}">${x.t}</li>`).join('')}</ul>`;
+}
+// ---------- Bot Dawn ----------
+const bfeed=(t,c)=>{BOT.feed.push({t,c})};
+const bMine=k=>!!(BOT.plan&&BOT.plan.O[k]==BOT.plan.me);
+const bWho=k=>{const r=BOT.plan&&BOT.plan.O[k];return r?CHN[READERS[r-1]]:'her own look'};
+const bVis=si=>!(G.st.id=='gate'&&si==1&&!G.gateDone);
+const bSet=x=>G.p[x.k]!=null;
+function botPlan(){
+  const st=G.st,now=Date.now(),span=Math.min(60,G.time*.4)*1000;
+  BOT.plan={i:G.i,O:owners(CODE,st),me:READERS.indexOf(Object.keys(G.players).find(k=>!G.players[k].bot))+1,setAt:{}};
+  Object.assign(BOT,{tells:{},guess:{},ord:{},redo:{},done:{},feed:[],next:now+2500,evId:null,barkId:null,doneAt:0});
+  ctrls(st).forEach(x=>{BOT.plan.setAt[x.k]=bMine(x.k)?Infinity:now+2500+Math.random()*span});
+  bfeed(`New stage: ${st.name}.`,'hd');botSayPub();
+}
+// What the bot readers say out loud that your cards need: numbers you relay, and gate math steps before yours
+function botSayPub(){
+  if(!botDawn()||!BOT.plan)return;
+  const st=G.st,R=rulesFor(CODE,st),say={};
+  for(const x of ctrls(st)){if(x.t!='num'||!bMine(x.k))continue;const f=R[x.k];if(f&&f.rel&&!bMine(f.rel)){const src=ctrls(st).find(y=>y.k==f.rel),v=botWant(src);if(v!==undefined)say['rel_'+f.rel]={who:bWho(f.rel),l:src.l,v}}}
+  const S=G.gateSteps;if(S&&S.length){const n=READERS.length,me=BOT.plan.me,first=S.findIndex((_,i)=>i%n==me-1);
+    if(first>0)for(let i=0;i<first;i++)say['g'+i]={who:CHN[READERS[i%n]],step:i+1,l:opText(S[i].op,S[i].n),v:S[i].to}}
+  TVpub({botSay:say});
+}
+// A guess at what a bot reader tells Dawn: right most of the time
+function botGuess(x){
+  const A=solve(CODE,G.st,G.s),right=A[x.k];
+  if(Math.random()<(x.solo?.8:BACC))return right;
+  if(x.t=='num')return Math.max(0,right+P([-2,-1,1,2]));
+  const o=(x.t=='meter'?x.z:x.o).filter(v=>v!=right);return o.length?P(o):right;
+}
+// The gate number Bot Dawn gets from the readers' math. If you hold a step, she waits for your result and the
+// bots do the steps after yours from your number.
+function botGateNum(){
+  const S=G.gateSteps||[],n=READERS.length,me=BOT.plan.me,my=S.map((_,i)=>i).filter(i=>i%n==me-1);
+  if(!my.length)return G.s.on;
+  const t=BOT.tells._gate;if(t==null)return undefined;
+  let r=+t;for(let i=Math.max(...my)+1;i<S.length;i++)r=applyOp(r,S[i].op,S[i].n);return r;
+}
+// The value Bot Dawn will enter for a control, or undefined while she waits on you
+function botWant(x){
+  const told=k=>{const t=BOT.tells[k];return t==null?undefined:t};
+  if(G.st.id=='gate'&&['conc','gnum','way'].includes(x.k)){
+    if(bMine(x.k)){const t=told(x.k);return t===undefined?t:x.t=='num'?+t:t}
+    const g=bMine('gnum')?(told('gnum')===undefined?undefined:+told('gnum')):botGateNum();
+    if(g===undefined)return undefined;
+    return x.k=='gnum'?g:x.k=='conc'?concFor(g):wayFor(g);
+  }
+  if(!x.solo&&bMine(x.k)){const t=told(x.k);return t===undefined?t:x.t=='num'?+t:t}
+  if(x.t=='num'){const f=rulesFor(CODE,G.st)[x.k];if(f&&f.rel&&bMine(f.rel)){const t=told(f.rel);if(t===undefined)return undefined;const A=solve(CODE,G.st,G.s);A[f.rel]=+t;return f.f(G.s,A)}}
+  if(BOT.guess[x.k]===undefined)BOT.guess[x.k]=botGuess(x);
+  return BOT.guess[x.k];
+}
+// Finish order from the order rules (yours from your phone, the bots' from their cards), or null while she waits on you
+function botOrder(){
+  const st=G.st,R=rulesFor(CODE,st),names=st.sts.map(x=>x.n),taken=new Set(),slot={};
+  for(const r of [...R._orders].sort((a,b)=>POSN[a.pos]-POSN[b.pos])){
+    let a;if(bMine(r.k)){a=BOT.tells[r.k];if(a==null)return null}
+    else{if(BOT.ord[r.k]==null){const w=pick1(r.T,G.s);BOT.ord[r.k]=Math.random()<BACC?w:P(names.filter(n=>n!=w))||w}a=BOT.ord[r.k]}
+    let g=0;while(taken.has(a)&&g++<names.length)a=names[(names.indexOf(a)+1)%names.length];taken.add(a);slot[r.pos]=a;
+  }
+  const out=Array(names.length).fill(null);
+  if(slot.first)out[0]=slot.first;if(slot.second)out[1]=slot.second;if(slot.last)out[names.length-1]=slot.last;
+  const rest=names.filter(n=>!out.includes(n));for(let i=0;i<out.length;i++)if(!out[i])out[i]=rest.shift();
+  return out;
+}
+function botWaiting(){
+  if(!BOT.plan)return [];const st=G.st,R=rulesFor(CODE,st),w=[];
+  st.sts.forEach((S,si)=>{if(!bVis(si))return;S.c.forEach(x=>{if(!bSet(x)&&botWant(x)===undefined)w.push(x.l)})});
+  for(const r of R._orders)if(bMine(r.k)&&BOT.tells[r.k]==null)w.push('which station she finishes '+r.pos);
+  if(G.ev&&G.ev!='gatechange'&&G.ev!='confirm'&&bMine('int:'+G.ev))w.unshift('the interruption');
+  return [...new Set(w)];
+}
+function botTick(){
+  if(!botDawn()||!G||!READERS)return;
+  if(!G.live){BOT.plan=null;return}
+  if(!BOT.plan||BOT.plan.i!==G.i)botPlan();
+  const now=Date.now(),inp=a=>tvInput({...a,key:G.i+'-'+(G.gen||0)});
+  // Interruptions freeze her screen until they're handled
+  if(G.ev){
+    const ev=VIEW.ev,id=ev&&ev.id;if(!id)return;
+    if(BOT.evId!==id){BOT.evId=id;BOT.evAt=now+2000+Math.random()*2500;BOT.evEnd=now+15000;if(G.ev!='confirm')bfeed(`Interruption: ${ev.title}`,'ev')}
+    if(G.ev=='confirm'){tvInput({t:'ans',a:'Keep working'});return}
+    if(now<BOT.evAt&&!(bMine('int:'+G.ev)&&BOT.tells['int:'+G.ev]&&BOT.tells['int:'+G.ev].ev==id))return;
+    if(G.ev=='gatechange'){tvInput({t:'ans',a:'Ugh. Fine.'});return}
+    let a,src;
+    if(bMine('int:'+G.ev)){const t=BOT.tells['int:'+G.ev];if(t&&t.ev==id){a=t.v;src='you'}else if(now<BOT.evEnd)return;else{a=P(ev.opts);src=null;bfeed('No answer from you, so Bot Dawn guessed.','miss')}}
+    else{const want=G.ev=='kasha'&&/a sock/.test(ev.sub||'')?'Trade for a treat':pick1(intRules(CODE,G.st)[G.ev],G.s);a=Math.random()<BACC?want:(P(ev.opts.filter(o=>o!=want))||want);src=bWho('int:'+G.ev)}
+    bfeed(`Answered "${a}"${src?` (from ${src})`:''}`);tvInput({t:'ans',a});return;
+  }
+  // Eva barks: she usually pets her within a few seconds
+  if(VIEW.bark&&G.bark){const b=VIEW.bark;if(BOT.barkId!==b.id){BOT.barkId=b.id;BOT.barkAt=now+1500+Math.random()*2500;BOT.barkPet=Math.random()<.9}
+    if(BOT.barkPet&&now>=BOT.barkAt){BOT.barkPet=false;inp({t:'bark',kind:'pet'});bfeed('Petted Eva.')}}
+  if(now<BOT.next)return;
+  const st=G.st,step=()=>{BOT.next=now+900+Math.random()*1300};
+  // Controls: one at a time, when their moment comes (yours right after you tell her)
+  for(let si=0;si<st.sts.length;si++){if(!bVis(si)||G.fin.includes(st.sts[si].n))continue;
+    for(const x of st.sts[si].c){
+      if(bSet(x)&&!BOT.redo[x.k])continue;if(now<BOT.plan.setAt[x.k])continue;
+      const v=botWant(x);if(v===undefined)continue;
+      delete BOT.redo[x.k];if(G.p[x.k]===v){continue}
+      inp({t:'pick',k:x.k,v});const from=x.solo?'her own look':bMine(x.k)?'you':bWho(x.k);bfeed(`${x.l}: ${v} (from ${from})`);step();return;
+    }}
+  const order=botOrder();if(!order)return;
+  // Gate change stage: once the Starbucks order is set she taps Done, which brings up the gate change
+  if(st.id=='gate'&&!G.gateDone){const s0=st.sts[0];if(!s0.c.every(bSet))return;
+    if(order[0]==s0.n&&!G.fin.includes(s0.n)){inp({t:'fin',si:0});bfeed(`Finished ${s0.n}.`);step();return}
+    if(now-BOT.doneAt>2500){BOT.doneAt=now;inp({t:'done'});bfeed('Tapped Done.')}step();return}
+  const nx=order.find(n=>!G.fin.includes(n));
+  if(nx){const si=st.sts.findIndex(x=>x.n==nx);if(bVis(si)&&st.sts[si].c.every(bSet)){inp({t:'fin',si});bfeed(`Finished ${nx}.`);step()}return}
+  if(ctrls(st).every(bSet)&&now-BOT.doneAt>2500){BOT.doneAt=now;inp({t:'done'});bfeed('Tapped Done.');step()}
+}
+// A reader's phone told Bot Dawn something (test mode only)
+function botTell(a){
+  if(!botDawn()||!G||!G.live||!BOT.plan||+String(a.key||'').split('-')[0]!==G.i)return;
+  BOT.tells[a.k]=a.ev!=null?{v:a.v,ev:a.ev}:a.v;
+  if(BOT.plan.setAt[a.k]!==undefined){BOT.plan.setAt[a.k]=Date.now()+700;if(G.p[a.k]!=null)BOT.redo[a.k]=1}
+  if(a.k=='gnum'||a.k=='_gate')['conc','gnum','way'].forEach(k=>{if(G.p[k]!=null)BOT.redo[k]=1});
+  const R=rulesFor(CODE,G.st);ctrls(G.st).forEach(x=>{const f=R[x.k];if(x.t=='num'&&f&&f.rel==a.k&&G.p[x.k]!=null)BOT.redo[x.k]=1});
+  BOT.next=Math.min(BOT.next,Date.now()+700);
+}
+// Gate change: her new controls come up a few seconds later, and the bots say their math steps
+function botGateChanged(){
+  if(!botDawn()||!BOT.plan)return;const now=Date.now();
+  G.st.sts[1].c.forEach(x=>{if(!bMine(x.k))BOT.plan.setAt[x.k]=now+3000+Math.random()*9000});botSayPub();
+}
+if(TEST)setInterval(()=>{try{botTick();botPanel()}catch(e){console.error(e)}},400);
+
+// ---------- Reader phone: "Tell Dawn" box (test mode, when a bot is Dawn) ----------
+function tellPaint(force){
+  if(ROLE!='reader')return;
+  const v=TPH.v||{},botD=TPH.on&&TPH.pl.dawn&&TPH.pl.dawn.bot;
+  let box=$('#tellBox');
+  if(!botD){if(box)box.remove();return}
+  const sig=JSON.stringify([v.phase,v.stageKey,v.ev&&v.ev.id,v.btn,v.msg,v.gateMath&&v.gateMath.id,v.botSay,TPH.told,M.tab,!!READERS]);
+  if(!force&&sig===TPH.sig&&box)return;TPH.sig=sig;
+  if(!box){box=document.createElement('div');box.id='tellBox'}
+  const body=$('#mBody');if(body&&box.parentNode!==body)body.prepend(box);
+  let h=`<div class="tellbar"><b>TEST MODE</b> · Bot Dawn is playing.${v.phase!='play'&&v.msg?` ${v.msg}`:''}${v.phase!='play'&&v.btn?` <button class="pri" data-tnext="1">${v.btn}</button>`:''}</div>`;
+  const i=v.stageKey?+v.stageKey.split('-')[0]:-1;
+  if(v.phase=='play'&&READERS&&i>=0&&M.me){
+    const st=ST[SI[schedule()[i].id]],O=owners(CODE,st),R=rulesFor(CODE,st),me=M.me,key=v.stageKey,T=TPH.told[i]||{};
+    if(M.tab!=st.id){h+=`<div class="sect tell"><p class="memo">Bot Dawn is on ${st.name}. <button data-tab="${st.id}">Go to ${st.name}</button></p></div>`}
+    else{
+      let rows='';
+      const btns=(k,opts,ev)=>`<div class="tellopts">${opts.map(o=>`<button data-tk="${k}" data-tv="${String(o).replace(/"/g,'&quot;')}"${ev?` data-tev="${ev}"`:''} class="${T[k]==String(o)?'on':''}">${o}</button>`).join('')}</div>`;
+      const say=v.botSay||{};
+      if(v.ev&&v.ev.opts){const who=v.ev.who;
+        if(intTypes(st).includes(who)){rows+=O['int:'+who]==me?`<div class="tellev"><b>Dawn yells: ${v.ev.title}</b><p>That's your card. Tell her:</p>${btns('int:'+who,v.ev.opts,v.ev.id)}</div>`:`<div class="tellev other"><b>Dawn yells: ${v.ev.title}</b><p>A bot reader has this one.</p></div>`}
+        else if(!who&&/GATE CHANGE/.test(v.ev.title||''))rows+=`<div class="tellev other"><b>GATE CHANGE!</b><p>The bots say their math steps below. If you have a step, tell Dawn your number.</p></div>`}
+      // the gate change math: the bots say the steps before yours, you tell Dawn your number
+      if(GM){const n=READERS.length,my=GM.steps.map((_,j)=>j).filter(j=>j%n==me-1);
+        Object.keys(say).filter(k=>k[0]=='g').sort().forEach(k=>{const s=say[k];rows+=`<p class="tellsay">${s.who} (bot), step ${s.step}: ${s.l}. "I get <b>${s.v}</b>."</p>`});
+        if(my.length)rows+=`<div class="tellrow"><b>Your number after step ${Math.max(...my)+1}</b><div class="tellnum"><input type="number" inputmode="numeric" id="tn__gate" value="${T._gate??''}"><button data-tnum="_gate">Tell Dawn</button></div></div>`}
+      for(const r of R._orders)if(O[r.k]==me)rows+=`<div class="tellrow"><b>Which station does she finish ${r.pos.toUpperCase()}?</b>${btns(r.k,st.sts.map(x=>x.n))}</div>`;
+      st.sts.forEach((S,si)=>{if(st.id=='gate'&&si==1&&!GM)return;S.c.forEach(x=>{if(x.solo||O[x.k]!=me)return;
+        if(x.t=='num'){const f=R[x.k],rel=f&&f.rel&&say['rel_'+f.rel];
+          rows+=`${rel?`<p class="tellsay">${rel.who} (bot): "${rel.l} is <b>${rel.v}</b>."</p>`:''}<div class="tellrow"><b>${x.l}</b><div class="tellnum"><input type="number" inputmode="numeric" id="tn_${x.k}" value="${T[x.k]??''}"><button data-tnum="${x.k}">Tell Dawn</button></div></div>`}
+        else rows+=`<div class="tellrow"><b>${x.l}${x.t=='meter'?' (stop the meter at)':''}</b>${btns(x.k,x.t=='meter'?x.z:x.o)}</div>`})});
+      h+=`<div class="sect tell"><h3>Tell Dawn</h3><p class="memo">Tap what you'd say out loud. You can change it until she finishes that station.</p>${rows||'<p class="none">Nothing to tell her right now. The bots have the rest.</p>'}</div>`;
+    }
+  }
+  box.innerHTML=h;
+}
+function tellSend(k,v,ev){const i=+String(TPH.v.stageKey||'').split('-')[0];(TPH.told[i]=TPH.told[i]||{})[k]=String(v);send({t:'tell',k,v,ev:ev!=null?+ev:null,key:TPH.v.stageKey});tellPaint(true)}
+document.addEventListener('click',e=>{
+  if(ROLE!='reader'||!$('#tellBox')||!$('#tellBox').contains(e.target))return;
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tnext){b.disabled=true;setTimeout(()=>b.disabled=false,1500);send({t:'next'});return}
+  if(b.dataset.tk){tellSend(b.dataset.tk,b.dataset.tv,b.dataset.tev);return}
+  if(b.dataset.tnum){const inp=$('#tn_'+b.dataset.tnum),n=parseInt(inp&&inp.value,10);if(Number.isFinite(n))tellSend(b.dataset.tnum,n);return}
+  if(b.dataset.tab){M.tab=b.dataset.tab;renderManual();scrollTo(0,0)}
+});
+
+window.__dc={poolOf,rulesFor,intRules,jump:i=>{G.cutFor=i;G.i=i-1;G.halftimeShown=true;intro()},G:()=>G,solve,ctrls,ST,SI,owners,schedule,VIEW:()=>VIEW,PV:()=>PV,READERS:()=>READERS,BOT:()=>BOT};
 
 }
 </script>
