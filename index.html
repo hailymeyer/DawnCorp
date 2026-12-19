@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>DawnCorp: A Week in the Life</title>
 <meta name="claude:search" content="A cooperative party game in the style of a bomb-defusal manual game, played over an eleven-stage week. One player works each task on the TV while three readers hold linked rulebooks on their phones and call out instructions: packing, airport gates, paperwork, hotel check-in, dinner, wine night, breakfast, cookies, hot tub karaoke and game day. Navy and orange styling with a room code to join.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -333,7 +333,7 @@ body.tv .t-contract .sig{display:inline-block;margin-right:14px}
     <div class="logo">Dawn<span>Corp</span></div>
     <div class="stage" id="stageName"></div>
     <div class="sp"></div>
-    <div class="stat"><small>Room</small><b id="codeBig"></b></div>
+    <div class="stat" style="display:none"><small>Room</small><b id="codeBig"></b></div>
     <div class="stat"><small>Stage</small><b id="stNo">1/10</b></div>
     <div class="stat"><small>Time</small><b id="timer">120</b></div>
     <div class="stat"><small>Score</small><b id="scoreEl">0</b></div>
@@ -447,6 +447,40 @@ body.tv #stations{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 <div class="introv hide" id="introv"><div class="ilogo">Dawn<span>Corp</span></div><div class="istage"><div class="idawn" id="iDawn"></div><div class="ireaders" id="iReaders"></div></div><div class="ibox"><span class="who">DAWN:</span><span><span id="iText"></span><span class="cur"></span></span></div><div class="iskip">Dawn can skip on her phone</div></div>
 <div class="cutv hide" id="cutv"><video id="cutVid" muted playsinline preload="auto"></video><iframe id="cutf" class="hide" allow="autoplay" title="Cut scene"></iframe><small>Dawn can skip on her phone</small></div>
 <div class="evbox hide" id="evbox"><div class="evc" id="evc"></div></div>
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* TV lobby: QR code in place of the room code (same as Grocery Guesser) */
+.lobbyqr{display:flex;align-items:center;justify-content:center;gap:48px;text-align:start;margin:0 0 6px}
+.lobbyqr .logo{font-size:64px;line-height:1;margin:0 0 10px}
+.lobbyqr p{margin:0}
+.lobbyqr .qrstep{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.lobbyqr .qrlbl{font-family:"Bowlby One";font-size:30px;color:var(--but);margin:0}
+.qrbox{background:#fff;border:4px solid var(--or);border-radius:10px;padding:10px;line-height:0}
+.qrbox svg{display:block;width:240px;height:240px}
+.btn-refresh{background:none;color:var(--bad);border:2px solid var(--bad);box-shadow:none}
+/* TV: one 16:9 frame (1280x720 design, scaled to the screen like Grocery Guesser's TV stage) */
+body.tv #game{width:1280px;max-width:none;margin:0 auto;box-sizing:border-box}
+body.tv .ov{overflow:auto}
+/* Phones: keep clear of the notch and home bar, and fit a phone turned sideways */
+#join,#manual,#dawn{padding-left:calc(env(safe-area-inset-left,0px) + 16px);padding-right:calc(env(safe-area-inset-right,0px) + 16px)}
+#dawn{padding-left:calc(env(safe-area-inset-left,0px) + 12px);padding-right:calc(env(safe-area-inset-right,0px) + 12px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 120px)}
+@media (orientation:landscape) and (max-height:600px){
+  #join{min-height:0;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:20px}
+  #join .card{width:min(760px,100%);padding:14px 18px}
+  #join .card h2{font-size:24px;margin-bottom:2px}
+  .chars{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:8px}
+  .chars button{padding:4px 2px}
+  .chars button svg{max-width:40px}
+  #manual{max-width:none;padding-top:8px}
+  #mHint{font-size:14px}
+  #dawn{max-width:none;padding-top:6px}
+  .dbar{padding:4px 10px;margin-bottom:6px}
+  .dbar .stage{font-size:16px}
+  .dbar b{font-size:22px}
+  #dWait .logo{font-size:30px!important}
+  #dWait h2{font-size:22px;margin:4px 0}
+}
+</style>
 <div class="ov hide" id="ov"><div class="ovc" id="ovc"></div></div>
 
 <script>
@@ -483,6 +517,7 @@ window.DC={DATA,looks:DATA.looks,dogs:DATA.dogs,heads:DATA.heads,body,jersey,fli
 })();
 
 </script>
+<script src="qrcode.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
@@ -1427,22 +1462,41 @@ function playIntro(then){
 }
 // ---------- TV host ----------
 const newRoomCode=()=>Array.from({length:4},()=>LETTERS[Math.floor(Math.random()*LETTERS.length)]).join('');
-const tvZoom=()=>{const z=Math.max(.6,Math.min(innerWidth/1280,innerHeight/720));$('#game').style.zoom=z;$('#ovc').style.zoom=z};
+function qrSvg(url){if(typeof qrcode!='function')return '';try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({scalable:true,margin:1})}catch(e){return ''}}
+// Fit the TV like Grocery Guesser: a 1280x720 (16:9) design scaled to the screen. If a screen's content is taller
+// than 720, it scales down a little more so nothing runs off the bottom of the TV.
+const tvZoom=()=>{if(ROLE!='tv')return;const W=innerWidth,H=innerHeight,base=Math.max(.5,Math.min(W/1280,H/720)),g=$('#game'),o=$('#ovc');
+  const gh=g.offsetHeight||720,gz=gh>720?Math.max(base*.6,Math.min(W/1280,H/gh)):base;g.style.zoom=gz;g.style.marginTop=Math.max(0,Math.floor((H/gz-gh)/2))+'px';
+  const oh=o.offsetHeight||0,oz=oh>(H*.94)/base?Math.max(base*.6,(H*.94)/oh):base;o.style.zoom=oz};
+const tvFitWatch=()=>{if(window.ResizeObserver){const ro=new ResizeObserver(()=>tvZoom());ro.observe($('#game'));ro.observe($('#ovc'))}else setInterval(tvZoom,1000)};
 async function hostTV(){
   MUSIC.start('title');
-  ROLE='tv';document.body.classList.add('tv');show('game');tvZoom();addEventListener('resize',tvZoom);$('#famWrap').after($('#dawnSays'));
-  CODE=newRoomCode();if(await NET.get(room('meta')))CODE=newRoomCode();
-  G={code:CODE,i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip(),game:newMatch()};$('#codeBig').textContent=CODE;$('#scoreEl').textContent=0;
+  ROLE='tv';document.body.classList.add('tv');show('game');tvZoom();addEventListener('resize',tvZoom);tvFitWatch();$('#famWrap').after($('#dawnSays'));
+  await openRoom();
+}
+// Make a room with a new code and listen to it. Callbacks check the code, so a room that was replaced goes quiet.
+async function openRoom(){
+  CODE=newRoomCode();if(await NET.get(room('meta')))CODE=newRoomCode();const mine=CODE;
+  READERS=null;G={code:CODE,i:-1,score:0,strikes:0,log:[],sched:schedule(),trip:newTrip(),game:newMatch()};$('#codeBig').textContent=CODE;$('#scoreEl').textContent=0;
   await NET.set(`rooms/${CODE}`,{meta:{created:Date.now()},view:{phase:'lobby'}});VIEW={phase:'lobby'};
-  NET.on(room('players'),pl=>{G.players=pl||{};if(G.i<0&&!READERS)tvLobby()});
-  NET.onChild(room('input'),(k,a)=>{NET.remove(room('input/'+k));tvInput(a)});
+  if(TVunsub)TVunsub();TVunsub=NET.on(room('players'),pl=>{if(CODE!==mine)return;G.players=pl||{};if(G.i<0&&!READERS)tvLobby()});
+  NET.onChild(room('input'),(k,a)=>{if(CODE!==mine)return;NET.remove(`rooms/${mine}/input/${k}`);tvInput(a)});
   tvLobby();
+}
+let TVunsub=null,refreshing=false;
+// Refresh QR Code on the TV: delete the old room and open a new one with a new code (like Play again, without reloading)
+async function refreshRoom(){
+  if(refreshing||ROLE!='tv'||!G||G.i>=0||READERS)return;refreshing=true;
+  const old=CODE;
+  try{if(old)await Promise.race([NET.remove('rooms/'+old),new Promise(r=>setTimeout(r,3000))])}catch(e){}
+  try{await openRoom()}finally{refreshing=false}
 }
 function tvLobby(){
   const pl=G.players||{},rd=CH.filter(([k])=>k!='dawn'&&pl[k]).length,ready=pl.dawn&&rd>=1;
   const url=location.href.split('#')[0].split('?')[0];
-  ov(`<h2>Room code</h2><div class="codeShow">${CODE}</div><p>On your phones, go to <b>${url.replace(/^https?:\/\//,'')}</b>, tap <b>Join on your phone</b> and enter the code. Pick who you are. Whoever picks <b>Dawn</b> gets the controls.</p><div class="tvchars">${CH.map(([k,n,look])=>`<div class="${pl[k]?'in':''}">${spriteSVG(look)}${n}</div>`).join('')}</div><p style="color:var(--dim)">${pl.dawn?'Dawn is in.':'Waiting for Dawn.'} ${rd} reader${rd==1?'':'s'} in${rd<3?' (3 to 7 is best)':''}.${LOCAL?' <b style="color:var(--bad)">Local test mode: phones can\'t connect until Firebase is set up.</b>':''}</p><div class="row"><button class="big pri" id="goWeek" ${ready?'':'disabled'}>Start the week</button></div>`);
-  $('#goWeek').onclick=startWeek;
+  const qr=qrSvg(url+'?code='+CODE);
+  ov(`<div class="lobbyqr"><div><div class="logo">Dawn<span>Corp</span></div><p>Scan the QR code with your phone camera, then pick who you are. Whoever picks <b>Dawn</b> gets the controls.</p></div>${qr?`<div class="qrstep"><p class="qrlbl">Scan QR Code to Join</p><div class="qrbox">${qr}</div></div>`:''}</div><div class="tvchars">${CH.map(([k,n,look])=>`<div class="${pl[k]?'in':''}">${spriteSVG(look)}${n}</div>`).join('')}</div><p style="color:var(--dim)">${pl.dawn?'Dawn is in.':'Waiting for Dawn.'} ${rd} reader${rd==1?'':'s'} in${rd<3?' (3 to 7 is best)':''}.${LOCAL?' <b style="color:var(--bad)">Local test mode: phones can\'t connect until Firebase is set up.</b>':''}</p><div class="row"><button class="big pri" id="goWeek" ${ready?'':'disabled'}>Start the week</button><button class="big btn-refresh" id="refreshCode">Refresh QR Code</button></div>`);
+  $('#goWeek').onclick=startWeek;$('#refreshCode').onclick=refreshRoom;
   TVpub({phase:'lobby',canStart:!!ready,msg:ready?'Everyone in? Start the week.':'Waiting for readers to join.',btn:ready?'Start the week':null});
 }
 function startWeek(){
@@ -1491,7 +1545,10 @@ async function pickChar(k){
   SFX.unlock();ME=k;localStorage['dc-me-'+CODE]=k;ROLE=k=='dawn'?'dawn':'reader';
   if(ROLE=='dawn')dawnMode();else readerMode();
 }
-$('#leaveBtn').onclick=()=>{if(CODE&&ME)NET.remove(room('players/'+ME));localStorage.removeItem('dc-me-'+CODE);location.reload()};
+$('#leaveBtn').onclick=()=>{if(CODE&&ME)NET.remove(room('players/'+ME));localStorage.removeItem('dc-me-'+CODE);location.href=location.href.split('#')[0].split('?')[0]};
+// Phones that scanned the TV's QR code arrive with ?code=ABCD: go straight to picking a character
+{const qc=(new URLSearchParams(location.search).get('code')||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(/^[A-Z]{4}$/.test(qc)){show('join');$('#codeIn').value=qc;joinRoom()}}
 
 // ---------- Reader phones ----------
 function readerMode(){
