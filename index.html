@@ -533,21 +533,17 @@ const ST=[
     {k:'outfits',l:'Outfits',t:'num',fx:[{t:'nights + 1',f:s=>s.nights+1},{t:'nights × 2',f:s=>s.nights*2},{t:'nights + 2 if it snows any day of the trip, otherwise nights + 1',f:s=>s.nights+(s.days.some(d=>d.c=='Snow')?2:1)}]},
     {k:'shoes',l:'Shoes',t:'seg',o:['Heels','Flats','Sneakers','Boots']}]},
   {n:'Toiletries',fin:'Zip the toiletry bag',c:[
-    {k:'bag',l:'Bag',t:'seg',o:['Carry-on','Checked','Shoulder bag']},
-    {k:'liquids',l:'Travel-size bottles',t:'num',fx:[{t:'outfits − 1',rel:'outfits',f:(s,A)=>Math.max(1,A.outfits-1)},{t:'the same as the outfits',rel:'outfits',f:(s,A)=>A.outfits},{t:'outfits + 1',rel:'outfits',f:(s,A)=>A.outfits+1}]}]},
+    {k:'bag',l:'Bag',t:'seg',o:['Carry-on','Checked','Shoulder bag']}]},
   {n:'Extras',fin:'Close the suitcase',c:[
-    {k:'extra',l:'Must-pack extra',t:'seg',o:['Bears hoodie','Umbrella','Wine opener']},
     {k:'laptop',l:'Laptops',t:'seg',o:['Work laptop','Just the iPad','Both']}]}]},
 {id:'esop',name:'ESOP Closing Day',blurb:'A retiring owner is selling to his employees. Close the deal.',
  vars:[['owner','Owner',()=>P(['Walt','Gary','Dale','Ron','Bud'])+' '+P(['Sr.','Jr.','III'])],['biz','Company makes',()=>P(['Pallets','HVAC','Trucking','Concrete','Seed corn'])],['emp','Employees',()=>I(2,40)*10],['val','Valuation ($M)',()=>I(5,80)],['stain','Coffee stain',()=>P(['Yes','No'])],['pct','ESOP buys (%)',()=>P([30,51,100])],['bank','Lender',()=>P(['First Bank of Omaha','Midwest Commerce Bank','Prairie State Bank','Heartland Trust Bank'])],['bpct','Bank lends (%)',()=>P([40,50,60,70])],['rate','Bank rate',()=>P([6.5,7,7.5,8])],['term','Bank term (years)',()=>P([5,7])],['nrate','Seller note rate',s=>s.rate+P([3,4])],['nterm','Seller note term (years)',()=>P([7,10])],['irate','Inside loan rate',()=>P([4,4.5,5,5.5])],['iterm','Inside loan term (years)',()=>P([15,20,25])]],
  conds:[c("the owner's name ends in Jr.",s=>s.owner.endsWith('Jr.')),c('the company does Trucking',s=>s.biz=='Trucking'),c('there are 200 or more employees',s=>s.emp>=200),c('the appraised value is over $50M',s=>s.val>50),c("there's a coffee stain on the purchase agreement",s=>s.stain=='Yes'),c('the ESOP is buying 100% of the company',s=>s.pct==100),c('the bank lends 60% or more of the price',s=>s.bpct>=60),c('the bank rate is 7% or higher',s=>s.rate>=7),c('the seller note rate is 11% or higher',s=>s.nrate>=11),c('the ESOP loan term is 20 years or more',s=>s.iterm>=20),c('the annual ESOP loan payment is over $1M',s=>esopNums(s).pay>1e6),c('more than 5,000 shares are released each year',s=>esopNums(s).rel>5000)],
  sts:[
   {n:'Review',fin:'Sign the docs',c:[
-    {k:'stamp',l:'Stamp',t:'seg',o:['Approve','Deny','Send to Legal']},
-    {k:'pen',l:'Pen',t:'seg',o:['Blue ink','Black ink','Fountain pen']}]},
+    {k:'stamp',l:'Stamp',t:'seg',o:['Approve','Deny','Send to Legal']}]},
   {n:'Shares',fin:'Issue the shares',c:[
-    {k:'blocks',l:'Share blocks',t:'num',fx:[{t:'employees ÷ 50, rounded up',f:s=>up(s.emp/50)},{t:'appraised value ($M) ÷ 10, rounded up',f:s=>up(s.val/10)},{t:'employees ÷ 100 (rounded up), plus 2',f:s=>up(s.emp/100)+2}]},
-    {k:'party',l:'Celebration',t:'seg',o:['Sheet cake','Monster cookies','Handshake only','Bourbon toast']}]},
+    {k:'blocks',l:'Share blocks',t:'num',fx:[{t:'employees ÷ 50, rounded up',f:s=>up(s.emp/50)},{t:'appraised value ($M) ÷ 10, rounded up',f:s=>up(s.val/10)},{t:'employees ÷ 100 (rounded up), plus 2',f:s=>up(s.emp/100)+2}]}]},
   {n:'Filing',fin:'File it',c:[
     {k:'file',l:'Send the original to',t:'seg',o:['File cabinet','Shredder',"Owner's lawyer","Dawn's desk"]},
     {k:'copyLoan',l:'Copy of the loan agreement goes to',t:'seg',o:['The bank','The seller','Brian',"Dawn's desk"]},
@@ -557,8 +553,6 @@ const ST=[
  conds:[c("it's a Hyatt",s=>s.chain=='Hyatt'),c("Dawn's status is Titanium",s=>s.status=='Titanium'),c("Dawn's status is Silver",s=>s.status=='Silver'),c("Dawn's status is Platinum",s=>s.status=='Platinum'),c("Dawn's status is Gold",s=>s.status=='Gold'),c('the door is red',s=>s.door=='Red'),c('the door is blue',s=>s.door=='Blue'),c('the door is green',s=>s.door=='Green'),c('the room number is even',s=>s.room%2==0),c('the room is on floor 5 or higher',s=>s.room>=500),c('the drink tickets are the same color',s=>s.t1==s.t2),c('a drink ticket is red',s=>s.t1=='Red'||s.t2=='Red'),c('a drink ticket is blue',s=>s.t1=='Blue'||s.t2=='Blue')],
  sts:[
   {n:'Front desk',fin:'Check in',c:[
-    {k:'card',l:'Loyalty card',t:'seg',o:['Bonvoy','Honors','World of Hyatt','IHG One'],fixed:s=>({Marriott:'Bonvoy',Hilton:'Honors',Hyatt:'World of Hyatt',IHG:'IHG One'})[s.chain],fixedT:'Always match the hotel chain: Marriott → <b>Bonvoy</b> · Hilton → <b>Honors</b> · Hyatt → <b>World of Hyatt</b> · IHG → <b>IHG One</b>'},
-    {k:'city',l:'Airport code',t:'seg',o:CODES,fixed:s=>s.dest,fixedT:'Ask Dawn what city is on the key card. Tap that city\'s <b>airport code</b>.'},
     {k:'room',l:'Room',t:'seg',o:['King','Two queens','Suite','Whatever is left']}]},
   {n:'Room',fin:'Get the keys',c:[
     {k:'floor',l:'Floor',t:'num',fixed:s=>Math.floor(s.room/100),fixedT:'Press the floor for the room on the door. The <b>first digit</b> of the room number is the floor.'}]},
@@ -576,8 +570,7 @@ const ST=[
     {k:'tipw',l:'Tip on the check',t:'seg',o:['15%','18%','20%','25%']}]},
   {n:'Heading out',fin:'Head to the car',c:[
     {k:'stars',l:'Review stars',t:'seg',o:['3 stars','4 stars','5 stars']},
-    {k:'textr',l:'Text Ryan',t:'seg',o:['Photo of my steak','Photo of Evan and I','Nothing']},
-    {k:'dogs',l:'Bring home for the dogs',t:'seg',o:['Bone for Kasha','Tomato from the salad for Eva','Nothing']}]}]},
+    {k:'textr',l:'Text Ryan',t:'seg',o:['Photo of my steak','Photo of Evan and I','Nothing']}]}]},
 {id:'gate',name:'Gate Change Panic',blurb:'Dawn is flying home. The departures board has other plans.',
  vars:[['air','Airline',()=>P(['Southwest','Delta','American','United'])],['oc','Concourse',()=>P(['A','B','C','D'])],['on','Gate',()=>I(1,30)],['fs','Flight status',()=>P(['On time','Delayed','Boarding now'])],['grp','Boarding group',()=>I(1,5)]],
  conds:[c("Dawn is flying Southwest",s=>s.air=='Southwest'),c("Dawn is flying Delta",s=>s.air=='Delta'),c('the flight status is Gate change',s=>s.fs=='Gate change'),c('the flight is Delayed',s=>s.fs=='Delayed'),c("Dawn's boarding group is 1 or 2",s=>s.grp<=2),c('the concourse is C',s=>s.oc=='C')],
@@ -604,7 +597,6 @@ const ST=[
     {k:'glasses2',l:'Bottles to open',t:'seg',o:['1','2','3']},
     {k:'pour',l:'Pour level',t:'meter',z:['Splash','Polite','Generous','Dawn pour','Overflow'],go:'Start pouring',stop:'Stop pouring'}]},
   {n:'Vibe',fin:'Set the mood',c:[
-    {k:'snack',l:'Snack',t:'seg',o:['Cheese board','Popcorn','Nothing']},
     {k:'music',l:"What's on TV",t:'seg',o:SHOWS,fixed:s=>s.show,fixedT:'Ask Dawn what is showing on the TV. Tap that <b>show</b>.'}]}]},
 {id:'breakfast',home:true,food:'Toss her a bacon bit',name:"Tyler's Breakfast",blurb:'Bacon, biscuits and eggs. Tyler is waiting.',
  vars:[['pkg','Bacon package',()=>P(['Regular','Thick-cut','Turkey'])],['can','Biscuit can',()=>P(['Blue','Red','Gold'])],['carton','Eggs in carton',()=>I(2,12)],['milk','Milk',()=>P(['Full','Half','Almost empty'])],['juice','Juice',()=>P(['Full','Half','Almost empty'])],['opp','Bears play',()=>G.game.opp],['home','Where',()=>G.game.home?'Home':'Away'],['brec','Bears record',()=>G.game.w+'–'+(13-G.game.w)],['orec','Their record',()=>G.game.o+'–'+(13-G.game.o)],['better','Better record',()=>G.game.w>G.game.o?'Bears':'Them']],
@@ -616,11 +608,9 @@ const ST=[
     {k:'strips',l:'Strips',t:'num',fx:[{t:'Regular 8 · Thick-cut 6 · Turkey 10, plus 2 if the Bears have the better record',f:s=>({Regular:8,'Thick-cut':6,Turkey:10})[s.pkg]+(s.better=='Bears'?2:0)}]},
     {k:'done',l:'Doneness',t:'meter',z:['Floppy','Chewy','Crispy','Extra crispy','Burnt'],go:'Start frying',stop:'Pull bacon'}]},
   {n:'Biscuits',fin:'Bake biscuits',c:[
-    {k:'biscuits',l:'Biscuits',t:'num',fx:[{t:'strips ÷ 2, rounded up',rel:'strips',f:(s,A)=>up(A.strips/2)},{t:'strips − 2',rel:'strips',f:(s,A)=>Math.max(1,A.strips-2)},{t:'strips ÷ 3 (rounded up), plus 2',rel:'strips',f:(s,A)=>up(A.strips/3)+2}]},
-    {k:'temp',l:'Oven',t:'seg',o:['350°','375°','400°','425°']}]},
+    {k:'biscuits',l:'Biscuits',t:'num',fx:[{t:'strips ÷ 2, rounded up',rel:'strips',f:(s,A)=>up(A.strips/2)},{t:'strips − 2',rel:'strips',f:(s,A)=>Math.max(1,A.strips-2)},{t:'strips ÷ 3 (rounded up), plus 2',rel:'strips',f:(s,A)=>up(A.strips/3)+2}]}]},
   {n:'Eggs',fin:'Cook eggs',c:[
-    {k:'eggs',l:'Eggs',t:'num',fx:[{t:'biscuits − 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(Math.max(1,A.biscuits-1),s.carton)},{t:'the same as the biscuits (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits,s.carton)},{t:'biscuits + 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits+1,s.carton)}]},
-    {k:'drink',l:'Pour Tyler',t:'seg',o:['Milk','Orange juice','Water']}]},
+    {k:'eggs',l:'Eggs',t:'num',fx:[{t:'biscuits − 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(Math.max(1,A.biscuits-1),s.carton)},{t:'the same as the biscuits (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits,s.carton)},{t:'biscuits + 1 (or every egg left, if the carton is short)',rel:'biscuits',f:(s,A)=>Math.min(A.biscuits+1,s.carton)}]}]},
   {n:'The Dogs',fin:'Feed the dogs',c:[
     {k:'eva',l:'Eva gets',t:'seg',o:['A bacon bit','A biscuit crumb','Belly rubs instead','Nothing']},
     {k:'kasha',l:'Kasha gets',t:'seg',o:['A bacon bit','Scrambled egg','A stern look','Nothing']},
